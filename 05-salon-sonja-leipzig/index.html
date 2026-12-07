@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Sonja – Friseur seit 1974 in Leipzig-Connewitz</title>
+<meta name="description" content="Salon Sonja in Leipzig-Connewitz: Waschen, Schneiden, Föhnen, Wasserwelle, Dauerwelle, Färben und Herrenschnitt – seit 1974. Termin direkt online buchen.">
+<meta name="theme-color" content="#f5e9d4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23e8b13a'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23e2742b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%238a9a3b'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%234a2c1d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700|shrikhand:400&display=swap">
+<script>document.documentElement.classList.add('js');addEventListener('pagereveal',(e)=>{if(e.viewTransition)document.documentElement.classList.add('vt')})</script>
+<style>
+:root{--brown:#4a2c1d;--brown-d:#2b1810;--orange:#e2742b;--mustard:#e8b13a;--creme:#f5e9d4;--avo:#8a9a3b;--rust:#9a4211;--avo-d:#556018;--soft:#6b4a36;--paper:#f3e2bd;--ease:cubic-bezier(.23,1,.32,1);--gut:20px;--d:'Shrikhand',Georgia,serif;
+--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M0 4q5-5 10 0t10 0' fill='none' stroke='%23e2742b' stroke-width='2.2'/%3E%3C/svg%3E");
+--wave-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M0 4q5-5 10 0t10 0' fill='none' stroke='%23e8b13a' stroke-width='2.2'/%3E%3C/svg%3E")}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+html.smooth{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--brown);font:400 1.0625rem/1.6 'Outfit',sans-serif;-webkit-font-smoothing:antialiased}
+body::after{content:'';position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.05}
+p,figure,address{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+ul{list-style:none;margin:0;padding:0}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:var(--mustard)}
+.wrap{width:min(100% - 2*var(--gut),1240px);margin-inline:auto}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--brown);color:var(--creme);padding:12px 18px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px}
+.sec{padding:clamp(72px,9vw,132px) 0}
+.eyebrow{font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;color:var(--rust);margin-bottom:14px}
+.h2{font-family:var(--d);font-size:clamp(2.5rem,5.6vw,4.6rem);text-shadow:.045em .045em 0 var(--orange);margin-bottom:24px}
+.dark{background:var(--brown);color:var(--creme)}
+.dark .eyebrow{color:var(--mustard)}
+.copy p+p{margin-top:1em}
+.copy p{max-width:34em}
+
+/* Buttons: harter Schatten wandert per transform */
+.btn{position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:52px;padding:.6em 1.5em;border:0;border-radius:999px;background:none;color:var(--brown);font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease);-webkit-tap-highlight-color:transparent}
+.btn::before,.btn::after{content:'';position:absolute;inset:0;border-radius:inherit}
+.btn::before{z-index:-1;background:var(--bg,var(--mustard));border:2px solid var(--brown)}
+.btn::after{z-index:-2;background:var(--sh,var(--brown));transform:translate(4px,4px);transition:transform 160ms var(--ease)}
+@media (hover:hover){.btn:hover{transform:translate(-2px,-2px)}.btn:hover::after{transform:translate(6px,6px)}}
+.btn:active{transform:translate(2px,2px)}.btn:active::after{transform:translate(2px,2px)}
+.btn-ghost{--bg:var(--creme)}
+.dark .btn{--sh:var(--orange)}
+.cta{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center}
+
+/* Wellen-Hover */
+.wl{position:relative;display:inline-block;overflow:hidden;padding:9px 0 11px;text-decoration:none;font-weight:600}
+.wl::after{content:'';position:absolute;left:0;bottom:0;width:calc(100% + 20px);height:8px;background:var(--wave) repeat-x 0 0/20px 8px;opacity:0;transition:opacity 200ms}
+@media (hover:hover){.wl:hover::after{opacity:1;animation:wv .5s linear infinite}}
+@keyframes wv{to{transform:translateX(-20px)}}
+
+/* Dymo-Prägeband */
+.dymo{display:inline-block;white-space:nowrap;background:var(--tape,var(--brown));color:#fbf3e4;font-weight:600;font-size:.82rem;line-height:1;letter-spacing:.2em;text-transform:uppercase;padding:.6em .8em .55em;border-radius:3px;text-shadow:0 1px 0 rgb(0 0 0/.45),0 -1px 0 rgb(255 255 255/.2);box-shadow:inset 0 1px 0 rgb(255 255 255/.15),inset 0 -2px 0 rgb(0 0 0/.2),0 2px 4px rgb(43 24 16/.25);rotate:-2deg}
+
+/* Header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:var(--creme)}
+.hdr::after{content:'';position:absolute;left:0;right:0;top:100%;height:8px;background:linear-gradient(var(--orange) 0 25%,var(--mustard) 0 50%,var(--avo) 0 75%,var(--brown) 0)}
+.hdr-in{display:flex;align-items:center;gap:10px;height:64px}
+.logo{font:400 1.3rem/1 var(--d);text-decoration:none;margin-right:auto;text-shadow:.06em .06em 0 var(--mustard);white-space:nowrap}
+.nav{display:none;gap:26px;margin-right:12px}
+.hdr-tel{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--brown);transition:transform 160ms var(--ease)}
+.hdr-tel:active{transform:scale(.94)}
+.hdr .btn{min-height:44px;padding:.4em 1.1em;font-size:.95rem}
+.hide-s{display:none}
+@media (min-width:760px){.hdr-in{height:76px}.logo{font-size:1.6rem}.nav{display:flex}.hide-s{display:inline}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-top:112px}
+.hero-grid{display:grid;gap:56px}
+.hero-txt{position:relative;z-index:2}
+.mark{font-family:var(--d);font-size:clamp(4rem,21vw,9rem);line-height:.9;letter-spacing:-.01em;text-shadow:.04em .04em 0 var(--orange),.08em .08em 0 var(--mustard),.12em .12em 0 var(--avo);margin:.32em 0 .38em}
+.mark span{display:block}.mark span+span{padding-left:.5em}
+.lead{font-size:clamp(1.35rem,2.4vw,1.75rem);font-weight:600;line-height:1.3;margin-bottom:16px}
+.wave-u{background:var(--wave) repeat-x 0 100%/20px 8px;padding-bottom:8px}
+.hero-p{max-width:30em;margin-bottom:28px}
+.status{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:500}
+.dot{width:12px;height:12px;flex:none;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgb(226 116 43/.25)}
+[data-open="1"] .dot{background:var(--avo);box-shadow:0 0 0 3px rgb(138 154 59/.3)}
+.hero-art{position:relative;justify-self:center;align-self:end;width:min(72vw,420px);--b:clamp(9px,1.4vw,17px)}
+.tapes{display:flex;flex-wrap:wrap;gap:8px 10px}.tapes .dymo+.dymo{--tape:var(--rust);rotate:1.5deg;translate:0 4px}
+.sun{position:absolute;z-index:-1;left:50%;top:34%;width:min(1800px,250vw);aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#efcb83 0 6deg,transparent 0 12deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent);mask:radial-gradient(closest-side,#000 18%,transparent);animation:spin 160s linear infinite,sunIn 1.6s var(--ease) both}
+@keyframes sunIn{from{opacity:0;scale:.35}}
+@keyframes spin{to{transform:rotate(1turn)}}
+.arch{aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(transparent 63%,#d8692a 0 65.5%,transparent 0 70%,#d8692a 0 73%,transparent 0 77.5%,#d8692a 0 81.5%,transparent 0),radial-gradient(ellipse 34% 27.2% at 50% 70%,var(--mustard) 99%,transparent),linear-gradient(#f4b25a,#d8692a 80%,var(--brown) 0);box-shadow:0 0 0 var(--b) var(--creme),0 0 0 calc(var(--b)*2) var(--mustard),0 0 0 calc(var(--b)*3) var(--orange),0 0 0 calc(var(--b)*4) var(--avo),0 0 0 calc(var(--b)*5) var(--brown)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;right:-16%;top:2%;width:clamp(96px,11vw,136px);rotate:-12deg;filter:drop-shadow(3px 4px 0 rgb(74 44 29/.25))}
+.hero-txt>*{animation:up .8s var(--ease) both}
+.hero-txt>:nth-child(2){animation-delay:.06s}.hero-txt>:nth-child(3){animation-delay:.14s}.hero-txt>:nth-child(4){animation-delay:.2s}.hero-txt>:nth-child(5){animation-delay:.26s}.hero-txt>:nth-child(6){animation-delay:.32s}
+/* Bogen geht auf wie eine Sonne: Maske wischt von unten hoch, Foto zoomt sanft aus */
+.arch{animation:rise 1s .1s var(--ease) both,dawn 1s .1s cubic-bezier(.7,0,.2,1) both}
+.arch img{animation:zoomOut 1.2s .1s var(--ease) both}
+.vt .arch,.vt .arch img{animation:none}
+.badge{animation:pop .75s .65s cubic-bezier(.3,1.6,.5,1) both}
+.mark span{animation:groove .9s var(--ease) both}
+.mark span+span{animation-delay:.12s}
+@keyframes groove{from{opacity:0;transform:translateY(.45em) rotate(-5deg) skewX(-8deg)}60%{transform:translateY(-.03em) rotate(1deg) skewX(2deg)}}
+@keyframes dawn{from{clip-path:inset(100% -40% -40% -40%)}to{clip-path:inset(-40% -40% -40% -40%)}}
+@keyframes zoomOut{from{transform:scale(1.14)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes rise{from{transform:translateY(60px)}}
+@keyframes pop{from{opacity:0;transform:scale(.5) rotate(-140deg)}}
+@media (min-width:760px){.hero{padding-top:140px}}
+@media (min-width:1000px){
+.hero-grid{grid-template-columns:1.08fr .92fr;align-items:end;gap:24px}
+.hero-txt{padding-bottom:clamp(40px,7vw,104px)}
+.mark{font-size:clamp(4rem,9.6vw,10rem)}
+.hero-art{width:min(100% - 80px,450px);margin-right:4%}
+}
+
+/* Laufband */
+.marquee{overflow:hidden;padding:18px 0;border-block:3px solid var(--brown-d)}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{font:400 clamp(1.5rem,3vw,2.2rem)/1.2 var(--d);padding:0 .6em;white-space:nowrap}
+.mq span:nth-child(4n+1){color:var(--mustard)}
+.mq i{align-self:center;flex:none;width:.9rem;height:.9rem;border-radius:50%;background:var(--mustard);box-shadow:0 0 0 4px var(--brown),0 0 0 7px var(--orange)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Preise: Steckbuchstaben-Tafel */
+.price-grid{display:grid;gap:56px}
+.fast{display:inline-grid;place-items:center;width:2.5em;aspect-ratio:1;border-radius:50%;background:var(--mustard);font-size:.36em;line-height:1;text-shadow:none;vertical-align:top;rotate:-14deg;translate:0 -.3em;margin-left:.2em;box-shadow:0 0 0 .14em var(--creme),0 0 0 .28em var(--orange)}
+.board{border-radius:22px;padding:clamp(22px,3.6vw,46px) clamp(18px,3.6vw,50px);margin:14px;color:#f7eedd;background:repeating-linear-gradient(#2d1910 0 6px,#20120b 6px 8px);box-shadow:0 0 0 12px #7a4423,0 0 0 15px #522a14,0 40px 60px -24px rgb(43 24 16/.6),inset 0 0 50px rgb(0 0 0/.55)}
+.board-top,.board-foot{text-align:center;font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;color:var(--mustard)}
+.board-foot{letter-spacing:.06em;text-transform:none;margin-top:22px;color:#d9c9ad}
+.rows{margin-top:10px}
+.row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name price" "note note" "book book";column-gap:14px;padding:20px 0;border-bottom:1px dashed rgb(247 238 221/.2)}
+.row-name{grid-area:name;position:relative;font:500 1.05rem/1.35 'Outfit',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 2px 0 rgb(0 0 0/.5);overflow:hidden;padding-bottom:9px;align-self:start}
+.row-name::after{content:'';position:absolute;left:0;bottom:0;width:calc(100% + 20px);height:8px;background:var(--wave-m) repeat-x 0 0/20px 8px;opacity:0;transition:opacity 200ms}
+@media (hover:hover){.row:hover .row-name::after{opacity:1;animation:wv .5s linear infinite}}
+.row-dots{grid-area:dots;display:none;border-bottom:3px dotted rgb(247 238 221/.3);margin-top:16px;align-self:start}
+.row-price{grid-area:price;align-self:start;font-weight:600;font-size:1.3rem;white-space:nowrap;text-shadow:0 2px 0 rgb(0 0 0/.5);line-height:1.2}
+.row-note{grid-area:note;color:#ecd9b4;font-size:.95rem;margin-top:2px}
+.row-note span{color:var(--mustard);white-space:nowrap}
+.row-book{grid-area:book;justify-self:start;margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--mustard);color:var(--brown);font-weight:700;font-size:.95rem;cursor:pointer;transition:transform 160ms var(--ease)}
+.row-book b{display:inline-block;transition:transform 200ms var(--ease)}
+@media (hover:hover){.row-book:hover b{transform:translateX(4px)}}
+.row-book:active{transform:scale(.96)}
+@media (min-width:600px){.row{grid-template-columns:auto 1fr auto auto;grid-template-areas:"name dots price book" "note note note book";align-items:center}.row-dots{display:block}.row-book{margin:0 0 0 10px;justify-self:end}.row-name{font-size:1.15rem}}
+@media (min-width:1000px){.price-grid{grid-template-columns:4fr 7fr;align-items:start}.price-head{position:sticky;top:130px}.board{rotate:.6deg}}
+
+/* Salon: Tapete + Fotoalbum */
+.salon{background-color:#f0dcb6;background-image:radial-gradient(circle,#e8bf7f 0 9px,transparent 10px),radial-gradient(circle,transparent 0 17px,#ebc78f 18px 22px,transparent 23px);background-size:64px 64px;background-position:0 0,32px 32px}
+.salon-grid{display:grid;gap:56px}
+.salon-txt{background:var(--creme);border-radius:28px;padding:clamp(26px,4vw,48px);box-shadow:0 24px 50px -30px rgb(43 24 16/.5)}
+.salon-txt .wl{margin-top:20px;color:var(--rust)}
+.prints{display:grid;grid-template-columns:repeat(12,1fr);align-items:start;padding:8px}
+.print{position:relative;background:#fffaf1;padding:10px;border-radius:10px;box-shadow:0 22px 36px -18px rgb(43 24 16/.55);transition:rotate 400ms var(--ease)}
+.print::before,.print::after{content:'';position:absolute;width:34px;height:34px;background:var(--brown);clip-path:polygon(0 0,100% 0,0 100%);top:-4px;left:-4px;opacity:.9}
+.print::after{left:auto;right:-4px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.ph{aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 50% 118%,#f3cf73 0 22%,#eeac52 0 36%,#e68a3a 0 50%,#d8692a 0 64%,#f1c878 0)}
+.ph-t{aspect-ratio:2/3}
+.ph img{width:100%;height:100%;object-fit:cover}
+.print figcaption{position:absolute;bottom:-14px;left:18px;z-index:1;font-size:.72rem}
+.p1{grid-column:1/-1;rotate:-1.5deg}
+.p2{grid-column:1/7;margin-top:28px;rotate:2.5deg}
+.p3{grid-column:7/13;margin-top:64px;rotate:-2deg}
+.p2 .dymo{--tape:var(--rust)}.p3 .dymo{--tape:var(--avo-d)}
+@media (hover:hover){.print:hover{rotate:0deg}}
+.salon-txt .h2{font-size:clamp(2.5rem,4.4vw,3.6rem)}
+@media (min-width:1000px){.salon-grid{grid-template-columns:7fr 5fr;align-items:center;gap:72px}.prints{order:-1}.p1{grid-column:1/11}.p1 figcaption{left:auto;bottom:auto;right:-18px;top:28px;rotate:5deg}.p2{grid-column:2/6;margin-top:-90px}.p3{grid-column:7/12;margin-top:-30px}}
+
+/* Team: runde Salonspiegel */
+.team{background:var(--mustard)}
+.team .eyebrow{color:var(--brown)}
+.team .h2{text-shadow:.045em .045em 0 var(--creme)}
+.team-head{max-width:40em}
+.mates{display:grid;gap:56px;margin-top:56px}
+.mate{display:grid;grid-template-columns:clamp(112px,24vw,190px) 1fr;gap:16px 22px;align-items:center}
+.mirror{container-type:inline-size;aspect-ratio:1;border-radius:50%;padding:7%;background:conic-gradient(from 200deg,#fdfaf3,#a8a194 18%,#f1ece2 32%,#7c766b 50%,#ebe5da 66%,#9d968a 82%,#fdfaf3);box-shadow:0 22px 34px -16px rgb(43 24 16/.55),inset 0 0 0 2px rgb(255 255 255/.5)}
+.glass{position:relative;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#fff6e6 0 10%,#f0d9b5 40%,#d4ab78 76%,#b98a57);box-shadow:inset 0 6px 18px rgb(43 24 16/.35)}
+.glass::after{content:'';position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 38%,rgb(255 255 255/.65) 44%,transparent 50%,transparent 55%,rgb(255 255 255/.4) 58%,transparent 61%);transform:translateX(-60%)}
+.mate.in .glass::after{animation:glint 1.6s .3s var(--ease) both}
+@media (hover:hover){.mate:hover .glass::after{animation:glint2 1.2s var(--ease) both}}
+@keyframes glint{to{transform:translateX(45%)}}
+@keyframes glint2{from{transform:translateX(-60%)}to{transform:translateX(45%)}}
+.mono{font:400 48cqi/1 var(--d);color:var(--brown);text-shadow:.05em .05em 0 var(--orange);translate:0 -4%}
+.mate .dymo{font-size:1rem;margin-bottom:12px}
+.role{font-weight:700}
+.bio{margin-top:6px}
+.mate-book{grid-column:1/-1}
+.mini{font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 16px;border:2px solid var(--brown);border-radius:999px;background:var(--creme);font-weight:600;font-size:.95rem;line-height:1.2;cursor:pointer;transition:transform 160ms var(--ease)}
+@media (hover:hover){.chip:hover{background:var(--brown);color:var(--creme)}}
+.chip:active{transform:scale(.96)}
+@media (min-width:1000px){.mates{grid-template-columns:1.12fr 1fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}.mate{grid-template-columns:1fr}.mirror{width:min(100%,320px)}.mate:nth-child(2){margin-top:110px}.mate:nth-child(3){margin-top:40px}.mate:nth-child(n+2) .mirror{width:min(88%,280px)}}
+
+/* Termin: vergilbte Terminkarte */
+.book-grid{display:grid;gap:48px}
+.book-grid>*,.hero-grid>*,.price-grid>*,.salon-grid>*,.visit-grid>*{min-width:0}
+.book-txt p{max-width:30em;color:#eadcc4}
+.book-txt p+p{margin-top:1em}
+.book-txt a{color:var(--mustard);font-weight:600}
+.card{position:relative;z-index:0;color:var(--brown);padding:clamp(20px,4vw,46px) clamp(16px,4vw,46px)}
+.card::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:20px;background:radial-gradient(ellipse at 50% 35%,#f8ebcb 30%,#ecd29d 100%);box-shadow:inset 0 0 60px rgb(176 120 50/.3),0 2px 0 #d8bb85,0 50px 70px -30px rgb(0 0 0/.65)}
+.card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:14px;border-bottom:3px double rgb(74 44 29/.5)}
+.card-title{font:400 clamp(2rem,5vw,2.8rem)/1 var(--d);text-shadow:.04em .04em 0 var(--mustard)}
+.card-sub{font-size:.85rem;color:var(--soft);font-weight:500}
+.lines{margin:6px 0 0}
+.lines div{display:grid;grid-template-columns:5.2em 1fr;align-items:baseline;gap:10px;min-height:52px;padding:12px 0 6px;border-bottom:2px dotted rgb(74 44 29/.35)}
+.lines dt{font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:var(--soft)}
+.lines dd{margin:0;font:400 1.2rem/1.3 var(--d);color:var(--rust)}
+.lines dd small{display:inline-block;font:500 .85rem 'Outfit',sans-serif;color:var(--soft);margin-left:6px;white-space:nowrap}
+.ink{animation:ink .45s var(--ease)}
+@keyframes ink{from{opacity:0;transform:translateX(-8px)}}
+.stamp{position:absolute;right:3%;top:clamp(92px,13vw,118px);width:clamp(122px,28%,184px);color:#b23c16;opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stamped .stamp{animation:stamp .5s cubic-bezier(.2,.9,.3,1.15) forwards}
+.stamped{animation:thud .35s .22s ease-out}
+@keyframes stamp{0%{opacity:0;transform:scale(2.1) rotate(4deg)}60%{opacity:.92;transform:scale(.95) rotate(-13deg)}100%{opacity:.9;transform:scale(1) rotate(-12deg)}}
+@keyframes thud{35%{transform:translateY(3px)}70%{transform:translateY(-1px)}}
+.perf{margin:30px -6px 0;border-top:2px dashed rgb(74 44 29/.35)}
+.step{border:0;margin:0;padding:26px 0 0;min-width:0}
+html.js .step{animation:up .3s var(--ease)}
+.step legend{float:left;width:100%;display:flex;align-items:center;gap:12px;padding:0;margin-bottom:16px;font:400 1.35rem/1.2 var(--d)}
+.step legend+*{clear:both}
+.n{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--brown);color:var(--mustard);font:700 .95rem 'Outfit',sans-serif}
+.opts{display:grid;gap:10px}
+.o-service{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.o-master{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.opt{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt-in{display:flex;justify-content:space-between;align-items:center;gap:12px;height:100%;min-height:52px;padding:10px 16px;border:2px solid rgb(74 44 29/.5);border-radius:14px;background:rgb(255 251 240/.6);line-height:1.25;transition:transform 160ms var(--ease)}
+.opt-in small{font-size:.85rem;white-space:nowrap}
+.opt:active .opt-in{transform:scale(.97)}
+@media (hover:hover){.opt input:not(:disabled):not(:checked)+.opt-in:hover{border-color:var(--brown);background:#fffaf0}}
+.opt input:checked+.opt-in{background:var(--brown);border-color:var(--brown);color:var(--creme)}
+.opt input:focus-visible+.opt-in{outline:3px solid var(--rust);outline-offset:2px}
+.opt input:disabled+.opt-in{opacity:.5;cursor:not-allowed;background:repeating-linear-gradient(-45deg,transparent 0 6px,rgb(74 44 29/.12) 6px 8px)}
+.o-master .opt-in{justify-content:flex-start}
+.o-master .opt-in>span:last-child{display:grid}
+.o-master small{white-space:normal}
+.o-master .nf{color:var(--rust);font-weight:600;margin-top:2px}
+.opt input:checked+.opt-in .nf{color:var(--mustard)}
+.mono-s{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--orange);color:var(--brown);font:400 1.35rem/1 var(--d)}
+.o-date{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 4px 12px;margin:0 -4px}
+.day{flex:0 0 64px;scroll-snap-align:start}
+.day .opt-in{position:relative;overflow:hidden;flex-direction:column;justify-content:center;gap:0;min-height:82px;padding:16px 2px 6px;border-radius:12px;text-align:center}
+.day .opt-in::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;background:var(--orange)}
+.day.closed .opt-in::before{background:rgb(74 44 29/.4)}
+.d-wd{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.d-n{font:400 1.55rem/1.1 var(--d)}
+.d-m{font-size:.72rem;white-space:nowrap}
+@media (min-width:560px){.o-date{display:grid;grid-template-columns:repeat(7,1fr);overflow:visible;padding:0;margin:0}}
+.live{color:var(--soft);font-weight:500;margin:-4px 0 12px}
+.t-h{font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;color:var(--soft);margin:4px 0 8px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-bottom:14px}
+.times .opt-in{justify-content:center;min-height:46px;padding:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.fields{display:grid;gap:16px}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}
+.field label small{font-weight:400;color:var(--soft)}
+.field input{width:100%;min-height:50px;padding:10px 14px;border:2px solid rgb(74 44 29/.6);border-radius:12px;background:#fffaf0;font-size:1.05rem}
+.field input:focus{outline:3px solid var(--rust);outline-offset:1px;border-color:var(--brown)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:.95rem;line-height:1.45;cursor:pointer}
+.consent input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--brown)}
+.consent small{display:block;color:var(--soft);margin-top:2px}
+.err{margin-top:16px;padding:10px 14px;border-left:4px solid #b33a14;border-radius:8px;background:#fbe1d3;color:#8f1d0b;font-weight:600}
+.err:empty{display:none}
+.send{margin-top:22px;width:100%}
+.spin{display:none;width:1.2em;height:1.2em;border-radius:50%;background:repeating-conic-gradient(var(--brown) 0 15deg,transparent 0 30deg);-webkit-mask:radial-gradient(circle,transparent 28%,#000 30%);mask:radial-gradient(circle,transparent 28%,#000 30%)}
+.busy .spin{display:inline-block;animation:spin .9s linear infinite}
+.busy{pointer-events:none}
+.done{padding-top:30px}
+html.js .done>*{animation:up .5s var(--ease) both}
+.done>:nth-child(2){animation-delay:.35s!important}.done>:nth-child(3){animation-delay:.42s!important}.done>:nth-child(4){animation-delay:.5s!important}
+.done-h{font:400 clamp(1.7rem,4vw,2.3rem)/1.1 var(--d);margin-bottom:6px;outline:0}
+.aside{display:block;font-size:.9rem;color:var(--soft);margin-bottom:14px}
+.done p+p{margin-top:10px}
+.done .cta{margin-top:24px}
+.done-small{font-size:.95rem;color:var(--soft)}
+.done-small a{color:var(--rust);font-weight:600}
+@media (min-width:600px){.fields{grid-template-columns:1fr 1fr}.f-email{grid-column:1/-1}.send{width:auto}}
+@media (min-width:1000px){.book-grid{grid-template-columns:4fr 7fr;align-items:start;gap:64px}.book-txt{position:sticky;top:140px}.card::before{rotate:-1deg}}
+
+/* Kontakt */
+.visit-grid{display:grid;gap:56px;align-items:start}
+.hang{justify-self:center;display:grid;justify-items:center;transform-origin:50% 0;width:min(100%,280px)}
+.hang.in{animation:swing 2.6s ease-in-out}
+@media (hover:hover){.hang:hover{animation:swing2 1.8s ease-in-out}}
+@keyframes swing{0%{rotate:14deg}18%{rotate:-9deg}36%{rotate:6deg}54%{rotate:-3deg}72%{rotate:1.5deg}100%{rotate:0deg}}
+@keyframes swing2{0%{rotate:0deg}15%{rotate:-7deg}35%{rotate:5deg}55%{rotate:-2.5deg}75%{rotate:1deg}100%{rotate:0deg}}
+.nail{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#8b8378);box-shadow:0 2px 3px rgb(0 0 0/.3)}
+.cord{width:70%;height:56px;margin-top:-8px}
+.sign{width:100%;margin-top:-6px;padding:20px 18px 24px;border-radius:20px;background:var(--brown);color:var(--creme);text-align:center;box-shadow:inset 0 0 0 5px var(--brown),inset 0 0 0 8px var(--mustard),0 26px 34px -16px rgb(43 24 16/.55)}
+.sign-s{display:block;font-weight:600;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mustard)}
+.sign-b{display:block;font:400 2.1rem/1.15 var(--d);text-shadow:.05em .05em 0 var(--orange)}
+.visit-txt address{font-style:normal;font-size:1.3rem;line-height:1.45;font-weight:500}
+.visit-txt .note{margin:10px 0 4px;color:var(--soft)}
+.visit-txt .cta{margin-top:24px}
+.hours-box{background:#fbf3e3;border:2px solid var(--brown);border-radius:24px;padding:24px clamp(16px,3vw,28px)}
+.hours-box h3{font:400 1.6rem/1.1 var(--d);margin-bottom:12px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid rgb(74 44 29/.14)}
+.hours li:last-child{border-bottom:0}
+.hours .today{background:var(--mustard);border-radius:10px;font-weight:700;border-color:transparent}
+.hours em{font-style:normal;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;background:var(--brown);color:var(--creme);padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+@media (min-width:700px){.visit-grid{grid-template-columns:240px 1fr}.hours-box{grid-column:2}}
+@media (min-width:1100px){.visit-grid{grid-template-columns:260px 1.1fr 1fr;gap:64px}.hours-box{grid-column:auto}}
+
+/* Footer */
+.ftr{padding-bottom:36px}
+.stripes{display:block;width:100%;height:clamp(70px,9vw,130px)}
+.ftr-in{display:grid;gap:14px;padding-top:28px}
+.ftr-mark{font:400 clamp(3.2rem,11vw,8rem)/1 var(--d);text-shadow:.04em .04em 0 var(--orange),.08em .08em 0 var(--mustard)}
+.ftr-in p{color:#eadcc4}
+.ftr-in a{color:var(--mustard)}
+.demo{font-size:.85rem;margin-top:16px;padding-top:16px;border-top:1px solid rgb(245 233 212/.2)}
+
+@view-transition { navigation: auto; }
+img[src="img/hero.webp"] { view-transition-name: hero; }
+::view-transition-group(hero) { animation-duration: .65s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* Motion: groovige Reveals */
+@media (prefers-reduced-motion:no-preference){
+html.js .rvs>*{opacity:0;translate:0 24px;transition:opacity .7s var(--ease) calc(var(--i,0)*70ms),translate .8s var(--ease) calc(var(--i,0)*70ms)}
+html.js .rvs.in>*{opacity:1;translate:none}
+html.js .rvs .h2{translate:0 .35em;rotate:-3deg;transition-property:opacity,translate,rotate;transition-duration:.9s}
+html.js .rvs.in .h2{rotate:0deg}
+html.js .board .row{opacity:0;translate:-18px 0;transition:opacity .5s var(--ease) calc(.2s + var(--i,0)*60ms),translate .6s var(--ease) calc(.2s + var(--i,0)*60ms)}
+html.js .board.in .row{opacity:1;translate:none}
+html.js .print .ph{clip-path:inset(100% 0 0 0 round 6px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) .1s}
+html.js .print.in .ph{clip-path:inset(0 0 0 0 round 6px)}
+html.js .print .ph img{scale:1.3;transition:scale 1.4s var(--ease) .1s}
+html.js .print.in .ph img{scale:1.12}
+html.js .p2{transition-delay:.1s}html.js .p3{transition-delay:.2s}
+html.js .p2 .ph,html.js .p2 .ph img{transition-delay:.2s}html.js .p3 .ph,html.js .p3 .ph img{transition-delay:.3s}
+html.js .mate:nth-child(2){transition-delay:.1s}html.js .mate:nth-child(3){transition-delay:.2s}
+html.js .mirror{scale:.85;rotate:-25deg;transition:scale .9s cubic-bezier(.3,1.4,.5,1),rotate .9s var(--ease)}
+html.js .mate.in .mirror{scale:1;rotate:0deg}
+html.js .stripes path{transform:translateY(46px);transition:transform 1s var(--ease)}
+html.js .ftr.in .stripes path{transform:none}
+html.js .ftr .stripes path:nth-of-type(2){transition-delay:.08s}html.js .ftr .stripes path:nth-of-type(3){transition-delay:.16s}html.js .ftr .stripes path:nth-of-type(4){transition-delay:.24s}
+}
+/* Buchung */
+.opt-in{transition:transform 160ms var(--ease),background-color .2s,border-color .2s,color .2s}
+.opt input:checked+.opt-in{animation:sel .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sel{40%{transform:scale(1.05) rotate(-1deg)}}
+html.js .day,html.js .times .opt{animation:up .45s var(--ease) calc(var(--i,0)*30ms) both}
+.busy #send-l{animation:breathe .7s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.55}}
+.card::after{content:'';position:absolute;z-index:-1;right:3%;top:clamp(92px,13vw,118px);width:clamp(122px,28%,184px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(var(--mustard) 0 8deg,transparent 0 16deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent);opacity:0;pointer-events:none}
+.stamped::after{animation:burst 1.2s .28s var(--ease) both}
+@keyframes burst{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(2.2) rotate(50deg)}}
+/* Mikro */
+.logo{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+@media (hover:hover) and (pointer:fine){.logo:hover{transform:rotate(-3deg) scale(1.04)}.hdr-tel:hover{transform:rotate(-14deg)}.badge:hover{rotate:8deg;transition:rotate .5s cubic-bezier(.3,1.5,.5,1)}}
+.wl:active{transform:scale(.97)}
+
+/* Scroll-Reveal nur mit JS */
+html.js .rv{opacity:0;translate:0 28px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+html.js .rv.in{opacity:1;translate:none}
+.noimg{visibility:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}html{scroll-behavior:auto}html.js .rv{translate:none}}
+@media (min-width:760px){:root{--gut:40px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#termin">Direkt zur Terminbuchung</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="Salon Sonja – zum Seitenanfang">Salon Sonja</a>
+    <nav class="nav" aria-label="Hauptnavigation"><a class="wl" href="#preise">Preise</a><a class="wl" href="#salon">Salon</a><a class="wl" href="#team">Team</a><a class="wl" href="#kontakt">Kontakt</a></nav>
+    <a class="hdr-tel" href="tel:+493410001974" aria-label="Anrufen: 0341 000 19 74"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+    <a class="btn" href="#termin"><span>Termin<span class="hide-s"> buchen</span></span></a>
+  </div>
+</header>
+
+<main id="top" style="overflow-x:clip">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="tapes"><span class="dymo">Friseur seit 1974</span> <span class="dymo">Leipzig-Connewitz</span></p>
+      <h1 id="h1" class="mark"><span>Salon</span> <span>Sonja</span></h1>
+      <p class="lead">Die Moden kommen und gehen. <span class="wave-u">Die Welle bleibt.</span></p>
+      <p class="hero-p">Waschen, Schneiden, Föhnen, Wasserwelle, Dauerwelle und Farbe für Damen – und ein ordentlicher Schnitt für Herren. Mitten in Connewitz, mit ruhiger Hand und ohne Getue.</p>
+      <div class="cta"><a class="btn" href="#termin">Termin buchen</a><a class="btn btn-ghost" href="#preise">Preise ansehen</a></div>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span data-status data-compact>Di–Fr 8–18 Uhr, Sa 8–12 Uhr</span></p>
+    </div>
+    <div class="hero-art">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="arch"><img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Friseurin dreht einer älteren Dame Lockenwickler ein, dahinter Trockenhauben und eine Einrichtung in Orange und Braun"></div>
+      <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#e8b13a" stroke="#4a2c1d" stroke-width="2.5"/><circle cx="60" cy="60" r="35" fill="none" stroke="#4a2c1d" stroke-width="1.5" stroke-dasharray="2 4"/><path id="bp" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" fill="none"/><text font-family="Outfit" font-weight="700" font-size="10.5" fill="#4a2c1d"><textPath href="#bp" textLength="280" lengthAdjust="spacing">FRISEUR • LEIPZIG • CONNEWITZ •</textPath></text><text x="60" y="55" text-anchor="middle" font-family="Outfit" font-weight="600" font-size="11" fill="#4a2c1d">seit</text><text x="60" y="77" text-anchor="middle" font-family="Shrikhand" font-size="21" fill="#4a2c1d">1974</text></svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee dark" aria-hidden="true"><div class="mq"><span>Waschen</span><i></i><span>Schneiden</span><i></i><span>Föhnen</span><i></i><span>Legen</span><i></i><span>Wellen</span><i></i><span>Färben</span><i></i><span>seit 1974</span><i></i><span>Connewitz</span><i></i><span>Waschen</span><i></i><span>Schneiden</span><i></i><span>Föhnen</span><i></i><span>Legen</span><i></i><span>Wellen</span><i></i><span>Färben</span><i></i><span>seit 1974</span><i></i><span>Connewitz</span><i></i></div></div>
+
+<section id="preise" class="sec" aria-labelledby="h-preise">
+  <div class="wrap price-grid">
+    <div class="price-head copy rvs">
+      <p class="eyebrow">Preisliste</p>
+      <h2 id="h-preise" class="h2">Preise wie früher <span class="fast">(fast)</span></h2>
+      <p>Was auf der Tafel steht, das gilt. Nur bei Dauerwelle und Farbe kommt es auf Haarlänge und Aufwand an – deshalb das kleine „ab“. Was es am Ende wird, besprechen wir vorher mit Ihnen, nicht hinterher an der Kasse.</p>
+      <p>Neben jeder Zeile steckt ein Termin-Knopf. Einmal drücken, und die Terminkarte ist schon halb ausgefüllt.</p>
+    </div>
+    <div class="board rv">
+      <p class="board-top" aria-hidden="true">Salon Sonja · Preise</p>
+      <ul class="rows" id="prices"></ul>
+      <noscript><p>Herrenschnitt 22 € · Waschen, Schneiden, Föhnen 38 € · Wasserwelle &amp; Legen 29 € · Dauerwelle ab 59 € · Färben ab 45 € · Seniorenschnitt 18 €</p></noscript>
+      <p class="board-foot">Alle Preise in Euro inkl. MwSt. · Zeiten sind Richtwerte</p>
+    </div>
+  </div>
+</section>
+
+<section id="salon" class="sec salon" aria-labelledby="h-salon">
+  <div class="wrap salon-grid">
+    <div class="salon-txt copy rv">
+      <p class="eyebrow">Der Salon</p>
+      <h2 id="h-salon" class="h2">Hier wird noch gelegt.</h2>
+      <p>Wasserwelle, Wickler, Trockenhaube – was anderswo längst aus dem Programm geflogen ist, gehört bei uns zum ganz normalen Dienstag. Genau wie der schnelle Herrenschnitt zwischendurch und die Dauerwelle, die plötzlich wieder alle wollen.</p>
+      <p>Seit 1974 schneidet Salon Sonja in Connewitz. Die Frisuren sind seitdem ein paarmal aus der Mode gekommen und wieder zurück. Wir haben einfach weitergemacht.</p>
+      <a class="wl" href="#termin">Zur Terminkarte →</a>
+    </div>
+    <div class="prints">
+      <figure class="print p1 rv"><div class="ph"><img data-par=".04" src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Salon mit orangefarbenen Stühlen, einer Reihe verchromter Trockenhauben, runden Spiegeln und brauner Fliesenwand"></div><figcaption class="dymo">Der Laden</figcaption></figure>
+      <figure class="print p2 rv"><div class="ph ph-t"><img src="img/work-1.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Glänzende, voluminöse Locken im Stil der 70er, von hinten fotografiert"></div><figcaption class="dymo">Locken mit Schwung</figcaption></figure>
+      <figure class="print p3 rv"><div class="ph ph-t"><img src="img/work-2.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Bunte Lockenwickler, Schildpattkamm, Haarwasser und Haarnetz auf einer orangefarbenen Theke"></div><figcaption class="dymo">Nie aus der Mode</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sec team" aria-labelledby="h-team">
+  <div class="wrap">
+    <div class="team-head copy rvs">
+      <p class="eyebrow">Team</p>
+      <h2 id="h-team" class="h2">Drei Paar Hände</h2>
+      <p>Tippen Sie bei einer der drei auf eine Leistung – dann steht auf der Terminkarte schon, was und bei wem.</p>
+    </div>
+    <ul class="mates" id="mates"></ul>
+  </div>
+</section>
+
+<section id="termin" class="sec dark" aria-labelledby="h-termin">
+  <div class="wrap book-grid">
+    <div class="book-txt rvs">
+      <p class="eyebrow">Online-Termin</p>
+      <h2 id="h-termin" class="h2">Termin? Gerne.</h2>
+      <p>Suchen Sie sich in Ruhe etwas aus – die Terminkarte füllt sich dabei von selbst. Wie früher, nur ohne Kuli.</p>
+      <p>Online buchbar sind immer die nächsten <span id="ahead">21</span> Tage. Ruhetage sehen Sie gleich im Kalender.</p>
+      <p>Lieber am Telefon? <a href="tel:+493410001974">0341&nbsp;000&nbsp;19&nbsp;74</a><br><span data-compact>Di–Fr 8–18 Uhr, Sa 8–12 Uhr</span></p>
+    </div>
+    <div class="card" id="card">
+      <div class="card-head">
+        <h3 class="card-title">Terminkarte</h3>
+        <p class="card-sub">Salon Sonja · Karl-Liebknecht-Str. 97</p>
+      </div>
+      <dl class="lines">
+        <div><dt>Leistung</dt><dd data-line="service"></dd></div>
+        <div><dt>bei</dt><dd data-line="master"></dd></div>
+        <div><dt>am</dt><dd data-line="date"></dd></div>
+        <div><dt>um</dt><dd data-line="time"></dd></div>
+      </dl>
+      <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.7 0 0 0 1.55" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter><path id="sr" d="M100 100m-73 0a73 73 0 1 1 146 0a73 73 0 1 1-146 0"/></defs><g filter="url(#ink)" fill="currentColor" stroke="currentColor"><circle cx="100" cy="100" r="94" fill="none" stroke-width="6"/><circle cx="100" cy="100" r="58" fill="none" stroke-width="2.5"/><text font-family="Outfit" font-weight="700" font-size="15" stroke="none"><textPath href="#sr" textLength="452" lengthAdjust="spacing">SALON SONJA • LEIPZIG • SEIT 1974 •</textPath></text><text x="100" y="101" text-anchor="middle" font-family="Shrikhand" font-size="23" stroke="none">gebucht</text><text id="stamp-date" x="100" y="126" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="15" letter-spacing="2" stroke="none"></text></g></svg>
+      <noscript><p>Für die Online-Buchung bitte JavaScript aktivieren – oder einfach anrufen: 0341 000 19 74.</p></noscript>
+      <form id="bk" novalidate>
+        <div class="perf" aria-hidden="true"></div>
+        <fieldset class="step" id="s-service"><legend tabindex="-1"><span class="n">1</span>Was darf’s sein?</legend><div class="opts o-service" id="o-service"></div></fieldset>
+        <fieldset class="step" id="s-master" hidden><legend tabindex="-1"><span class="n">2</span>Bei wem?</legend><div class="opts o-master" id="o-master"></div></fieldset>
+        <fieldset class="step" id="s-date" hidden><legend tabindex="-1"><span class="n">3</span>An welchem Tag?</legend><div class="o-date" id="o-date"></div></fieldset>
+        <fieldset class="step" id="s-time" hidden><legend tabindex="-1"><span class="n">4</span>Um wie viel Uhr?</legend><p class="live" id="live" aria-live="polite"></p><div id="o-time"></div></fieldset>
+        <fieldset class="step" id="s-contact" hidden><legend tabindex="-1"><span class="n">5</span>Wie erreichen wir Sie?</legend>
+          <div class="fields">
+            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <div class="field f-email"><label for="f-email">E-Mail <small>(freiwillig, für die Bestätigung)</small></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+          </div>
+          <label class="consent"><input id="f-consent" type="checkbox" required><span>Ich bin einverstanden, dass Salon Sonja meine Angaben speichert, um den Termin zu verwalten.<small>Demo: Ihre Angaben bleiben nur in diesem Browser.</small></span></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn send" id="send" type="submit"><span class="spin" aria-hidden="true"></span><span id="send-l">Termin eintragen</span></button>
+        </fieldset>
+      </form>
+      <div class="done" id="done" hidden>
+        <h3 class="done-h" id="done-h" tabindex="-1">Nu glar – Sie sind eingetragen!</h3>
+        <span class="aside">(Sächsisch für: aber selbstverständlich.)</span>
+        <p id="done-txt"></p>
+        <p class="done-small">Falls doch etwas dazwischenkommt: kurz anrufen unter <a href="tel:+493410001974">0341&nbsp;000&nbsp;19&nbsp;74</a>.</p>
+        <div class="cta"><a class="btn" id="ics" href="#" download="termin.ics">In Kalender eintragen</a><button class="btn btn-ghost" id="again" type="button">Noch einen Termin buchen</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="sec" aria-labelledby="h-kontakt">
+  <div class="wrap visit-grid">
+    <div class="hang" aria-hidden="true">
+      <span class="nail"></span>
+      <svg class="cord" viewBox="0 0 100 56" preserveAspectRatio="none"><path d="M50 2L4 54M50 2l46 52" stroke="#4a2c1d" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <p class="sign"><span class="sign-s" id="sign-s">Herzlich</span><span class="sign-b" id="sign-b">willkommen</span></p>
+    </div>
+    <div class="visit-txt rvs">
+      <p class="eyebrow">Kontakt</p>
+      <h2 id="h-kontakt" class="h2">Kommen Sie vorbei</h2>
+      <address>Salon Sonja<br>Karl-Liebknecht-Straße 97<br>04275 Leipzig</address>
+      <p class="note">Direkt auf der KarLi, mitten in Connewitz.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span data-status data-compact>Di–Fr 8–18 Uhr, Sa 8–12 Uhr</span></p>
+      <div class="cta"><a class="btn" href="https://www.openstreetmap.org/search?query=Karl-Liebknecht-Stra%C3%9Fe%2097%2C%2004275%20Leipzig" target="_blank" rel="noopener">Route planen</a><a class="btn btn-ghost" href="tel:+493410001974">0341 000 19 74</a></div>
+    </div>
+    <div class="hours-box">
+      <h3>Öffnungszeiten</h3>
+      <ul class="hours" id="hours"><li data-compact>Di–Fr 8–18 Uhr, Sa 8–12 Uhr</li></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr dark rvf">
+  <svg class="stripes" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><rect width="1440" height="100" fill="#f5e9d4"/><path d="M0 46C300 46 420 6 720 6s420 40 720 40V130H0z" fill="#e2742b"/><path d="M0 62C300 62 420 22 720 22s420 40 720 40V130H0z" fill="#e8b13a"/><path d="M0 78C300 78 420 38 720 38s420 40 720 40V130H0z" fill="#8a9a3b"/><path d="M0 94C300 94 420 54 720 54s420 40 720 40V130H0z" fill="#4a2c1d"/></svg>
+  <div class="wrap ftr-in">
+    <p class="ftr-mark">Salon Sonja</p>
+    <p>Friseur seit 1974 · Karl-Liebknecht-Straße 97 · 04275 Leipzig · <a href="tel:+493410001974">0341 000 19 74</a></p>
+    <p class="demo">Demo-Konzept – Salon, Personen und Adresse sind frei erfunden.</p>
+  </div>
+</footer>
+
+<script id="salon-data" type="application/json">
+{ "name": "Salon Sonja", "address": "Karl-Liebknecht-Straße 97, 04275 Leipzig", "phone": "0341 000 19 74", "du": false,
+  "hours": [null, null, ["08:00","18:00"], ["08:00","18:00"], ["08:00","18:00"], ["08:00","18:00"], ["08:00","12:00"]],
+  "step": 30, "daysAhead": 21,
+  "services": [
+    { "id": "damen", "name": "Waschen, Schneiden, Föhnen", "min": 45, "price": 38, "note": "Der Klassiker, alles in einem Rutsch." },
+    { "id": "legen", "name": "Wasserwelle & Legen", "min": 45, "price": 29, "note": "Auf Wickler gelegt, unter der Haube getrocknet – hält bis zum nächsten Waschtag." },
+    { "id": "welle", "name": "Dauerwelle", "min": 120, "price": 59, "from": true, "note": "Locken mit Ausdauer. Der Preis richtet sich nach der Haarlänge." },
+    { "id": "farbe", "name": "Färben", "min": 90, "price": 45, "from": true, "note": "Nur der Ansatz oder alles – von Aschblond bis Kastanie." },
+    { "id": "herren", "name": "Herrenschnitt", "min": 30, "price": 22, "note": "Kurz, ordentlich, Nacken sauber ausrasiert." },
+    { "id": "senioren", "name": "Seniorenschnitt (ab 65)", "min": 30, "price": 18, "note": "Für Damen und Herren ab 65 – in aller Ruhe." }
+  ],
+  "masters": [
+    { "id": "sonja", "name": "Sonja", "role": "Friseurmeisterin, seit 1974", "services": ["damen", "welle", "legen", "farbe", "senioren"], "bio": "Hat 1974 angefangen und legt eine Wasserwelle, ohne hinzusehen. Sie sieht trotzdem hin." },
+    { "id": "kerstin", "name": "Kerstin", "role": "Friseurin", "services": ["damen", "welle", "legen", "farbe", "senioren", "herren"], "bio": "Die Einzige, die wirklich alles auf der Tafel macht – vom Herrenschnitt bis zur Dauerwelle." },
+    { "id": "ronny", "name": "Ronny", "role": "Herrenfriseur", "services": ["herren", "senioren"], "bio": "Herrenschnitt, Seniorenschnitt, fertig. Smalltalk gibt’s auf Wunsch." }
+  ] }
+</script>
+<script src="booking.js"></script>
+<script>
+(() => {
+  const B = window.Booking, cfg = B.cfg;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const WD = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+  const hr = (t) => (t.endsWith(':00') ? String(+t.slice(0, 2)) : t.replace(/^0/, '')); // "08:00" → "8"
+
+  // Bilder fehlen? Dann bleibt der gestaltete Hintergrund sichtbar statt eines kaputten Bild-Symbols
+  for (const i of document.images) {
+    const hide = () => i.classList.add('noimg');
+    if (i.complete && !i.naturalWidth) hide(); else i.addEventListener('error', hide);
+  }
+
+  /* Öffnungszeiten & Status – alles aus salon-data */
+  const week = [1, 2, 3, 4, 5, 6, 0], today = new Date().getDay();
+  const groups = [];
+  for (const d of week) {
+    const h = cfg.hours[d], g = groups.at(-1), k = h ? h.join() : '';
+    if (g && g.k === k) g.to = d; else groups.push({ k, h, from: d, to: d });
+  }
+  const compact = groups.filter((g) => g.h).map((g) => `${WD[g.from].slice(0, 2)}${g.to !== g.from ? '–' + WD[g.to].slice(0, 2) : ''} ${hr(g.h[0])}–${hr(g.h[1])} Uhr`).join(', ');
+  $$('[data-compact]').forEach((e) => (e.textContent = compact));
+  $('#ahead').textContent = cfg.daysAhead;
+  $('#hours').innerHTML = week.map((d) => {
+    const h = cfg.hours[d];
+    return `<li${d === today ? ' class="today"' : ''}><span>${WD[d]}${d === today ? '<em>heute</em>' : ''}</span><span>${h ? `${hr(h[0])} – ${hr(h[1])} Uhr` : 'Ruhetag'}</span></li>`;
+  }).join('');
+
+  const now = new Date(), open = B.openNow(), nowMin = now.getHours() * 60 + now.getMinutes();
+  let status = 'Gerade geschlossen';
+  if (open) status = `Jetzt geöffnet – bis ${hr(open[1])} Uhr`;
+  else for (let i = 0; i < 8; i++) {
+    const d = new Date(now); d.setDate(d.getDate() + i);
+    const h = cfg.hours[d.getDay()];
+    if (!h || (i === 0 && nowMin >= toMin(h[0]))) continue;
+    status = `Geschlossen – ${i === 0 ? 'heute' : i === 1 ? 'morgen' : WD[d.getDay()]} ab ${hr(h[0])} Uhr wieder da`;
+    break;
+  }
+  $$('[data-status]').forEach((e) => (e.textContent = status));
+  document.body.dataset.open = open ? 1 : 0;
+  $('#sign-s').textContent = open ? 'Wir haben' : 'Leider';
+  $('#sign-b').textContent = open ? 'geöffnet' : 'geschlossen';
+
+  /* Preistafel */
+  $('#prices').innerHTML = cfg.services.map((s, i) => `<li class="row" style="--i:${i}"><h3 class="row-name">${esc(s.name)}</h3><span class="row-dots" aria-hidden="true"></span><p class="row-price">${B.price(s)}</p><p class="row-note">${esc(s.note)} <span>· ${s.min} Min.</span></p><button class="row-book" type="button" data-book="${s.id}">Termin<span class="vh"> für ${esc(s.name)}</span> <b aria-hidden="true">→</b></button></li>`).join('');
+
+  /* Team als Salonspiegel */
+  const tapes = ['var(--rust)', 'var(--avo-d)', 'var(--brown)'];
+  $('#mates').innerHTML = cfg.masters.map((m, i) => `<li class="mate rv"><div class="mirror" aria-hidden="true"><div class="glass"><span class="mono">${esc(m.name[0])}</span></div></div><div><h3 class="dymo" style="--tape:${tapes[i % 3]}">${esc(m.name)}</h3><p class="role">${esc(m.role)}</p><p class="bio">${esc(m.bio)}</p></div><div class="mate-book"><p class="mini">Termin bei ${esc(m.name)}:</p><ul class="chips">${cfg.services.filter((s) => m.services.includes(s.id)).map((s) => `<li><button class="chip" type="button" data-book="${s.id}" data-master="${m.id}">${esc(s.name)}</button></li>`).join('')}</ul></div></li>`).join('');
+
+  /* Buchung: Terminkarte */
+  const form = $('#bk'), card = $('#card'), done = $('#done'), errEl = $('#err');
+  const ORDER = ['service', 'master', 'date', 'time', 'contact'];
+  const steps = Object.fromEntries(ORDER.map((k) => [k, $('#s-' + k)]));
+  const st = {};
+  let busy = false;
+  const opt = (name, value, inner, dis, cls = '', style = '') => `<label class="opt ${cls}"${style ? ` style="${style}"` : ''}><input type="radio" name="${name}" value="${value}"${dis ? ' disabled' : ''}><span class="opt-in">${inner}</span></label>`;
+  const show = (n) => ORDER.forEach((k, i) => (steps[k].hidden = i > n));
+  const err = (m) => (errEl.textContent = m || '');
+  const short = (date) => B.formatDate(date, { weekday: 'short', day: 'numeric', month: 'numeric' });
+
+  function line(k, html) {
+    const dd = $(`[data-line="${k}"]`);
+    if (dd.innerHTML === html) return;
+    dd.innerHTML = html;
+    dd.classList.remove('ink');
+    if (html) { void dd.offsetWidth; dd.classList.add('ink'); }
+  }
+  function lines() {
+    const s = st.service && B.service(st.service);
+    line('service', s ? `${esc(s.name)}<small>${s.min} Min. · ${B.price(s)}</small>` : '');
+    line('master', st.master ? esc(B.master(st.master).name) : '');
+    line('date', st.date ? B.formatDate(st.date) : '');
+    line('time', st.time ? st.time + ' Uhr' : '');
+  }
+
+  $('#o-service').innerHTML = cfg.services.map((s) => opt('service', s.id, `<b>${esc(s.name)}</b><small>${s.min} Min. · ${B.price(s)}</small>`)).join('');
+
+  function renderMasters() {
+    $('#o-master').innerHTML = B.mastersFor(st.service).map((m) => {
+      const n = B.nextFree(m.id, st.service);
+      return opt('master', m.id, `<span class="mono-s" aria-hidden="true">${esc(m.name[0])}</span><span><b>${esc(m.name)}</b><small>${esc(m.role)}</small><small class="nf">${n ? `frei ab ${short(n.date)}, ${n.time}` : 'gerade ausgebucht'}</small></span>`, !n);
+    }).join('');
+  }
+  function renderDays() {
+    $('#o-date').innerHTML = B.days().map((d, i) => {
+      const free = d.open && B.slots(st.master, st.service, d.date).length > 0;
+      const wd = d.day.getDay(), note = !d.open ? 'Ruhetag' : free ? '' : 'belegt';
+      const month = d.day.toLocaleDateString('de-DE', { month: 'short' }).replace('.', '');
+      return opt('date', d.date, `<span class="d-wd" aria-hidden="true">${WD[wd].slice(0, 2)}</span><span class="d-n" aria-hidden="true">${d.day.getDate()}</span><span class="d-m" aria-hidden="true">${note || month}</span><span class="vh">${B.formatDate(d.date)}${note ? ', ' + note : ''}</span>`, !free, d.open ? 'day' : 'day closed', i ? '' : `grid-column-start:${((wd + 6) % 7) + 1}`);
+    }).join('');
+    stagger('#o-date .day');
+  }
+  const stagger = (sel) => $$(sel).forEach((o, i) => o.style.setProperty('--i', i));
+  function renderTimes() {
+    const times = B.slots(st.master, st.service, st.date);
+    $('#o-time').innerHTML = [['Vormittags', times.filter((t) => t < '12:00')], ['Nachmittags', times.filter((t) => t >= '12:00')]]
+      .filter((g) => g[1].length)
+      .map(([h, list]) => `<p class="t-h">${h}</p><div class="times">${list.map((t) => opt('time', t, t)).join('')}</div>`).join('');
+    stagger('#o-time .opt');
+    $('#live').textContent = `${B.formatDate(st.date)}: ${times.length > 1 ? times.length + ' freie Uhrzeiten' : times.length ? 'eine freie Uhrzeit' : 'leider schon alles belegt'}`;
+  }
+
+  form.addEventListener('change', (e) => {
+    const { name, value } = e.target;
+    if (name === 'service') { st.service = value; st.master = st.date = st.time = null; renderMasters(); show(1); }
+    else if (name === 'master') { st.master = value; st.date = st.time = null; renderDays(); show(2); }
+    else if (name === 'date') { st.date = value; st.time = null; renderTimes(); show(3); }
+    else if (name === 'time') { st.time = value; show(4); }
+    else return;
+    lines();
+    err('');
+    const next = steps[ORDER[ORDER.indexOf(name) + 1]];
+    if (e.isTrusted && next) requestAnimationFrame(() => next.scrollIntoView({ block: 'nearest' }));
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    if (!st.time) { err('Bitte wählen Sie zuerst eine Uhrzeit.'); return; }
+    const btn = $('#send'), label = $('#send-l');
+    busy = true; btn.classList.add('busy'); btn.setAttribute('aria-disabled', 'true'); label.textContent = 'Wird eingetragen …'; err('');
+    const r = await B.book({ service: st.service, master: st.master, date: st.date, time: st.time, name: $('#f-name').value, phone: $('#f-phone').value, email: $('#f-email').value, consent: $('#f-consent').checked });
+    busy = false; btn.classList.remove('busy'); btn.removeAttribute('aria-disabled'); label.textContent = 'Termin eintragen';
+    if (!r.ok) {
+      err(r.error);
+      if (r.taken) { st.time = null; renderTimes(); lines(); steps.time.scrollIntoView({ block: 'start' }); return; }
+      const f = /Namen/.test(r.error) ? 'name' : /Telefon/.test(r.error) ? 'phone' : /E-Mail/.test(r.error) ? 'email' : /Datenverarbeitung/.test(r.error) ? 'consent' : '';
+      if (f) $('#f-' + f).focus();
+      return;
+    }
+    const b = r.booking, s = B.service(b.service), m = B.master(b.master);
+    $('#done-txt').textContent = `${s.name} bei ${m.name} am ${B.formatDate(b.date)} um ${b.time} Uhr – etwa ${s.min} Minuten, ${B.price(s)}. Wir freuen uns auf Sie!`;
+    $('#stamp-date').textContent = B.formatDate(b.date, { day: '2-digit', month: '2-digit', year: '2-digit' });
+    $('#ics').href = B.icsUrl(b);
+    form.hidden = true; done.hidden = false;
+    card.classList.remove('stamped'); void card.offsetWidth; card.classList.add('stamped');
+    $('#done-h').focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'start' });
+  });
+
+  function reset() {
+    const keep = ['name', 'phone', 'email'].map((k) => $('#f-' + k).value);
+    form.reset();
+    ['name', 'phone', 'email'].forEach((k, i) => ($('#f-' + k).value = keep[i]));
+    for (const k in st) st[k] = null;
+    show(0); lines(); err('');
+    form.hidden = false; done.hidden = true; card.classList.remove('stamped');
+  }
+  $('#again').addEventListener('click', () => {
+    reset();
+    steps.service.querySelector('legend').focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'start' });
+  });
+
+  const pick = (name, value) => {
+    const r = form.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (r && !r.disabled) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); return true; }
+  };
+  // Jede Leistung in Preistafel und Team führt direkt in die Buchung, Leistung (und ggf. Person) vorausgewählt
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-book]');
+    if (!b) return;
+    reset();
+    pick('service', b.dataset.book);
+    const next = steps[b.dataset.master && pick('master', b.dataset.master) ? 'date' : 'master'];
+    next.querySelector('legend').focus({ preventScroll: true });
+    (innerWidth >= 760 ? card : next).scrollIntoView({ block: 'start' });
+  });
+
+  // weiches Scrollen erst nach dem Laden, damit ein #anker in der URL sofort sitzt
+  addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 300));
+
+  /* Scroll-Reveals */
+  $$('.rvs').forEach((c) => [...c.children].forEach((el, i) => el.style.setProperty('--i', i)));
+  const els = $$('.rv, .hang, .rvs, .rvf');
+  if (!('IntersectionObserver' in window)) els.forEach((el) => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
+  }
+
+  /* Parallax: Salonfoto gleiten leicht gegen den Scroll (nur Tablet/Desktop) */
+  const par = $$('[data-par]');
+  if (par.length && matchMedia('(min-width:768px) and (prefers-reduced-motion:no-preference)').matches) {
+    let tk = 0;
+    const run = () => {
+      tk = 0;
+      const vh = innerHeight;
+      par.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        el.style.translate = `0 ${((r.top + r.height / 2 - vh / 2) * -el.dataset.par).toFixed(1)}px`;
+      });
+    };
+    addEventListener('scroll', () => { tk ||= requestAnimationFrame(run); }, { passive: true });
+    run();
+  }
+})();
+</script>
+</body>
+</html>

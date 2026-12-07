@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Salon-Websites mit Online-Buchung · Demo-Auswahl</title>
+<meta name="description" content="15 fertige Website-Konzepte für Friseure und Barbershops – jede mit eigener Online-Terminbuchung, optimiert für Handy, Tablet und PC.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23ffd400' font-family='sans-serif' font-weight='700'%3E15%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-serif:400,400i|inter-tight:400,500,600&display=swap">
+<style>
+  :root { --ink: #111; --paper: #f4f1ea; --mute: #5d5a54; --line: #d8d3c8; --hot: #ffd400; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 "Inter Tight", system-ui, sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .wrap { width: min(1320px, 100% - 40px); margin-inline: auto; }
+  header { padding: clamp(48px, 9vw, 120px) 0 clamp(32px, 5vw, 64px); display: grid; gap: 28px; }
+  h1 { font: 400 clamp(46px, 8.4vw, 124px)/.92 "Instrument Serif", serif; letter-spacing: -.02em; margin: 0; max-width: 11ch; }
+  h1 em { font-style: italic; }
+  .lead { max-width: 52ch; color: var(--mute); margin: 0; font-size: clamp(17px, 1.4vw, 20px); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 0; list-style: none; font-weight: 500; font-size: 15px; }
+  .facts li::before { content: "✓ "; }
+  ol { list-style: none; padding: 0; margin: 0 0 80px; display: grid; gap: 40px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); counter-reset: n; }
+  li.site { counter-increment: n; }
+  li.site a { display: grid; gap: 14px; text-decoration: none; }
+  .shot { aspect-ratio: 3 / 2; overflow: hidden; background: var(--line); border-radius: 4px; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline; }
+  .meta::before { content: counter(n, decimal-leading-zero); grid-row: span 2; font: 400 34px/1 "Instrument Serif", serif; color: var(--mute); }
+  .name { font: 400 30px/1.1 "Instrument Serif", serif; }
+  .what { color: var(--mute); font-size: 15px; }
+  .tag { justify-self: start; grid-column: 2; margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .02em; padding: 4px 10px; border: 1px solid var(--ink); border-radius: 99px; }
+  @media (hover: hover) {
+    li.site a:hover .shot img { transform: scale(1.04); }
+    li.site a:hover .name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  }
+  /* Seitenwechsel: Foto der Karte wird zum Hero der Demo (Chrome/Edge/Safari 18+, sonst normaler Wechsel) */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(hero) { animation-duration: .65s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+  /* Karten erscheinen gestaffelt */
+  html.js li.site { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 60ms); }
+  html.js li.site.in { opacity: 1; transform: none; }
+  html.js h1, html.js .lead, html.js .facts { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+  html.js .lead { animation-delay: .12s; } html.js .facts { animation-delay: .22s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .shot img { transition: none; }
+    html.js li.site, html.js h1, html.js .lead, html.js .facts { opacity: 1; transform: none; transition: none; animation: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--mute); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>15 Salons. <em>15 Websites.</em> Jede bucht selbst.</h1>
+  <p class="lead">Fertige Website-Konzepte für Friseure und Barbershops. Klicken Sie sich durch – am besten auch auf dem Handy – und buchen Sie testweise einen Termin.</p>
+  <ul class="facts">
+    <li>Online-Terminbuchung mit Mitarbeiterwahl</li>
+    <li>Handy, Tablet &amp; PC</li>
+    <li>DSGVO-freundlich, ohne Tracker</li>
+    <li>Preise &amp; Zeiten zentral pflegbar</li>
+  </ul>
+</header>
+<main class="wrap">
+  <ol id="list"></ol>
+</main>
+<footer class="wrap">Alle Salons, Personen, Adressen und Telefonnummern sind frei erfunden. Gebuchte Demo-Termine bleiben nur in Ihrem Browser.</footer>
+<script>
+  // Ordner, Name, Art & Stadt, Stil
+  const sites = [
+    ['01-kante-berlin', 'KANTE', 'Barbershop · Berlin-Kreuzberg', 'Brutalist'],
+    ['02-seidenglanz-muenchen', 'Seidenglanz', 'Damensalon · München-Schwabing', 'Luxus'],
+    ['03-ahoi-barbier-hamburg', 'Ahoi Barbier', 'Barbershop · Hamburg-St. Pauli', 'Maritim'],
+    ['04-lockenkopf-koeln', 'Lockenkopf', 'Kinder- & Familienfriseur · Köln', 'Verspielt'],
+    ['05-salon-sonja-leipzig', 'Salon Sonja', 'Friseur seit 1974 · Leipzig', 'Retro 70er'],
+    ['06-nord-kiel', 'NORD', 'Friseur · Kiel', 'Skandinavisch'],
+    ['07-goldene-schere-frankfurt', 'Goldene Schere', 'Herrenbarbier · Frankfurt', 'Art déco'],
+    ['08-farbraum-stuttgart', 'Farbraum', 'Color-Studio · Stuttgart', 'Pastell'],
+    ['09-neon-fade-essen', 'NEON FADE', 'Barbershop · Essen', 'Neon'],
+    ['10-wurzelwerk-freiburg', 'Wurzelwerk', 'Naturfriseur · Freiburg', 'Organisch'],
+    ['11-die-bartei-hannover', 'Die Bartei', 'Bart & Barber · Hannover', 'Wahlplakat'],
+    ['12-schnittmuster-nuernberg', 'Schnittmuster', 'Fashion-Salon · Nürnberg', 'Magazin'],
+    ['13-kamm-und-kumpel-bremen', 'Kamm & Kumpel', 'Barber mit Kaffee · Bremen', 'Collage'],
+    ['14-kiri-duesseldorf', 'KIRI', 'Japanischer Head Spa · Düsseldorf', 'Zen'],
+    ['15-terminal-karlsruhe', 'TERMINAL', 'Schnell-Barber · Karlsruhe', 'Abflugtafel'],
+  ];
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.getElementById('list').innerHTML = sites.map(([dir, name, what, tag], i) => `
+    <li class="site"><a href="${dir}/">
+      <div class="shot"><img src="${dir}/img/hero.webp" width="1536" height="1024" alt="" ${i < 3 ? '' : 'loading="lazy"'} decoding="async"></div>
+      <div class="meta"><span class="name">${esc(name)}</span><span class="what">${esc(what)}</span><span class="tag">${esc(tag)}</span></div>
+    </a></li>`).join('');
+
+  // gestaffeltes Einblenden der Karten beim Scrollen
+  document.documentElement.classList.add('js');
+  const cards = [...document.querySelectorAll('li.site')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  cards.forEach((c, i) => { c.style.setProperty('--i', i % 3); io.observe(c); });
+
+  // nur das Foto der angeklickten (bzw. zuletzt besuchten) Karte bekommt den Übergangsnamen
+  const tag = (dir) => cards.forEach((c) => {
+    c.querySelector('img').style.viewTransitionName = c.querySelector('a').getAttribute('href') === dir + '/' ? 'hero' : '';
+  });
+  addEventListener('pageswap', (e) => {
+    const m = e.activation?.entry?.url.match(/\/(\d\d-[^/]+)\/?$/);
+    if (e.viewTransition && m) tag(m[1]);
+  });
+  addEventListener('pagereveal', (e) => {
+    const m = navigation?.activation?.from?.url.match(/\/(\d\d-[^/]+)\/?$/);
+    if (e.viewTransition && m) { tag(m[1]); const c = cards.find((c) => c.querySelector('a').getAttribute('href') === m[1] + '/'); c?.classList.add('in'); }
+  });
+</script>
+</body>
+</html>

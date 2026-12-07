@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANTE – Barbershop in Berlin-Kreuzberg · Skin Fade, Bart, Nassrasur</title>
+<meta name="description" content="KANTE, Barbershop in der Wrangelstraße 41, Berlin-Kreuzberg. Skin Fades, Herrenschnitt, Bart und Nassrasur mit Hot Towel. Termin online buchen: Nummer ziehen, fertig.">
+<meta name="theme-color" content="#cfccc6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd400'/%3E%3Cpath d='M0 32 32 0v32z' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=archivo:400,600,800,900|archivo-narrow:700|space-mono:400,700&display=swap">
+<script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('vt')})</script>
+<style>
+:root{--c:#cfccc6;--ink:#111;--y:#ffd400;--paper:#f4f1e9;--mute:#46443f;--dm:#a7a39b;--line:#3a3936;--f:'Archivo','Helvetica Neue',Helvetica,sans-serif;--fn:'Archivo Narrow','Archivo','Helvetica Neue',sans-serif;--m:'Space Mono',ui-monospace,Menlo,monospace;--g:clamp(16px,3.2vw,44px);--hd:64px;--e:cubic-bezier(.23,1,.32,1);--hard:cubic-bezier(.7,0,.2,1);--fo:var(--ink);--wm:calc((min(100vw,1600px) - 2*var(--g))*.28)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.55 var(--f);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .24 -.09'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23b)'/%3E%3Crect width='260' height='260' filter='url(%23a)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Cpath d='M0 .5h320M.5 0v160' stroke='%23000' stroke-opacity='.1'/%3E%3Cg fill='%23000' fill-opacity='.14'%3E%3Ccircle cx='40' cy='40' r='3.5'/%3E%3Ccircle cx='160' cy='40' r='3.5'/%3E%3Ccircle cx='280' cy='40' r='3.5'/%3E%3Ccircle cx='40' cy='120' r='3.5'/%3E%3Ccircle cx='160' cy='120' r='3.5'/%3E%3Ccircle cx='280' cy='120' r='3.5'/%3E%3C/g%3E%3C/svg%3E") var(--c)}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fo);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mo{font-family:var(--m);font-size:12.5px;line-height:1.4;letter-spacing:.05em;text-transform:uppercase}
+.skip{position:absolute;left:8px;top:-60px;z-index:99;background:var(--y);padding:12px 16px;font-weight:800}
+.skip:focus{top:8px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:clamp(10px,2vw,24px);height:var(--hd);padding:0 var(--g);background:var(--c);border-bottom:3px solid var(--ink)}
+.logo{margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:900 28px/1 var(--f);letter-spacing:-.045em}
+.logo i{width:24px;height:24px;border:3px solid var(--ink);background:linear-gradient(135deg,var(--y) 50%,var(--ink) 0)}
+.nav{display:none}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font:700 12.5px/1 var(--m);text-transform:uppercase;letter-spacing:.05em}
+.nav a span{color:var(--mute);font-weight:400;margin-right:6px}
+.now{display:none;align-items:center;gap:8px}
+.now i{width:11px;height:11px;border:2px solid var(--ink)}
+.now.on i{background:var(--ink);animation:blink 1.4s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.15}}
+@media(min-width:560px){.now{display:flex}}
+@media(min-width:960px){.nav{display:flex}}
+@media(hover:hover){.nav a:hover{background:var(--ink);color:var(--c)}.nav a:hover span{color:var(--y)}}
+
+/* buttons */
+.btn{--s:5px;display:inline-flex;margin:var(--s) 0 0 var(--s);background:var(--ink);color:var(--ink);text-decoration:none;border:0;padding:0;cursor:pointer;flex:none}
+.btn>span{display:flex;align-items:center;gap:.6em;min-height:52px;padding:0 1.3em;background:var(--y);border:3px solid var(--ink);font:900 15px/1 var(--f);text-transform:uppercase;letter-spacing:.02em;transform:translate(calc(-1*var(--s)),calc(-1*var(--s)));transition:transform 160ms var(--e)}
+.btn:active>span{transform:none;transition-duration:60ms}
+.btn-s{--s:3px}
+.btn-s>span{min-height:44px;padding:0 .9em;font-size:13px}
+@media(hover:hover){.btn:hover>span{transform:translate(calc(-1*var(--s) - 3px),calc(-1*var(--s) - 3px))}}
+.lnk{display:inline-flex;align-items:center;min-height:48px;font:700 13px/1 var(--m);text-transform:uppercase;letter-spacing:.05em;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* hero */
+.hero{padding:0 var(--g);background:repeating-linear-gradient(90deg,rgba(17,17,17,.13) 0 1px,transparent 1px calc(100%/12)) content-box}
+.axis{display:none}
+.kick{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 0 10px;color:var(--mute)}
+.wm{margin:0 0 0 -.06em;font:900 var(--wm)/.74 var(--f);letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap;overflow:hidden;padding-top:.07em;display:flex}
+.wm>span{display:inline-block;animation:up .78s var(--hard) both;animation-delay:calc(var(--i)*60ms + 60ms)}
+@keyframes up{from{transform:translateY(102%)}}
+.hero-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:4px solid var(--ink)}
+.hero-c{grid-column:1/-1;padding:26px 0 30px}
+.hero-f{grid-column:1/-1}
+.hero-t{margin:0 0 18px;font:900 clamp(2.1rem,4.4vw,3.7rem)/.94 var(--f);letter-spacing:-.035em;text-transform:uppercase}
+.hero-t span{display:block;color:var(--mute)}
+.hero-c p{margin:0 0 22px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.spec{margin:26px 0 0;border-top:2px solid var(--ink)}
+.spec div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid rgba(17,17,17,.3)}
+.spec dt{color:var(--mute)}.spec dd{margin:0}
+.spec a{display:inline-block;padding:14px 0;margin:-14px 0;text-decoration:none;font-weight:700}
+@media(min-width:700px) and (max-width:999px){.hero-c{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.hero-t{grid-row:1/3}}
+@media(min-width:1000px){.axis{display:grid;grid-template-columns:repeat(12,1fr);color:var(--mute);font-size:11px;padding-top:10px}.axis span{padding-left:6px}.hero-c{grid-column:1/6;padding:34px 40px 40px 0}.hero-f{grid-column:6/-1}}
+
+/* figures */
+.fig{position:relative;margin:0;background:#1b1b1b repeating-linear-gradient(-45deg,#262626 0 1px,transparent 1px 14px);aspect-ratio:3/2}
+.fig.p{aspect-ratio:2/3}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fig img.x{opacity:0}
+.fig figcaption{position:absolute;left:0;bottom:0;z-index:1;background:var(--ink);color:var(--c);padding:7px 11px;font-size:11px}
+.fig::after{content:'';position:absolute;inset:-9px;pointer-events:none;--k:linear-gradient(var(--ink),var(--ink));background:var(--k) 0 0/16px 2px,var(--k) 0 0/2px 16px,var(--k) 100% 0/16px 2px,var(--k) 100% 0/2px 16px,var(--k) 0 100%/16px 2px,var(--k) 0 100%/2px 16px,var(--k) 100% 100%/16px 2px,var(--k) 100% 100%/2px 16px;background-repeat:no-repeat}
+
+/* board */
+.board{margin:30px 0 0;display:grid;background:var(--ink);color:var(--y);border:3px solid var(--ink)}
+.board-h{padding:18px 18px 16px;color:var(--c)}
+.board-h h2{margin:0 0 6px;font:900 24px/1 var(--f);text-transform:uppercase;color:var(--y)}
+.board-h p{margin:0;color:var(--dm)}
+.call{position:relative;width:100%;height:100%;display:grid;grid-template-columns:1fr auto;grid-template-areas:"n t" "g t";align-items:end;gap:4px 14px;padding:14px 18px;background:#0a0a0a;color:var(--y);border:0;border-top:1px solid #2b2b2b;font:700 14px/1.1 var(--m);text-transform:uppercase;text-align:left;cursor:pointer;transition:transform 140ms var(--e)}
+.call-t b{position:relative;display:inline-block;font-weight:700}
+.call-t b::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(10,10,10,.5) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(10,10,10,.5) 0 1px,transparent 1px 3px)}
+.call-n{grid-area:n;align-self:start;color:var(--c)}
+.call-n span{color:var(--y)}
+.call-t{grid-area:t;font-size:36px;line-height:.9;text-align:right}
+.call-t small{display:block;font-size:12px;letter-spacing:.06em;margin-bottom:6px}
+.call-g{grid-area:g;font-weight:400;font-size:12px;color:var(--dm)}
+.call:disabled{cursor:default;color:#77746e}
+.call:active:not(:disabled){transform:scale(.98)}
+@media(hover:hover){.call:not(:disabled):hover{background:var(--y);color:var(--ink)}.call:not(:disabled):hover .call-n,.call:not(:disabled):hover span,.call:not(:disabled):hover .call-g{color:var(--ink)}.call:hover .call-t b::after{opacity:.2}}
+@media(min-width:700px){.board{grid-template-columns:repeat(3,1fr)}.board-h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:20px}.board>div+div .call{border-left:1px solid #2b2b2b}.call{grid-template-columns:1fr;grid-template-areas:"n" "t" "g";gap:14px;padding:18px}.call-t{text-align:left;font-size:clamp(40px,5vw,64px)}}
+@media(min-width:1200px){.board{grid-template-columns:1.25fr repeat(3,1fr)}.board-h{grid-column:auto;display:block;align-self:stretch;border-right:1px solid #2b2b2b}.call{border-top:0}}
+
+/* tape */
+.tapes{position:relative;height:clamp(96px,10vw,150px);overflow:hidden;margin:clamp(24px,4vw,56px) 0 0;pointer-events:none}
+.tape{position:absolute;left:-6%;width:112%;top:50%;display:flex;overflow:hidden;background:var(--y);border-block:3px solid var(--ink);transform:translateY(-50%) rotate(-2.4deg)}
+.tape.z{height:30px;background:repeating-linear-gradient(-45deg,var(--ink) 0 16px,var(--y) 16px 32px);transform:translateY(-50%) rotate(1.8deg)}
+.tape-t{display:flex;flex:none;animation:mq 50s linear infinite}
+.tape-t span{flex:none;padding:11px 0;font:900 19px/1 var(--f);text-transform:uppercase;letter-spacing:.03em;white-space:pre}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:clamp(56px,8vw,120px) var(--g) 0;scroll-margin-top:var(--hd)}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:6px 18px;border-top:6px solid var(--ink);padding-top:14px}
+.sh-no{font:700 clamp(5.2rem,13vw,11.5rem)/.74 var(--fn);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--ink);grid-row:1/3}
+.sh-k{color:var(--mute)}
+.sh h2{margin:0;font:900 clamp(2.4rem,6.4vw,5.6rem)/.86 var(--f);letter-spacing:-.04em;text-transform:uppercase}
+.sh-sub{grid-column:1/-1;margin:14px 0 0;max-width:36em;font-size:18px}
+@media(min-width:900px){.sh{grid-template-columns:auto minmax(0,1fr) minmax(0,25rem)}.sh-sub{grid-column:3;grid-row:1/3;margin:0;align-self:end}}
+
+/* price list */
+.pl{list-style:none;margin:clamp(28px,4vw,56px) calc(var(--g)*-.5) 0;padding:0;border-top:3px solid var(--ink)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"no eur" "nm eur" "mn eur";column-gap:14px;align-items:end;padding:16px calc(var(--g)*.5) 18px;border-bottom:2px solid var(--ink);text-decoration:none}
+.pr-no{grid-area:no;color:var(--mute)}
+.pr-nm{grid-area:nm;margin:5px 0 8px;font:900 clamp(1.35rem,3.2vw,2.5rem)/1 var(--f);letter-spacing:-.025em;text-transform:uppercase}
+.pr-nm small{display:block;margin-top:7px;font:400 15px/1.4 var(--f);letter-spacing:0;text-transform:none;color:var(--mute)}
+.pr-mn{grid-area:mn}
+.pr-mn::after{content:'  ·  Buchen →'}
+.pr-eur{grid-area:eur;align-self:center;font:700 clamp(3.6rem,9vw,7.6rem)/.8 var(--fn);letter-spacing:-.04em;white-space:nowrap}
+.pr-eur i{font-style:normal;font-size:.42em;vertical-align:.95em;margin-left:.04em}
+.pr-eur em{font-style:normal;font-size:.3em;margin-right:.12em}
+.pr-go{display:none}
+.pl-f{margin:16px 0 0;color:var(--mute)}
+@media(min-width:900px){.pr{grid-template-columns:84px minmax(0,1fr) 120px 210px 64px;grid-template-areas:"no nm mn eur go";align-items:center;padding-block:14px}.pr-nm{margin:0}.pr-mn::after{content:none}.pr-eur{text-align:right;padding-right:22px}.pr-go{display:grid;place-items:center;grid-area:go;height:64px;border:3px solid var(--ink);font:400 26px/1 var(--m)}}
+@media(hover:hover){.pr:hover{background:var(--ink);color:var(--c)}.pr:hover .pr-no,.pr:hover small{color:var(--dm)}.pr:hover .pr-eur{color:var(--y)}.pr:hover .pr-go{background:var(--y);color:var(--ink);border-color:var(--y)}}
+
+/* rules */
+.rules-g{display:grid;gap:44px;margin-top:clamp(28px,4vw,56px)}
+.big{margin:0 0 22px;font:900 clamp(2.5rem,6vw,5.4rem)/.9 var(--f);letter-spacing:-.045em;text-transform:uppercase}
+.big em{font-style:normal;background:var(--ink);color:var(--y);padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rules-t>p{max-width:34em;margin:0 0 36px}
+.note{position:relative;background:var(--paper);padding:30px clamp(20px,3vw,36px) 18px;transform:rotate(-.7deg);box-shadow:7px 9px 0 rgba(17,17,17,.16);max-width:640px}
+.note::before,.note::after{content:'';position:absolute;top:-11px;width:96px;height:26px;background:rgba(255,212,0,.86)}
+.note::before{left:-12px;transform:rotate(-24deg)}
+.note::after{right:-12px;transform:rotate(21deg)}
+.note h3{margin:0 0 8px;font:700 13px/1 var(--m);text-transform:uppercase;letter-spacing:.12em}
+.note ol{list-style:none;margin:0;padding:0}
+.note li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:baseline;padding:12px 0;border-top:2px solid var(--ink)}
+.note li b{font:700 34px/1 var(--fn)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);align-items:start}
+.pics .fig:last-child{margin-top:22%}
+@media(min-width:1000px){.rules-g{grid-template-columns:7fr 5fr;gap:clamp(40px,5vw,80px);align-items:start}.pics{position:sticky;top:calc(var(--hd) + 40px)}}
+
+/* matrix */
+.mx-w{margin-top:clamp(28px,4vw,56px)}
+.mx{width:100%;border-collapse:collapse;table-layout:fixed}
+.mx col:first-child{width:38%}
+.mx th,.mx td{padding:12px 6px;text-align:center;border-bottom:2px solid var(--ink)}
+.mx thead th{vertical-align:bottom;padding-bottom:18px;border-bottom:5px solid var(--ink);font-weight:400}
+.mx thead b{display:block;font:900 clamp(17px,2.2vw,28px)/1 var(--f);text-transform:uppercase;letter-spacing:-.02em}
+.mx thead td{border-bottom:5px solid var(--ink)}
+.mx thead small{display:block;min-height:2.6em;margin-top:6px;color:var(--mute);font:400 11px/1.3 var(--m);text-transform:uppercase;letter-spacing:.04em}
+.mg{display:grid;place-items:center;width:min(100%,190px);aspect-ratio:1;margin:0 auto 14px;border:3px solid var(--ink);font:700 clamp(3.2rem,11vw,10rem)/1 var(--fn)}
+.mx th:nth-child(2) .mg{background:var(--ink);color:var(--y)}
+.mx th:nth-child(3) .mg{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.mx th:nth-child(4) .mg{background:var(--y)}
+.mx tbody th{text-align:left;padding-left:0;font:800 clamp(14px,1.9vw,22px)/1.15 var(--f);text-transform:uppercase;letter-spacing:-.01em}
+.mx i{display:inline-block;vertical-align:middle}
+.mx .y{width:22px;height:22px;background:var(--ink)}
+.mx .n{width:20px;height:3px;background:rgba(17,17,17,.35)}
+.mx-l{margin:14px 0 0;color:var(--mute)}
+@media(hover:hover){.mx tbody tr:hover{background:var(--ink);color:var(--c)}.mx tbody tr:hover .y{background:var(--y)}.mx tbody tr:hover .n{background:#555}}
+
+/* booking */
+.bk-sec{position:relative;background:var(--ink);color:var(--c);--fo:var(--y);margin-top:clamp(56px,8vw,120px);padding-bottom:clamp(56px,8vw,120px)}
+.bk-sec::before{content:'';position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(-45deg,var(--y) 0 14px,var(--ink) 14px 28px)}
+.bk-sec .sh{border-color:var(--c)}
+.bk-sec .sh-no{-webkit-text-stroke-color:var(--c)}
+.bk-sec .sh-k{color:var(--dm)}
+.bk{display:grid;grid-template-areas:"f" "m" "d";gap:36px;margin-top:clamp(28px,4vw,48px)}
+#bk{grid-area:f;min-width:0}
+.done{grid-area:d;min-width:0}
+.mach{grid-area:m;min-width:0;scroll-margin-top:calc(var(--hd) + 16px)}
+@media(min-width:1100px){.bk{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"f m" "d m";align-items:start;gap:0 64px}.mach{position:sticky;top:calc(var(--hd) + 24px)}}
+.step{border:0;margin:0;padding:22px 0 28px;border-top:2px solid var(--line);min-width:0;scroll-margin-top:calc(var(--hd) + 12px)}
+.step h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px;font:900 clamp(20px,2.2vw,26px)/1 var(--f);text-transform:uppercase;letter-spacing:-.01em;padding:0}
+.step h3:focus{outline:0}
+.step .n{font:700 13px/1 var(--m);background:var(--y);color:var(--ink);padding:6px 8px}
+.step .v{margin-left:auto;color:var(--dm);font:400 12.5px/1.3 var(--m);letter-spacing:.04em}
+.step.locked h3{color:#8a867f}
+.step.locked .n{background:var(--line);color:var(--c)}
+.lock{grid-column:1/-1;margin:0;padding:14px 16px;border:2px dashed var(--line);color:var(--dm);font:400 12.5px/1.4 var(--m);text-transform:uppercase;letter-spacing:.04em}
+.opts{display:grid;gap:8px}
+.op{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;background:transparent;border:2px solid #4a4843;color:var(--c);font:600 16px/1.2 var(--f);text-align:left;cursor:pointer;transition:transform 140ms var(--e)}
+.op:active:not(:disabled){transform:scale(.97)}
+.op[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--ink)}
+.op:disabled{cursor:not-allowed;color:#6f6c66;border-color:#262524}
+@media(hover:hover){.op:not(:disabled):not([aria-pressed=true]):hover{border-color:var(--c);background:#1c1c1c}}
+.op-s b{flex:1;font-weight:800}
+.op-s .op-p{font:700 22px/1 var(--fn);min-width:3.4em;text-align:right}
+.op-m{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:3px 14px;padding:12px 14px}
+.op-m b{font:900 22px/1 var(--f);text-transform:uppercase}
+.op-mg{grid-row:1/4;font:700 54px/.8 var(--fn);text-align:center}
+.op-m .op-nf{margin-top:4px;color:var(--y)}
+.op-m[aria-pressed=true] .op-nf{color:var(--ink)}
+.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{font:400 11px/1 var(--m);text-transform:uppercase;color:var(--dm);text-align:center;padding:4px 0}
+.past{display:grid;place-items:center;min-height:56px;color:#4c4a46;font:400 13px var(--m)}
+.op-d{position:relative;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:6px 2px;text-align:center}
+.op-d b{font:700 22px/1 var(--fn)}
+.op-d i{font:400 10px/1 var(--m);text-transform:uppercase;font-style:normal;letter-spacing:.04em}
+.op-d.zu{background:repeating-linear-gradient(-45deg,rgba(255,212,0,.15) 0 4px,transparent 4px 10px)}
+.op-d:disabled:not(.zu){text-decoration:line-through}
+.op-t{justify-content:center;font:700 16px/1 var(--m);padding:10px 4px}
+.tms{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+.live{margin:0 0 12px;color:var(--dm)}
+.fl{display:grid;gap:16px}
+.fl label{display:grid;gap:7px;color:var(--dm)}
+.fl input:not([type=checkbox]){width:100%;min-height:54px;padding:0 14px;background:#1a1a1a;border:2px solid #4a4843;border-radius:0;color:var(--paper);font:400 17px var(--f);-webkit-appearance:none;appearance:none}
+.fl input:focus{border-color:var(--y)}
+.fl [aria-invalid=true]{border-color:var(--y);box-shadow:inset 6px 0 0 var(--y)}
+.chk{display:flex!important;align-items:flex-start;gap:14px!important;padding:4px 0;cursor:pointer;text-transform:none;letter-spacing:0;font:400 15px/1.45 var(--f);color:var(--c)!important}
+.chk input{flex:none;width:28px;height:28px;margin:0;border:2px solid var(--c);background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;border-radius:0}
+.chk input:checked{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5 9.5 18 20 6' fill='none' stroke='%23111' stroke-width='3.4'/%3E%3C/svg%3E") center/20px no-repeat;border-color:var(--y)}
+.step.locked .fl{opacity:.35}
+.hint{margin:22px 0 0;color:var(--y)}
+.hint::after{content:' ↓'}
+@media(min-width:640px){.op-ss{grid-template-columns:1fr 1fr}.op-ms{grid-template-columns:repeat(3,1fr)}.op-m{display:flex;flex-direction:column;align-items:flex-start;padding:14px 16px}.op-mg{margin-bottom:8px;text-align:left}}
+@media(min-width:700px){.fl{grid-template-columns:1fr 1fr}.fl .w{grid-column:1/-1}}
+@media(min-width:1100px){.hint::after{content:' →'}}
+
+/* machine */
+.mach-b{position:relative;background:var(--y);color:var(--ink);--fo:var(--ink);padding:24px 24px 0;border:3px solid var(--ink);box-shadow:0 0 0 3px var(--y);margin:3px;--b:radial-gradient(circle,#111 3px,#0000 3.6px);background-image:var(--b),var(--b),var(--b),var(--b);background-size:24px 24px;background-repeat:no-repeat;background-position:0 0,100% 0,0 100%,100% 100%}
+.mach-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 6px}
+.led{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#7a6500}
+.mach.busy .led,.mach.print .led{background:#fffbe0;animation:blink .45s steps(2,jump-none) infinite}
+.mach.print .led{animation-iteration-count:6}
+.mach-t{margin:12px 6px 18px;font:900 clamp(28px,3vw,36px)/.92 var(--f);text-transform:uppercase;letter-spacing:-.035em}
+.lcd{position:relative;background:#0b0b0b;color:var(--y);padding:14px 16px;border:3px solid var(--ink);box-shadow:inset 0 0 0 2px #2c2a1c}
+.lcd::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+.lcd dl{margin:0;font:400 13px/1.25 var(--m);text-transform:uppercase}
+.lcd dl div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:3px 0}
+.lcd dt{color:#a08a10}
+.lcd dd{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lcd-p{margin:10px 0 0;padding-top:10px;border-top:1px dashed #5a4d06;font:700 13px/1.3 var(--m);text-transform:uppercase}
+.lcd-p::before{content:'> '}
+.lcd-p::after{content:'';display:inline-block;width:.6em;height:1em;margin-left:4px;vertical-align:-2px;background:var(--y);animation:blink 1s steps(2,jump-none) infinite}
+.err{margin:14px 0 0;background:var(--ink);color:var(--y);padding:12px 14px;font:700 14px/1.35 var(--f)}
+.err::before{content:'⚠ '}
+.err:empty{display:none}
+.pull-w{display:flex;align-items:center;gap:20px;padding:22px 6px 24px}
+.pull{flex:none;position:relative;width:118px;height:118px;border-radius:50%;border:3px solid var(--ink);background:var(--ink);padding:0;cursor:pointer}
+.pull span{position:absolute;inset:7px;display:grid;place-items:center;border-radius:50%;background:#1d1d1d;color:var(--y);border:3px solid var(--y);font:900 16px/1 var(--f);text-transform:uppercase;letter-spacing:.04em;box-shadow:0 6px 0 #000;transform:translateY(-5px);transition:transform 120ms var(--e)}
+.pull:active span,.mach.busy .pull span{transform:none;box-shadow:0 1px 0 #000}
+.pull-w p{margin:0}
+.slot{height:30px;margin:0 -24px;background:var(--ink);position:relative}
+.slot::after{content:'';position:absolute;left:11%;right:11%;top:11px;height:7px;background:#000;border-bottom:1px solid #444}
+.tk-w{display:none;overflow:hidden;margin:0 calc(11% - 12px);padding:0 12px 28px}
+.mach.print .tk-w{display:block}
+.tk{transform-origin:50% 0;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.mach.print .tk{animation:print 1.7s var(--e) both}
+@keyframes print{0%{transform:translateY(-100%)}30%,40%{transform:translateY(-62%)}68%,76%{transform:translateY(-22%)}100%{transform:translateY(0) rotate(-1.4deg)}}
+.tk-p{background:var(--paper);color:var(--ink);padding:18px 18px 34px;font:400 11.5px/1.5 var(--m);text-transform:uppercase;letter-spacing:.03em;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.tk-p p{margin:0}
+.tk-h{text-align:center;padding-bottom:10px;border-bottom:2px dashed var(--ink)}
+.tk-h b{display:block;font:900 20px/1 var(--f);letter-spacing:-.03em;margin-bottom:4px}
+.tk-l{text-align:center;margin-top:12px!important;font-weight:700}
+.tk-no{text-align:center;font:700 clamp(92px,8vw,112px)/.86 var(--fn);letter-spacing:-.04em;margin:2px 0 12px!important}
+.tk-dl{margin:0;border-block:2px dashed var(--ink);padding:8px 0}
+.tk-dl div{display:flex;justify-content:space-between;gap:10px}
+.tk-dl dd{margin:0;font-weight:700}
+.tk-bar{height:44px;margin:14px auto 8px}
+.tk-f{text-align:center}
+.done{padding:4px 0 8px}
+.done:focus{outline:0}
+.done h3{margin:8px 0 16px;font:900 clamp(34px,4.4vw,60px)/.92 var(--f);text-transform:uppercase;letter-spacing:-.04em}
+.done h3 b{display:block;color:var(--y);font:700 1.9em/.9 var(--fn)}
+.done p{max-width:32em}
+.done-a{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:26px}
+.bk-sec .btn{background:var(--c)}
+.btn2{min-height:52px;padding:0 18px;background:transparent;border:3px solid var(--c);color:var(--c);font:900 14px/1 var(--f);text-transform:uppercase;cursor:pointer;transition:transform 140ms var(--e)}
+.btn2:active{transform:scale(.97)}
+@media(hover:hover){.btn2:hover{background:var(--c);color:var(--ink)}}
+.bk{scroll-margin-top:calc(var(--hd) + 24px)}
+.bk.is-done .lcd,.bk.is-done .pull-w,.bk.is-done .err{display:none}
+.bk.is-done .mach-t{margin-bottom:26px}
+@media(min-width:1100px){.bk.is-done{grid-template-areas:"d m"}}
+@media(max-width:1099px){.mach{max-width:440px;width:100%;justify-self:center}}
+
+/* site */
+.site-g{display:grid;gap:clamp(28px,4vw,48px);margin-top:clamp(28px,4vw,56px)}
+.sign{background:var(--paper);border:3px solid var(--ink);align-self:start}
+.sign-top{margin:0;padding:18px 20px;background:var(--ink);color:var(--y);font:900 clamp(26px,3vw,40px)/1 var(--f);text-transform:uppercase;letter-spacing:-.03em;border-bottom:12px solid;border-image:repeating-linear-gradient(-45deg,var(--y) 0 12px,var(--ink) 12px 24px) 12}
+.sign dl{margin:0;padding:4px 20px 6px}
+.sign dl>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid rgba(17,17,17,.25)}
+.sign dl>div:last-child{border:0}
+.sign dt{padding-top:3px;color:var(--mute);font-weight:700;font-size:11px}
+.sign dd{margin:0;font:800 18px/1.35 var(--f)}
+.sign dd a{display:inline-flex;align-items:center;min-height:44px}
+.sign .tel{font-size:22px;text-decoration:none;border-bottom:3px solid var(--y)}
+.hrs{list-style:none;margin:0;padding:0}
+.hrs li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:2px 0}
+.hrs li span:first-child{min-width:4.2em}
+.hrs em{font:700 11px/1 var(--m);font-style:normal;text-transform:uppercase;background:var(--y);padding:5px 6px;align-self:center}
+.sign-w{margin:0;padding:16px 20px;background:var(--y);border-top:3px solid var(--ink);font:900 15px/1.3 var(--f);text-transform:uppercase}
+.plan{margin:0}
+.plan svg{display:block;width:100%;height:auto}
+.plan text{font:400 13px var(--m);fill:#111;letter-spacing:.04em}
+@media(max-width:699px){.plan text{font-size:21px}}
+.plan figcaption{margin-top:8px;color:var(--mute)}
+html.js .plan .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--e)}
+html.js .plan.in .dr{stroke-dashoffset:0}
+html.js .plan text{opacity:0;transition:opacity .6s 1s}
+html.js .plan.in text{opacity:1}
+@media(min-width:1000px){.site-g{grid-template-columns:5fr 7fr}.sign{grid-row:1/3}}
+
+/* footer */
+.ft{background:var(--ink);color:var(--c);--fo:var(--y);margin-top:clamp(56px,8vw,120px);padding:clamp(40px,6vw,72px) var(--g) 28px;overflow:hidden}
+.ft-wm{margin:0 0 0 -.06em;font:900 var(--wm)/.78 var(--f);letter-spacing:-.055em;color:transparent;-webkit-text-stroke:2px #4d4b47;white-space:nowrap}
+.ft-g{display:grid;gap:32px;margin-top:36px;align-items:end}
+.ft-g p{margin:0 0 6px}
+.ft-g a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.pk{width:100%;border-collapse:collapse;border:2px solid var(--c);font:400 11.5px/1.45 var(--m);text-transform:uppercase;letter-spacing:.04em}
+.pk th,.pk td{border:1px solid #55524d;padding:8px 10px;text-align:left;vertical-align:top}
+.pk th{width:108px;color:var(--dm);font-weight:400}
+.pk .demo{color:var(--y)}
+@media(min-width:900px){.ft-g{grid-template-columns:1fr minmax(0,520px)}}
+
+/* motion: hart, mechanisch */
+@view-transition { navigation: auto; }
+img[src="img/hero.webp"] { view-transition-name: hero; }
+::view-transition-group(hero) { animation-duration: .65s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes popout{from{transform:none}}
+@keyframes shutter{0%,12%{clip-path:inset(0)}26%,36%{clip-path:inset(0 0 14% 0)}100%{clip-path:inset(0 0 100% 0)}}
+@keyframes flap{0%{transform:perspective(600px) rotateX(-80deg);opacity:0}60%{transform:perspective(600px) rotateX(12deg);opacity:1}100%{transform:none}}
+@keyframes stamp{0%{transform:scale(.93)}100%{transform:none}}
+@keyframes rattle{50%{transform:translate(1px,-1px)}}
+.hero-t{animation:wipe .62s var(--hard) .2s backwards}
+.hero-t span{animation:wipe .55s var(--hard) .42s backwards}
+.hero-c>div{animation:rise .6s var(--hard) .38s backwards}
+.hero .cta .btn>span{animation:popout .26s var(--hard) .92s backwards}
+.hero-f::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(180deg,#2b2a28 0 19px,#151515 19px 21px,#3a3936 21px 23px);animation:shutter 1s var(--hard) .12s both}
+html.vt .hero-f::before{display:none}
+.call{animation:flap .5s var(--hard) backwards;animation-delay:calc(var(--i,0)*90ms + .6s)}
+.pr-go{transition:transform 160ms var(--hard)}
+@media(hover:hover){.pr:hover .pr-go{transform:translateX(5px)}}
+/* buchung */
+.opts.enter>*{animation:rise .3s var(--hard) backwards;animation-delay:calc(var(--i,0)*24ms)}
+.op[aria-pressed=true]{animation:stamp .2s var(--hard)}
+.mach.busy .mach-b{animation:rattle .09s steps(2,jump-none) infinite}
+.done:not([hidden])>*{animation:rise .45s var(--hard) backwards}
+.done:not([hidden])>:nth-child(2){animation-delay:.08s}.done:not([hidden])>:nth-child(3){animation-delay:.14s}.done:not([hidden])>:nth-child(4){animation-delay:.2s}.done:not([hidden])>:nth-child(5){animation-delay:.26s}
+.done:not([hidden]) h3 b{animation:wipe .5s steps(4,end) .5s backwards}
+
+/* reveal */
+.rv{transition:opacity .6s var(--hard),transform .6s var(--hard);transition-delay:var(--d,0ms)}
+html.js .rv:not(.in){opacity:0;transform:translateY(24px)}
+html.js .sh.rv:not(.in){transform:none}
+.sh.rv .sh-no{transition:clip-path .5s steps(5,end)}
+.sh.rv h2{transition:clip-path .6s var(--hard) .12s}
+html.js .sh.rv:not(.in) .sh-no{clip-path:inset(0 100% 0 0)}
+html.js .sh.rv:not(.in) h2{clip-path:inset(0 0 100% 0)}
+html.js .fig.rv:not(.in){opacity:1;transform:none}
+.fig.rv img{transition:clip-path .9s var(--hard) var(--d,0ms),transform 1.1s var(--hard) var(--d,0ms)}
+html.js .fig.rv:not(.in) img{clip-path:inset(100% 0 0 0);transform:scale(1.08)}
+.mx .y{transition:transform .22s var(--hard),opacity .22s var(--hard);transition-delay:calc(var(--r,0)*45ms + .25s)}
+html.js .mx-w.rv:not(.in) .y{opacity:0;transform:scale(1.7)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  html.js .rv:not(.in){opacity:1;transform:none}
+  .tape-t{animation:none}
+  .hero-f::before{display:none}
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+</style>
+<script id="salon-data" type="application/json">
+{ "name": "KANTE Barbershop", "address": "Wrangelstraße 41, 10997 Berlin", "phone": "030 000 41 41", "du": true,
+  "hours": [null, ["10:00","20:00"], ["10:00","20:00"], ["10:00","20:00"], ["10:00","20:00"], ["10:00","20:00"], ["10:00","18:00"]],
+  "step": 30, "daysAhead": 21,
+  "services": [
+    { "id": "herren", "name": "Herrenschnitt", "min": 30, "price": 30 },
+    { "id": "fade", "name": "Skin Fade", "min": 45, "price": 35 },
+    { "id": "buzz", "name": "Buzz Cut", "min": 30, "price": 20 },
+    { "id": "bart", "name": "Bart trimmen", "min": 30, "price": 18 },
+    { "id": "rasur", "name": "Nassrasur mit Hot Towel", "min": 30, "price": 28 },
+    { "id": "combo", "name": "Schnitt + Bart", "min": 60, "price": 45 },
+    { "id": "kids", "name": "Kids (bis 12)", "min": 30, "price": 20 }
+  ],
+  "masters": [
+    { "id": "kemal", "name": "Kemal", "role": "Barber & Inhaber", "services": ["herren", "fade", "buzz", "bart", "rasur", "combo", "kids"] },
+    { "id": "lukas", "name": "Lukas", "role": "Barber", "services": ["herren", "fade", "buzz", "bart", "combo", "kids"] },
+    { "id": "ana", "name": "Ana", "role": "Barberin", "services": ["herren", "fade", "bart", "rasur", "combo"] }
+  ] }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="hd">
+  <a class="logo" href="#top" aria-label="KANTE – nach oben"><i aria-hidden="true"></i>KANTE</a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="#preise"><span>02</span>Preise</a><a href="#regeln"><span>03</span>Regeln</a><a href="#team"><span>04</span>Team</a><a href="#laden"><span>06</span>Laden</a>
+  </nav>
+  <p class="now mo" data-now hidden><i aria-hidden="true"></i><b></b></p>
+  <a class="btn btn-s" href="#termin"><span>Nummer ziehen</span></a>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="wm">
+  <div class="axis mo" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span></div>
+  <p class="kick mo"><span>Blatt 01 — Barbershop</span><span>Wrangelkiez · Berlin-Kreuzberg</span></p>
+  <h1 class="wm" id="wm"><span aria-hidden="true" style="--i:0">K</span><span aria-hidden="true" style="--i:1">A</span><span aria-hidden="true" style="--i:2">N</span><span aria-hidden="true" style="--i:3">T</span><span aria-hidden="true" style="--i:4">E</span><span class="sr">KANTE – Barbershop in Berlin-Kreuzberg</span></h1>
+  <div class="hero-g">
+    <div class="hero-c">
+      <p class="hero-t">Harte Kanten. <span>Weiche Übergänge.</span></p>
+      <div>
+        <p>Skin Fades, klassische Schnitte, Bärte und Nassrasur mit heißem Handtuch – von <span data-f="team">Kemal, Lukas und Ana</span>. Kein Schnickschnack, kein Smalltalk-Zwang. Online Nummer ziehen, pünktlich kommen, sauber rausgehen.</p>
+        <div class="cta"><a class="btn" href="#termin"><span>Nummer ziehen <b aria-hidden="true">→</b></span></a><a class="lnk" href="#preise">Preise ansehen ↓</a></div>
+        <dl class="spec mo">
+          <div><dt>Ort</dt><dd data-f="address">Wrangelstraße 41, 10997 Berlin</dd></div>
+          <div><dt>Heute</dt><dd id="today">–</dd></div>
+          <div><dt>Telefon</dt><dd><a data-f="tel" href="#laden">030 000 41 41</a></dd></div>
+        </dl>
+      </div>
+    </div>
+    <figure class="fig hero-f">
+      <img src="img/hero.webp" width="1536" height="1024" alt="Barber schneidet nachts einen Skin Fade im Betonladen von KANTE, daneben großes Fenster zur Straße" fetchpriority="high" onerror="this.classList.add('x')">
+      <figcaption class="mo">Abb. 01 — Skin Fade, Wrangelstraße</figcaption>
+    </figure>
+  </div>
+  <div class="board" role="region" aria-labelledby="board-h">
+    <div class="board-h"><h2 id="board-h">Aufruf</h2><p class="mo">Nächste freie Zeit · Herrenschnitt</p></div>
+    <div id="board-1"></div><div id="board-2"></div><div id="board-3"></div>
+  </div>
+</section>
+
+<div class="tapes" aria-hidden="true">
+  <div class="tape z"></div>
+  <div class="tape"><div class="tape-t"><span>ACHTUNG ▲ SCHARFE KANTEN ▲ FRISCH RASIERT ▲ WRANGELSTRASSE 41 ▲ ACHTUNG ▲ SCHARFE KANTEN ▲ FRISCH RASIERT ▲ WRANGELSTRASSE 41 ▲ </span><span>ACHTUNG ▲ SCHARFE KANTEN ▲ FRISCH RASIERT ▲ WRANGELSTRASSE 41 ▲ ACHTUNG ▲ SCHARFE KANTEN ▲ FRISCH RASIERT ▲ WRANGELSTRASSE 41 ▲ </span></div></div>
+</div>
+
+<section class="sec" id="preise" aria-labelledby="preise-h">
+  <header class="sh rv"><span class="sh-no" aria-hidden="true">02</span><p class="sh-k mo">Blatt 02 / 06 — Preisliste</p><h2 id="preise-h">Preise</h2><p class="sh-sub">Feste Preise. Was hier steht, zahlst du. Tipp auf eine Leistung, und du bist direkt in der Buchung.</p></header>
+  <ol class="pl" id="pl"></ol>
+  <p class="pl-f mo">Alle Preise inkl. MwSt.</p>
+</section>
+
+<section class="sec" id="regeln" aria-labelledby="regeln-h">
+  <header class="sh rv"><span class="sh-no" aria-hidden="true">03</span><p class="sh-k mo">Blatt 03 / 06 — Hausordnung</p><h2 id="regeln-h">Regeln</h2><p class="sh-sub">Kurz, klar, ohne Kleingedrucktes.</p></header>
+  <div class="rules-g">
+    <div class="rules-t">
+      <p class="big rv">Eine Kante ist eine <em>Entscheidung.</em></p>
+      <p class="rv">Wo der Fade anfängt, wo der Bart aufhört, wie die Linie im Nacken sitzt – das klären wir, bevor die Maschine angeht. Danach wird nicht mehr diskutiert, sondern geschnitten.</p>
+      <div class="note rv">
+        <h3>Aushang</h3>
+        <ol>
+          <li><b>§1</b><span>Erst reden, dann schneiden.</span></li>
+          <li><b>§2</b><span>Termin heißt Termin. Sei pünktlich, dann sind wir’s auch.</span></li>
+          <li><b>§3</b><span>Nassrasur machen <span data-f="rasur">Kemal und Ana</span>. Mit heißem Handtuch und ohne Eile.</span></li>
+          <li><b>§4</b><span>Kids bis 12 zahlen <span data-f="kids">20 €</span>. Begleitende Eltern dürfen zugucken.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="pics">
+      <figure class="fig p rv"><img src="img/work-1.webp" width="1024" height="1536" alt="Hinterkopf mit scharfem Skin Fade und exakter Kontur vor einer Betonwand" loading="lazy" decoding="async" onerror="this.classList.add('x')"><figcaption class="mo">Abb. 02 — Fade</figcaption></figure>
+      <figure class="fig p rv" style="--d:120ms"><img src="img/work-2.webp" width="1024" height="1536" alt="Tätowierte Hände führen ein Rasiermesser über einen eingeschäumten Bart, Handtuch auf der Schulter" loading="lazy" decoding="async" onerror="this.classList.add('x')"><figcaption class="mo">Abb. 03 — Messer</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="team" aria-labelledby="team-h">
+  <header class="sh rv"><span class="sh-no" aria-hidden="true">04</span><p class="sh-k mo">Blatt 04 / 06 — Besetzung</p><h2 id="team-h">Team</h2><p class="sh-sub">Drei Stühle, drei Leute. Wer was macht, steht in der Tabelle.</p></header>
+  <div class="mx-w rv"><table class="mx" id="mx"></table></div>
+  <p class="mx-l mo">■ = macht’s &nbsp;·&nbsp; — = macht’s nicht</p>
+</section>
+
+<section class="sec bk-sec" id="termin" aria-labelledby="termin-h">
+  <header class="sh"><span class="sh-no" aria-hidden="true">05</span><p class="sh-k mo">Blatt 05 / 06 — Terminvergabe</p><h2 id="termin-h">Nummer ziehen</h2><p class="sh-sub">Wie im Bürgeramt. Nur dass du diesen Monat noch drankommst.</p></header>
+  <div class="bk">
+    <form id="bk" novalidate>
+      <div class="step" id="st-s" role="group" aria-labelledby="h-s"><h3 id="h-s" tabindex="-1"><span class="n">01</span>Leistung<span class="v" id="v-s"></span></h3><div class="opts op-ss" id="o-s"></div></div>
+      <div class="step" id="st-m" role="group" aria-labelledby="h-m"><h3 id="h-m" tabindex="-1"><span class="n">02</span>Wer schneidet?<span class="v" id="v-m"></span></h3><div class="opts op-ms" id="o-m"></div></div>
+      <div class="step" id="st-d" role="group" aria-labelledby="h-d"><h3 id="h-d" tabindex="-1"><span class="n">03</span>Tag<span class="v" id="v-d"></span></h3><div class="opts cal" id="o-d"></div></div>
+      <div class="step" id="st-t" role="group" aria-labelledby="h-t"><h3 id="h-t" tabindex="-1"><span class="n">04</span>Uhrzeit<span class="v" id="v-t"></span></h3><p class="live mo" id="t-live" aria-live="polite"></p><div class="opts tms" id="o-t"></div></div>
+      <fieldset class="step" id="st-f" disabled>
+        <legend class="sr">Deine Daten</legend>
+        <h3 id="h-f" tabindex="-1" aria-hidden="true"><span class="n">05</span>Deine Daten</h3>
+        <div class="fl">
+          <label class="mo">Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label class="mo">Telefon<input id="f-tel" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+          <label class="mo w">E-Mail (optional)<input id="f-mail" name="email" type="email" autocomplete="email"></label>
+          <label class="chk w"><input id="f-ok" name="consent" type="checkbox" required><span>Ich bin einverstanden, dass KANTE meine Angaben speichert, um den Termin zu verwalten und mich bei Änderungen zu erreichen.</span></label>
+        </div>
+        <p class="hint mo">Alles drin? Gelben Automaten-Knopf drücken</p>
+      </fieldset>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden>
+      <p class="mo" style="color:var(--y)">Gezogen.</p>
+      <h3>Deine Nummer <b id="d-no">047</b></h3>
+      <p id="d-sum"></p>
+      <p>Komm bitte 5 Minuten vorher. Was dazwischengekommen? Ruf kurz an: <a data-f="tel" href="#laden">030 000 41 41</a>.</p>
+      <div class="done-a"><a class="btn" id="d-ics" href="#" download="termin.ics"><span>In Kalender eintragen</span></a><button class="btn2" type="button" id="d-again">Noch eine Nummer ziehen</button></div>
+    </div>
+    <aside class="mach" aria-label="Nummernautomat">
+      <div class="mach-b">
+        <div class="mach-top"><span class="mo">Nummernautomat · Typ K-41</span><i class="led" aria-hidden="true"></i></div>
+        <p class="mach-t">Bitte Nummer ziehen</p>
+        <div class="lcd"><dl id="lcd"></dl><p class="lcd-p" id="lcd-p" aria-live="polite"></p></div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="pull-w">
+          <button class="pull" id="pull" type="submit" form="bk" aria-label="Nummer ziehen – Termin verbindlich buchen"><span>Ziehen</span></button>
+          <p class="mo">Knopf drücken =<br>Termin verbindlich buchen</p>
+        </div>
+        <div class="slot" aria-hidden="true"></div>
+      </div>
+      <div class="tk-w" aria-hidden="true"><div class="tk"><div class="tk-p">
+        <p class="tk-h"><b>KANTE ▲</b><span data-f="address">Wrangelstraße 41, 10997 Berlin</span></p>
+        <p class="tk-l">Deine Nummer</p>
+        <p class="tk-no" id="tk-no">047</p>
+        <dl class="tk-dl"><div><dt id="tk-s"></dt><dd id="tk-p"></dd></div><div><dt id="tk-m"></dt><dd></dd></div><div><dt id="tk-d"></dt><dd id="tk-t"></dd></div></dl>
+        <div class="tk-bar" id="tk-bar"></div>
+        <p class="tk-f">Bitte 5 Min. vorher da sein</p>
+      </div></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="laden" aria-labelledby="laden-h">
+  <header class="sh rv"><span class="sh-no" aria-hidden="true">06</span><p class="sh-k mo">Blatt 06 / 06 — Standort</p><h2 id="laden-h">Baustelle</h2><p class="sh-sub">Mitten im Wrangelkiez, zwischen Görli und Spree.</p></header>
+  <div class="site-g">
+    <div class="sign rv">
+      <p class="sign-top">Bauschild</p>
+      <dl>
+        <div><dt class="mo">Bauvorhaben</dt><dd>Neuer Schnitt, saubere Kante</dd></div>
+        <div><dt class="mo">Bauherr</dt><dd>Du</dd></div>
+        <div><dt class="mo">Ausführung</dt><dd data-f="team">Kemal, Lukas und Ana</dd></div>
+        <div><dt class="mo">Baustelle</dt><dd><span data-f="address">Wrangelstraße 41, 10997 Berlin</span><br><a data-f="route" href="https://www.openstreetmap.org/search?query=Wrangelstra%C3%9Fe%2041%2C%2010997%20Berlin" target="_blank" rel="noopener">Route planen ↗</a></dd></div>
+        <div><dt class="mo">Bauzeiten</dt><dd><ul class="hrs" id="hrs"></ul></dd></div>
+        <div><dt class="mo">Telefon</dt><dd><a class="tel" data-f="tel" href="#laden">030 000 41 41</a></dd></div>
+      </dl>
+      <p class="sign-w">Betreten der Baustelle ausdrücklich erwünscht. Eltern haften für ihre Kinder.</p>
+    </div>
+    <figure class="fig rv"><img src="img/interior.webp" width="1536" height="1024" alt="Leerer Laden von innen: drei Barberstühle aus Chrom vor schwarzen Stahlspiegeln, Sichtbeton und Absperrband am Boden" loading="lazy" decoding="async" onerror="this.classList.add('x')"><figcaption class="mo">Abb. 04 — Drei Stühle, ein Fenster</figcaption></figure>
+    <figure class="plan rv">
+      <svg viewBox="0 0 640 330" role="img" aria-label="Grundriss: drei Stühle an der Spiegelwand, Wartebank links, Eingang und Fenster zur Wrangelstraße">
+        <g fill="none" stroke="#111" stroke-linecap="square">
+          <path class="dr" pathLength="1" stroke-width="7" d="M80 280H30V40h580v240h-50M140 280h40"/>
+          <path class="dr" pathLength="1" stroke-width="2" d="M180 275h380M180 285h380"/>
+          <path class="dr" pathLength="1" stroke-width="2" d="M80 280v-60a60 60 0 0 1 60 60"/>
+          <path class="dr" pathLength="1" stroke-width="5" d="M170 52h70M300 52h70M430 52h70"/>
+          <path class="dr" pathLength="1" stroke-width="2.5" d="M181 110a24 24 0 1 0 48 0a24 24 0 1 0-48 0M311 110a24 24 0 1 0 48 0a24 24 0 1 0-48 0M441 110a24 24 0 1 0 48 0a24 24 0 1 0-48 0"/>
+          <path class="dr" pathLength="1" stroke-width="2" d="M189 136h32M319 136h32M449 136h32"/>
+          <path class="dr" pathLength="1" stroke-width="2" d="M44 70h28v130H44z"/>
+          <path class="dr" pathLength="1" stroke-width="1.5" d="M30 26h580M30 19v14M610 19v14"/>
+        </g>
+        <text x="320" y="16" text-anchor="middle">3 STÜHLE · 1 BANK · 0 GELABER</text>
+        <text x="205" y="115" text-anchor="middle">01</text><text x="335" y="115" text-anchor="middle">02</text><text x="465" y="115" text-anchor="middle">03</text>
+        <text x="205" y="160" text-anchor="middle" data-chair="0">KEMAL</text><text x="335" y="160" text-anchor="middle" data-chair="1">LUKAS</text><text x="465" y="160" text-anchor="middle" data-chair="2">ANA</text>
+        <text x="58" y="140" text-anchor="middle" transform="rotate(-90 58 135)">WARTEN</text>
+        <text x="110" y="305" text-anchor="middle">EINGANG</text>
+        <text x="370" y="310" text-anchor="middle">◀ WRANGELSTRASSE ▶</text>
+      </svg>
+      <figcaption class="mo">Grundriss EG · M 1:50 · Ansicht von oben</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <p class="ft-wm" aria-hidden="true">KANTE</p>
+  <div class="ft-g">
+    <div>
+      <p><b>KANTE Barbershop</b></p>
+      <p data-f="address">Wrangelstraße 41, 10997 Berlin</p>
+      <p><a data-f="tel" href="#laden">030 000 41 41</a> &nbsp;·&nbsp; <a href="#top">Nach oben ↑</a></p>
+    </div>
+    <table class="pk">
+      <caption class="sr">Plankopf</caption>
+      <tr><th scope="row">Projekt</th><td>KANTE Barbershop, Berlin-Kreuzberg</td></tr>
+      <tr><th scope="row">Planinhalt</th><td>Dein Kopf, Ansicht von hinten</td></tr>
+      <tr><th scope="row">Maßstab</th><td>1 : 1</td></tr>
+      <tr><th scope="row">Hinweis</th><td class="demo">Demo-Konzept – Salon, Personen und Adresse sind frei erfunden.</td></tr>
+    </table>
+  </div>
+</footer>
+
+<script src="booking.js"></script>
+<script>
+(() => {
+  const B = window.Booking;
+  if (!B) return;
+  const C = B.cfg;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const pad = (n, l = 2) => String(n).padStart(l, '0');
+  const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smooth = calm ? 'auto' : 'smooth';
+  const DAYS = B.days();
+  const rel = (d) => (d === DAYS[0].date ? 'Heute' : d === DAYS[1]?.date ? 'Morgen' : B.formatDate(d, { weekday: 'short', day: '2-digit', month: '2-digit' }));
+  const names = (l) => (l.length < 2 ? l.map((m) => m.name).join('') : l.slice(0, -1).map((m) => m.name).join(', ') + ' und ' + l.at(-1).name);
+  const svc = B.service;
+
+  /* --- statische Daten aus salon-data --- */
+  const tel = 'tel:' + C.phone.replace(/[^\d+]/g, '').replace(/^0/, '+49');
+  const kids = svc('kids');
+  $$('[data-f]').forEach((el) => {
+    const f = el.dataset.f;
+    if (f === 'tel') { el.href = tel; el.textContent = C.phone; }
+    if (f === 'address') el.textContent = C.address;
+    if (f === 'route') el.href = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(C.address);
+    if (f === 'team') el.textContent = names(C.masters);
+    if (f === 'rasur') el.textContent = names(B.mastersFor('rasur'));
+    if (f === 'kids' && kids) el.textContent = B.price(kids);
+  });
+  $$('[data-chair]').forEach((t) => (t.textContent = (C.masters[+t.dataset.chair]?.name || '').toUpperCase()));
+
+  // Status: offen / nächste Öffnung
+  const status = (() => {
+    const o = B.openNow();
+    if (o) return { on: true, txt: 'Offen bis ' + o[1] };
+    const now = new Date();
+    for (let i = 0; i < 8; i++) {
+      const d = new Date(now);
+      d.setDate(now.getDate() + i);
+      const h = C.hours[d.getDay()];
+      if (!h) continue;
+      d.setHours(+h[0].slice(0, 2), +h[0].slice(3), 0, 0);
+      if (d > now) return { on: false, txt: 'Zu · ' + (i === 0 ? 'heute' : i === 1 ? 'morgen' : WD[d.getDay()]) + ' ab ' + h[0] };
+    }
+    return { on: false, txt: 'Geschlossen' };
+  })();
+  const nowEl = $('[data-now]');
+  nowEl.hidden = false;
+  nowEl.classList.toggle('on', status.on);
+  nowEl.querySelector('b').textContent = status.txt;
+  $('#today').textContent = status.txt;
+
+  // Öffnungszeiten, gleiche Folgetage zusammengefasst
+  const groups = [];
+  [1, 2, 3, 4, 5, 6, 0].forEach((d) => {
+    const h = C.hours[d], k = h ? h.join('–') : 'Ruhetag', g = groups.at(-1);
+    if (g && g.k === k) g.d.push(d);
+    else groups.push({ k, d: [d] });
+  });
+  const dow = new Date().getDay();
+  $('#hrs').innerHTML = groups.map((g) => `<li><span>${WD[g.d[0]]}${g.d.length > 1 ? '–' + WD[g.d.at(-1)] : ''}</span><span>${g.k}</span>${g.d.includes(dow) ? '<em>heute</em>' : ''}</li>`).join('');
+
+  /* --- Preisliste --- */
+  const DESC = {
+    herren: 'Schere, Maschine, saubere Konturen. So kurz oder lang du willst.',
+    fade: 'Von Haut auf Länge, ohne sichtbare Stufe.',
+    buzz: 'Eine Länge, rundum. Für Köpfe ohne Geduld.',
+    bart: 'Länge, Form, Kontur. Mit Maschine und Messer.',
+    rasur: 'Heißes Handtuch, warmer Schaum, Messer. Glatter wird’s nicht.',
+    combo: 'Kopf und Bart in einem Rutsch.',
+    kids: 'Bis 12 Jahre. Stillsitzen ist kein Muss.',
+  };
+  const [hs, bs, cs] = ['herren', 'bart', 'combo'].map(svc);
+  if (hs && bs && cs && hs.price + bs.price > cs.price) DESC.combo += ` ${hs.price + bs.price - cs.price} € günstiger als einzeln.`;
+  $('#pl').innerHTML = C.services.map((s, i) => `<li class="rv" style="--d:${i * 45}ms"><a class="pr" href="#termin" data-pick="${esc(s.id)}" aria-label="${esc(s.name)}, ${s.min} Minuten, ${B.price(s)} – jetzt buchen"><span class="pr-no mo">02.${i + 1}</span><span class="pr-nm">${esc(s.name)}${DESC[s.id] ? `<small>${DESC[s.id]}</small>` : ''}</span><span class="pr-mn mo">${s.min} Min</span><span class="pr-eur">${s.from ? '<em>ab</em>' : ''}${s.price}<i>€</i></span><span class="pr-go" aria-hidden="true">→</span></a></li>`).join('');
+
+  /* --- Team-Matrix --- */
+  $('#mx').innerHTML = `<caption class="sr">Wer bietet welche Leistung an</caption><colgroup><col>${C.masters.map(() => '<col>').join('')}</colgroup><thead><tr><td></td>${C.masters.map((m) => `<th scope="col"><span class="mg" aria-hidden="true">${esc(m.name[0])}</span><b>${esc(m.name)}</b><small>${esc(m.role)}</small></th>`).join('')}</tr></thead><tbody>${C.services.map((s, r) => `<tr style="--r:${r}"><th scope="row">${esc(s.name)}</th>${C.masters.map((m) => (m.services.includes(s.id) ? '<td><i class="y"></i><span class="sr">ja</span></td>' : '<td><i class="n"></i><span class="sr">nein</span></td>')).join('')}</tr>`).join('')}</tbody>`;
+
+  /* --- Aufruf-Tafel: nächster freier Herrenschnitt je Barber --- */
+  function board() {
+    C.masters.slice(0, 3).forEach((m, i) => {
+      const sid = m.services.includes('herren') ? 'herren' : m.services[0];
+      const nf = B.nextFree(m.id, sid);
+      $('#board-' + (i + 1)).innerHTML = `<button type="button" class="call" style="--i:${i}"${nf ? ` data-call="${m.id}|${sid}|${nf.date}|${nf.time}" aria-label="${esc(m.name)}, ${rel(nf.date)} ${nf.time} Uhr – diesen Termin nehmen"` : ' disabled'}><span class="call-n"><span>${pad(i + 1)}</span> ${esc(m.name)}</span><span class="call-t"><small>${nf ? rel(nf.date) : 'Die nächsten Wochen'}</small><b>${nf ? nf.time : 'voll'}</b></span><span class="call-g">${nf ? 'Termin nehmen →' : ''}</span></button>`;
+    });
+  }
+  board();
+
+  /* --- Buchung: Leistung → Barber → Tag → Uhrzeit → Daten --- */
+  const st = { s: null, m: null, d: null, t: null };
+  const K = ['s', 'm', 'd', 't'];
+  const LOCK = { m: 'Erst eine Leistung wählen.', d: 'Erst wählen, wer schneidet.', t: 'Erst einen Tag wählen.' };
+  const mach = $('.mach'), err = $('#err'), form = $('#bk');
+  const op = (k, v, html, attrs = '', cls = '') => `<button type="button" class="op op-${k}${cls}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${st[k] === v}"${attrs}>${html}</button>`;
+  const short = (d) => B.formatDate(d, { weekday: 'short', day: '2-digit', month: '2-digit' });
+
+  function draw(k) {
+    const el = $('#o-' + k), prev = K[K.indexOf(k) - 1];
+    const ready = !prev || st[prev];
+    el.closest('.step').classList.toggle('locked', !ready);
+    if (k === 't') $('#t-live').textContent = '';
+    el.classList.remove('enter');
+    if (!ready) return void (el.innerHTML = `<p class="lock">${LOCK[k]}</p>`);
+    requestAnimationFrame(() => { [...el.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 24))); el.classList.add('enter'); setTimeout(() => el.classList.remove('enter'), 900); });
+    if (k === 's') el.innerHTML = C.services.map((s) => op('s', s.id, `<b>${esc(s.name)}</b><span class="mo">${s.min} Min</span><span class="op-p">${B.price(s)}</span>`)).join('');
+    if (k === 'm') {
+      el.innerHTML = B.mastersFor(st.s).map((m) => {
+        const nf = B.nextFree(m.id, st.s);
+        return op('m', m.id, `<span class="op-mg" aria-hidden="true">${esc(m.name[0])}</span><b>${esc(m.name)}</b><span class="mo">${esc(m.role)}</span><span class="mo op-nf">${nf ? 'Frei ab ' + rel(nf.date) + ', ' + nf.time : 'Ausgebucht'}</span>`, nf ? '' : ' disabled');
+      }).join('');
+    }
+    if (k === 'd') {
+      const off = (DAYS[0].day.getDay() + 6) % 7; // Kalender beginnt am Montag
+      let html = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((w) => `<span class="wd" aria-hidden="true">${w}</span>`).join('');
+      for (let i = off; i > 0; i--) {
+        const p = new Date(DAYS[0].day);
+        p.setDate(p.getDate() - i);
+        html += `<span class="past" aria-hidden="true">${p.getDate()}</span>`;
+      }
+      html += DAYS.map((d, i) => {
+        const n = d.open ? B.slots(st.m, st.s, d.date).length : 0;
+        const dn = d.day.getDate();
+        const top = i === 0 ? '<i>heute</i>' : dn === 1 ? `<i>${d.day.toLocaleDateString('de-DE', { month: 'short' })}</i>` : '';
+        const lab = B.formatDate(d.date) + (!d.open ? ', Ruhetag' : n ? `, ${n} freie Zeiten` : ', ausgebucht');
+        return op('d', d.date, `${top}<b>${dn}</b>${d.open ? '' : '<i>zu</i>'}`, ` aria-label="${lab}"${n ? '' : ' disabled'}`, d.open ? '' : ' zu');
+      }).join('');
+      el.innerHTML = html;
+    }
+    if (k === 't') {
+      const ts = B.slots(st.m, st.s, st.d);
+      el.innerHTML = ts.map((t) => op('t', t, t)).join('');
+      $('#t-live').textContent = ts.length ? `${ts.length} freie Zeiten am ${B.formatDate(st.d)}` : 'An dem Tag ist nichts mehr frei – nimm einen anderen.';
+    }
+  }
+
+  function sync() {
+    const s = st.s && svc(st.s), m = st.m && B.master(st.m);
+    $('#v-s').textContent = s ? s.name : '';
+    $('#v-m').textContent = m ? m.name : '';
+    $('#v-d').textContent = st.d ? short(st.d) : '';
+    $('#v-t').textContent = st.t ? st.t + ' Uhr' : '';
+    const rows = [['Leistung', s && s.name], ['Barber', m && m.name], ['Tag', st.d && short(st.d)], ['Zeit', st.t && st.t + ' Uhr'], ['Preis', s && B.price(s)]];
+    $('#lcd').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b ? esc(b) : '—'}</dd></div>`).join('');
+    $('#lcd-p').textContent = !st.s ? 'Wähle eine Leistung' : !st.m ? 'Wähle, wer schneidet' : !st.d ? 'Wähle einen Tag' : !st.t ? 'Wähle eine Uhrzeit' : 'Daten rein, Knopf drücken';
+    const f = $('#st-f');
+    f.disabled = !st.t;
+    f.classList.toggle('locked', !st.t);
+  }
+
+  function pick(k, v, nudge = true) {
+    const i = K.indexOf(k);
+    st[k] = v;
+    K.slice(i + 1).forEach((x) => (st[x] = null));
+    $$('.op', $('#o-' + k)).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+    K.slice(i + 1).forEach(draw);
+    err.textContent = '';
+    sync();
+    // nächsten Schritt ins Bild holen, falls er unter dem Bildschirmrand liegt
+    const next = $(['#st-m', '#st-d', '#st-t', '#st-f'][i]).getBoundingClientRect();
+    if (nudge && next.top > innerHeight - 140) scrollBy({ top: next.top - innerHeight * 0.3, behavior: smooth });
+  }
+
+  function restart() {
+    K.forEach((k) => (st[k] = null));
+    form.hidden = false;
+    $('#done').hidden = true;
+    $('.bk').classList.remove('is-done');
+    mach.classList.remove('print');
+    $('.mach-t').textContent = 'Bitte Nummer ziehen';
+    err.textContent = '';
+    K.forEach(draw);
+    sync();
+  }
+
+  function go(sel) {
+    const el = $(sel);
+    el.scrollIntoView({ behavior: smooth, block: 'start' });
+    el.querySelector('h3').focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('.op');
+    if (o && !o.disabled) return pick(o.dataset.k, o.dataset.v);
+    const p = e.target.closest('[data-pick]');
+    if (p) {
+      e.preventDefault();
+      restart();
+      pick('s', p.dataset.pick, false);
+      return go('#st-m');
+    }
+    const c = e.target.closest('[data-call]');
+    if (c) {
+      restart();
+      [st.m, st.s, st.d, st.t] = c.dataset.call.split('|');
+      K.forEach(draw);
+      sync();
+      go('#st-f');
+    }
+  });
+
+  const FIELD = [['Namen', '#f-name'], ['Telefon', '#f-tel'], ['E-Mail', '#f-mail'], ['Datenverarbeitung', '#f-ok']];
+  let busy = false;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    err.textContent = '';
+    $$('[aria-invalid]', form).forEach((i) => i.removeAttribute('aria-invalid'));
+    if (!st.t) return void (err.textContent = 'Erst Leistung, Barber, Tag und Uhrzeit wählen – dann druckt der Automat.');
+    const f = new FormData(form);
+    busy = true;
+    mach.classList.add('busy');
+    $('#pull').setAttribute('aria-busy', 'true');
+    $('#lcd-p').textContent = 'Druckt …';
+    const r = await B.book({ master: st.m, service: st.s, date: st.d, time: st.t, name: f.get('name'), phone: f.get('phone'), email: f.get('email'), consent: f.get('consent') === 'on' });
+    busy = false;
+    mach.classList.remove('busy');
+    $('#pull').removeAttribute('aria-busy');
+    if (r.ok) return done(r.booking);
+    if (r.taken) {
+      st.t = null;
+      draw('t');
+    }
+    sync();
+    err.textContent = r.error;
+    const bad = FIELD.find(([w]) => r.error.includes(w));
+    if (bad) $(bad[1]).setAttribute('aria-invalid', 'true');
+  });
+
+  function done(b) {
+    let n = 47;
+    try {
+      n = +localStorage.getItem('kante-nr') || 47;
+      localStorage.setItem('kante-nr', n + 1);
+    } catch {}
+    const no = pad(n % 1000, 3), s = svc(b.service), m = B.master(b.master);
+    $('#tk-no').textContent = $('#d-no').textContent = no;
+    $('#tk-s').textContent = s.name;
+    $('#tk-p').textContent = B.price(s);
+    $('#tk-m').textContent = 'bei ' + m.name;
+    $('#tk-d').textContent = B.formatDate(b.date, { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+    $('#tk-t').textContent = b.time + ' Uhr';
+    $('#d-sum').textContent = `${s.name} bei ${m.name} · ${B.formatDate(b.date)} · ${b.time} Uhr · ${B.price(s)}`;
+    $('#d-ics').href = B.icsUrl(b);
+    // Strichcode aus der Buchungs-ID
+    let x = 0;
+    const stops = [...(b.id.replace(/\W/g, '') + no)].slice(0, 36).map((ch, i) => {
+      const w = (parseInt(ch, 36) % 3) + 1, a = x;
+      x += w * 2;
+      return `${i % 2 ? '#0000' : '#111'} ${a}px ${x}px`;
+    });
+    Object.assign($('#tk-bar').style, { width: x + 'px', background: `linear-gradient(90deg,${stops.join(',')})` });
+    form.hidden = true;
+    $('#done').hidden = false;
+    $('.bk').classList.add('is-done');
+    $('.mach-t').textContent = 'Bitte Ticket entnehmen';
+    mach.classList.remove('print');
+    void mach.offsetWidth; // Animation neu starten
+    mach.classList.add('print');
+    $('#done').focus({ preventScroll: true });
+    (innerWidth < 1100 ? mach : $('.bk')).scrollIntoView({ behavior: smooth, block: 'start' });
+    board();
+  }
+
+  $('#d-again').addEventListener('click', () => {
+    restart();
+    go('#st-s');
+  });
+
+  K.forEach(draw);
+  sync();
+
+  /* --- Scroll-Reveals --- */
+  const rv = $$('.rv');
+  if (calm || !('IntersectionObserver' in window)) rv.forEach((el) => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach((el) => io.observe(el));
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORD – Friseur in Kiel, Holtenauer Straße</title>
+<meta name="description" content="NORD ist ein ruhiger Friseursalon an der Holtenauer Straße in Kiel. Schnitte, Farbe und Strähnen von Frida, Ole und Liv – Termin direkt online buchen.">
+<meta name="theme-color" content="#f3f4f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e4756'/%3E%3Ccircle cx='16' cy='15' r='5.5' fill='%23d9cfbf'/%3E%3Cpath d='M5 22.5h22' stroke='%23f3f4f2' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=albert-sans:300,400,500,600|newsreader:300,300i,400,400i&display=swap">
+<script>
+/* Licht vor dem ersten Bild setzen: die Seite folgt der Uhrzeit in Kiel */
+(function (d) {
+  d.className = 'js';
+  addEventListener('pagereveal', function (e) { if (e.viewTransition) d.classList.add('vt'); });
+  try {
+    var h = parseInt(new Intl.DateTimeFormat('de-DE', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Berlin' }).format(new Date()), 10);
+    d.dataset.licht = h < 5 || h >= 21 ? 'nacht' : h < 11 ? 'morgen' : h < 16 ? 'tag' : 'abend';
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<style>
+:root{
+  --pad:clamp(20px,5vw,72px);--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);
+  --serif:'Newsreader',Georgia,serif;--sans:'Albert Sans',system-ui,sans-serif;
+  --bg:#f3f4f2;--bg2:#e8ebe8;--fg:#161a1d;--mut:#535b60;--ln:rgba(22,26,29,.14);--ac:#2e4756;--on:#f3f4f2;--sky:#c3d4db;--sun:#d9a55b;--img:#e0e4e1;
+}
+[data-licht=morgen]{--bg:#efe9df;--bg2:#e5dccc;--mut:#57524a;--sky:#ebc9a0;--sun:#cf8c55;--img:#e3d9c9}
+[data-licht=abend]{--bg:#2e4756;--bg2:#263d4b;--fg:#f3f4f2;--mut:#c5cfd4;--ln:rgba(243,244,242,.2);--ac:#d9cfbf;--on:#161a1d;--sky:#b88d72;--sun:#f0b98e;--img:#3b5464}
+[data-licht=nacht]{--bg:#13181b;--bg2:#1a2125;--fg:#e8eae6;--mut:#9ba6ac;--ln:rgba(232,234,230,.15);--ac:#d9cfbf;--on:#161a1d;--sky:#2e4350;--sun:#e8eae6;--img:#222a30}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.w{width:min(100% - 2*var(--pad),1296px);margin-inline:auto}
+.lab{font:500 .72rem/1.35 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;padding:12px 18px;background:var(--fg);color:var(--bg)}
+.skip:focus{top:12px}
+
+/* Knöpfe & Links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ac);color:var(--on);font:500 1rem/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .16s var(--out)}
+.btn:active{transform:scale(.97)}
+.btn,.lnk{transition:transform .16s var(--out),opacity .25s var(--out)}
+.lnk:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{opacity:.86}.lnk:hover{opacity:.62}.logo:hover i{transform:translateY(-4px)}}
+.logo i{transition:transform .6s var(--out)}
+.btn .ar{display:inline-block;transition:transform .3s var(--out)}
+@media (hover:hover){.btn:hover .ar{transform:translateX(4px)}}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--fg);font:500 1rem/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em;cursor:pointer}
+
+/* Kopf */
+.hd{position:sticky;top:0;z-index:30;background:var(--bg)}
+.hd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ln);opacity:0;transition:opacity .3s}
+.hd.sc::after{opacity:1}
+.hd .w{display:flex;align-items:center;gap:12px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:11px;min-height:44px;margin-right:auto;font:500 .95rem/1 var(--sans);letter-spacing:.38em;text-decoration:none}
+.logo i{width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.nav{display:flex;gap:2px;margin-right:12px}
+.nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:.95rem;text-decoration:none}
+.nav a::after{content:'';position:absolute;left:14px;right:14px;bottom:11px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--out)}
+@media (hover:hover){.nav a:hover::after{transform:scaleX(1)}}
+.hd .btn{min-height:44px;padding:0 20px;font-size:.92rem}
+.mb{display:none}
+@media (max-width:899px){
+  .mb{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border:0;background:none;font-weight:500;cursor:pointer}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;margin:0;padding:4px var(--pad) 28px;background:var(--bg);border-bottom:1px solid var(--ln);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--out),transform .2s var(--out),visibility 0s .2s}
+  .hd.open .nav{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .nav a{min-height:54px;padding:0;font:300 1.9rem/1.1 var(--serif)}
+  .nav a::after{display:none}
+}
+
+/* Hero */
+.hero{padding-top:clamp(24px,4vw,48px);overflow-x:clip}
+.hero-g{display:grid;gap:clamp(36px,5vw,56px)}
+.eb{display:flex;align-items:center;gap:12px}
+.eb::before{content:'';width:28px;height:1px;background:var(--fg);opacity:.5}
+h1{margin-top:22px;font:300 clamp(2.85rem,1rem + 6.6vw,6.5rem)/.98 var(--serif);letter-spacing:-.028em}
+h1 em,h2 em,.big em{font-weight:300}
+.lead{max-width:36ch;margin:28px 0 34px;font-size:clamp(1.05rem,1rem + .3vw,1.2rem);color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.ph{background:var(--img);overflow:hidden}
+.js .ph img{opacity:0;transition:opacity 1.2s var(--out)}
+.js .ph img.ok{opacity:1}
+.ph img{width:100%;height:100%;object-fit:cover}
+.hero .ph{aspect-ratio:3/2}
+@media (min-width:600px) and (max-width:1023px){.hero .ph{width:84%;margin-left:auto}}
+@media (min-width:1024px){.hero-g{grid-template-columns:7fr 5fr;align-items:end}}
+h1 .ln{display:block}
+/* Hero-Bild bleibt sichtbar (Seitenübergang); animiert wird nur die Maske des Rahmens */
+.js .hero .ph img{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .js .hero-t > :not(h1){animation:rise .8s var(--out) both}
+  .js .hero-t > :nth-child(3){animation-delay:.32s}
+  .js .hero-t > :nth-child(4){animation-delay:.42s}
+  .js .eb::before{transform-origin:left;animation:draw 1s var(--io) .1s both}
+  .js h1 .ln{clip-path:inset(-.3em -.5em -.3em)}
+  .js h1 .ln>span{display:inline-block;animation:lnup 1s var(--out) both}
+  .js h1 .ln:nth-child(2)>span{animation-delay:.09s}
+  .js h1 .ln:nth-child(3)>span{animation-delay:.18s}
+  .js .hero .ph{animation:wipe 1.1s var(--io) .12s both}
+  .js .hero .ph img{animation:settle 1.2s var(--out) .12s both}
+  .vt .hero .ph,.vt .hero .ph img{animation:none}
+  .js .line{animation:line 9s ease-in-out infinite,draw 1.8s var(--io) .2s both}
+  .js .info > div{animation:rise .9s var(--out) both}
+  .js .info > div:nth-child(1){animation-delay:.5s}.js .info > div:nth-child(2){animation-delay:.56s}.js .info > div:nth-child(3){animation-delay:.62s}.js .info > div:nth-child(4){animation-delay:.68s}
+}
+@keyframes lnup{from{transform:translateY(110%)}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes settle{from{transform:scale(1.08)}}
+@keyframes draw{from{scale:0 1}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* Horizont mit Sonne – zugleich Regler für die Tageszeit */
+.hz{--arc:clamp(92px,9vw,124px);position:relative;height:calc(var(--arc) + 52px);margin-top:clamp(8px,2vw,16px);-webkit-user-select:none;user-select:none}
+.sky{position:absolute;left:0;right:0;top:0;height:var(--arc);overflow:hidden}
+.sun{position:absolute;left:0;top:var(--arc);width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--sun);transform:translate(calc(var(--x,22)*1px),calc(var(--y,0)*-1px));transition:transform .3s var(--out)}
+[data-licht=nacht] .sun{background:transparent;box-shadow:inset -5px -1px 0 0 var(--sun)}
+.gl,.rf{position:absolute;left:0;width:0;transform:translateX(calc(var(--x,22)*1px));transition:transform .3s var(--out),opacity .6s}
+.gl{top:0;height:var(--arc)}
+.gl::before{content:'';position:absolute;bottom:0;left:-240px;width:480px;height:130%;background:radial-gradient(ellipse 50% 100% at 50% 100%,var(--sky),transparent);transform-origin:50% 100%;animation:breathe 9s ease-in-out infinite}
+.rf{top:calc(var(--arc) + 7px)}
+.rf i{display:block;height:1px;margin-bottom:5px;background:var(--sun);transform:translateX(-50%);animation:shim 5s ease-in-out infinite}
+.rf i:nth-child(1){width:34px}
+.rf i:nth-child(2){width:22px;animation-delay:-1.2s}
+.rf i:nth-child(3){width:12px;animation-delay:-2.5s}
+.rf i:nth-child(4){width:5px;animation-delay:-3.7s}
+.hz.glide :is(.sun,.gl,.rf){transition:transform 1.8s var(--io),opacity .6s}
+.line{position:absolute;left:-50vw;right:-50vw;top:var(--arc);height:1px;background:var(--fg);opacity:.5;animation:line 9s ease-in-out infinite}
+.op{position:absolute;top:calc(var(--arc) - 1px);left:calc(22px + (100% - 44px)*var(--a,0));width:calc((100% - 44px)*(var(--b,0) - var(--a,0)));height:3px;background:var(--fg)}
+.op span{position:absolute;left:0;bottom:11px;white-space:nowrap;font:500 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tk{position:absolute;top:calc(var(--arc) + 36px);left:calc(22px + (100% - 44px)*var(--t));transform:translateX(-50%);font:500 .66rem/1 var(--sans);letter-spacing:.08em;color:var(--mut)}
+.tk::before{content:'';position:absolute;left:50%;top:-36px;width:1px;height:6px;background:var(--fg);opacity:.5}
+#licht{position:absolute;left:0;top:0;z-index:3;width:100%;height:calc(var(--arc) + 26px);margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab;touch-action:pan-y}
+#licht:active{cursor:grabbing}
+#licht::-webkit-slider-runnable-track{height:100%;background:none;border:0}
+#licht::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:calc(var(--arc) + 26px);background:none;border:0}
+#licht::-moz-range-track{height:100%;background:none;border:0}
+#licht::-moz-range-thumb{width:44px;height:calc(var(--arc) + 26px);background:none;border:0;border-radius:0}
+#licht:focus-visible{outline:none}
+.hz:has(#licht:focus-visible){outline:2px solid var(--ac);outline-offset:6px}
+@keyframes breathe{0%,100%{opacity:.5;transform:scale(.82,.62)}50%{opacity:1;transform:none}}
+@keyframes line{0%,100%{opacity:.32}50%{opacity:.72}}
+@keyframes shim{0%,100%{opacity:.2}50%{opacity:.9}}
+
+.info{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;padding-top:28px}
+.info > div{min-width:0}
+.info .lab{display:block;margin-bottom:8px}
+.info p{font-size:.98rem;line-height:1.45}
+.info .lc{grid-column:1/-1}
+.info b{font-weight:500}
+.hint{display:block;margin-top:6px;color:var(--mut)}
+.info .lnk{min-height:0;font-size:inherit}
+#rst{margin-top:6px;min-height:44px}
+@media (min-width:1024px){.info{grid-template-columns:repeat(4,1fr);gap:24px 40px}.info .lc{grid-column:auto}}
+
+/* Abschnitte */
+.sec{padding-top:clamp(120px,15vw,210px)}
+.rule{display:flex;justify-content:space-between;gap:16px;padding-top:16px;margin-bottom:clamp(40px,6vw,96px);border-top:1px solid var(--ln)}
+h2{font:300 clamp(2.4rem,1.3rem + 3.8vw,4.7rem)/1.02 var(--serif);letter-spacing:-.024em}
+.txt{color:var(--mut);font-size:1.08rem;max-width:46ch}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--out),transform 1s var(--out)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .js .pr.rv,.js .tm.rv{transition-delay:calc(var(--i,0)*60ms)}
+  .js .rv .ph{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--io) .1s}
+  .js .rv.in .ph{clip-path:inset(0)}
+  .js .rv .ph img{scale:1.12;transition:opacity 1.2s var(--out),scale 1.8s var(--out) .1s}
+  .js .rv.in .ph img{scale:1}
+  .js .rv.in .ph img[data-par]{scale:1.08}
+  .js .tm .mono{scale:.85;transition:scale 1.2s var(--out) .2s}
+  .js .tm.in .mono{scale:1}
+  .js .mark.rv i{transform:translateY(130%);transition:transform 2.2s var(--io) .3s}
+  .js .mark.rv.in i{transform:translateY(50%)}
+  .js .cal > *{animation:fade .6s var(--out) calc(var(--i,0)*14ms) both}
+  .js .times .o{animation:rise .6s var(--out) calc(var(--i,0)*30ms) both}
+  .js .done > *{animation:rise 1s var(--out) both}
+  .js .done > :nth-child(2){animation-delay:.08s}.js .done > :nth-child(3){animation-delay:.16s}.js .done > :nth-child(5){animation-delay:.5s}.js .done > :nth-child(6){animation-delay:.6s}
+  .js .mini::after{transform-origin:left;animation:draw 1.4s var(--io) .1s both}
+  .btn[aria-busy=true] #go-t{animation:breathe 1.4s ease-in-out infinite alternate}
+}
+@keyframes fade{from{opacity:0}}
+@keyframes breathe{to{opacity:.5}}
+
+.big{max-width:17ch;font:300 clamp(2.1rem,1.1rem + 3.6vw,4.5rem)/1.08 var(--serif);letter-spacing:-.022em}
+.hal .txt{margin-top:clamp(32px,4vw,56px)}
+@media (min-width:1024px){.hal .txt{margin-left:calc(50% + 20px)}}
+
+/* Preise */
+.pg{display:grid;gap:48px}
+.pg-l .txt{margin-top:24px}
+.pg-l .ph{width:min(58%,300px);aspect-ratio:2/3;margin:40px 0 0 auto}
+figcaption{margin-top:12px;font:italic 400 .98rem/1.4 var(--serif);color:var(--mut)}
+.pg-l figure{margin-left:auto;width:min(58%,300px)}
+.pg-l figure .ph{width:100%;margin:40px 0 0}
+@media (min-width:1024px){
+  .pg{grid-template-columns:4fr 1fr 7fr}
+  .pg-l{position:sticky;top:100px;align-self:start}
+  .pg-l figure{margin-left:0;width:min(78%,300px)}
+  .pg-r{grid-column:3}
+}
+.pr{position:relative;display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center;padding:26px 0;border-top:1px solid var(--ln)}
+.pr:last-child{border-bottom:1px solid var(--ln)}
+.pr h3{font:400 1.4rem/1.2 var(--serif)}
+.pr p{margin-top:4px;font-size:.95rem;color:var(--mut)}
+.pr-p{grid-column:2;grid-row:1;justify-self:end;font:300 1.7rem/1 var(--serif);font-variant-numeric:lining-nums;white-space:nowrap}
+.pr-d{display:flex;align-items:center;gap:12px;font-size:.85rem;color:var(--mut);white-space:nowrap}
+.pr-d i{position:relative;width:72px;height:1px;background:var(--ln)}
+.pr-d i::after{content:'';position:absolute;inset:-1px 0;background:var(--fg);transform:scaleX(var(--d));transform-origin:left;transition:transform 1.4s var(--out) .2s}
+.js .pr:not(.in) .pr-d i::after{transform:scaleX(0)}
+.pr-a{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;font-size:.95rem;text-decoration:none}
+.pr-a::after{content:'';position:absolute;inset:0}
+.pr-a span{display:inline-block;transition:transform .3s var(--out)}
+@media (hover:hover){.pr:hover .pr-a span{transform:translateX(4px)}}
+@media (min-width:640px){
+  .pr{grid-template-columns:1fr 150px 90px 92px;padding:30px 0}
+  .pr-p{grid-column:3}
+}
+
+/* Team */
+.tm{display:grid;grid-template-columns:auto 1fr;gap:14px 22px;padding:clamp(32px,4vw,52px) 0;border-top:1px solid var(--ln)}
+.tm:last-child{border-bottom:1px solid var(--ln)}
+.mono{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:1px solid var(--fg);font:italic 300 1.9rem/1 var(--serif)}
+.tm h3{font:300 clamp(2.8rem,1.6rem + 4.4vw,5.6rem)/.95 var(--serif);letter-spacing:-.025em}
+.tm .role{margin-top:10px}
+.tm-b{grid-column:1/-1}
+.tm-b p + p{margin-top:12px}
+.svc{font-size:.9rem;color:var(--mut)}
+.tm-c{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.tm-c small{font-size:.88rem;color:var(--mut)}
+@media (min-width:1024px){
+  .tm{grid-template-columns:90px 4fr 4fr 3fr;gap:0 40px;align-items:start}
+  .mono{width:72px;height:72px;font-size:2.2rem;margin-top:6px}
+  .tm-b{grid-column:auto;padding-top:10px}
+  .tm-c{grid-column:auto;flex-direction:column;align-items:flex-start;padding-top:4px}
+}
+
+/* Salon */
+.sg{display:grid;gap:28px}
+.sg .wide .ph{aspect-ratio:3/2}
+.sg .tall{width:62%;margin:8px 0 0 auto;position:relative}
+.sg .tall .ph{aspect-ratio:2/3;outline:clamp(6px,1vw,12px) solid var(--bg)}
+.sg-t{display:grid;gap:24px;margin-bottom:clamp(40px,6vw,80px)}
+@media (min-width:1024px){
+  .sg-t{grid-template-columns:7fr 5fr;align-items:end}
+  .sg{grid-template-columns:8fr 4fr;align-items:end;gap:0}
+  .sg .tall{width:auto;margin:0 0 -96px -48px}
+}
+
+/* Buchung */
+.bk{margin-top:clamp(120px,15vw,210px);padding:clamp(72px,9vw,128px) 0 clamp(80px,10vw,140px);background:var(--bg2)}
+.bkg{display:grid;gap:40px}
+.bk-l .txt{margin-top:24px}
+.bk-l .txt a{white-space:nowrap}
+@media (min-width:1024px){
+  .bkg{grid-template-columns:4fr 1fr 7fr}
+  .bk-l{position:sticky;top:100px;align-self:start}
+  .bk-r{grid-column:3}
+  .sum-in{display:none}
+}
+@media (max-width:1023px){.sum-side{display:none}}
+.sum{margin-top:40px}
+.sum dl{border-top:1px solid var(--fg)}
+.sum dl div{display:grid;grid-template-columns:6.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.sum dt{font:500 .72rem/1.9 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.sum dd.e{color:var(--mut)}
+.sum .tot dd{font:300 1.6rem/1.1 var(--serif)}
+.sum-in{margin:4px 0 28px}
+.step{min-width:0;margin:0;padding:0 0 clamp(44px,5vw,64px);border:0;scroll-margin-top:96px}
+@media (prefers-reduced-motion:no-preference){.js .step:not(:first-child){animation:rise .7s var(--out)}}
+.q{float:left;width:100%;padding:0;margin-bottom:22px;font:300 clamp(1.75rem,1.3rem + 1.6vw,2.5rem)/1.15 var(--serif);letter-spacing:-.015em}
+.q .lab{display:block;margin-bottom:10px}
+.q ~ *{clear:both}
+.ctx{margin-bottom:18px;font-size:.95rem;color:var(--mut)}
+.ctx a{display:inline-flex;align-items:center;min-height:44px;margin-left:6px;color:var(--fg);text-underline-offset:.3em}
+.note{margin-bottom:18px;padding:14px 18px;border-left:2px solid var(--ac);font-size:.95rem}
+.o{position:relative;display:block;cursor:pointer}
+.o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.o input:focus-visible + .o-b{outline:2px solid var(--ac);outline-offset:2px}
+.o input:disabled{cursor:not-allowed}
+.o-b{transition:transform .16s var(--out),background-color .35s var(--out),color .35s var(--out),border-color .35s var(--out),box-shadow .25s var(--out)}
+.o:active .o-b{transform:scale(.97)}
+.o-s:active .o-b{transform:scale(.99)}
+.os{display:grid;gap:0 36px}
+@media (min-width:640px){.os{grid-template-columns:1fr 1fr}}
+.o-s .o-b{display:grid;grid-template-columns:16px 1fr auto;gap:0 14px;align-items:center;min-height:68px;padding:12px 0;border-top:1px solid var(--ln)}
+.o-s .o-b::before{content:'';grid-row:1/3;width:14px;height:14px;border:1px solid var(--fg);border-radius:50%;transition:transform .25s var(--out)}
+.o-s input:checked + .o-b::before{background:var(--ac);border-color:var(--ac);transform:scale(1.2)}
+.o-s b{font-weight:500}
+.o-s small{grid-column:2;font-size:.85rem;color:var(--mut)}
+.o-s .pp{grid-row:1/3;grid-column:3;font:300 1.35rem/1 var(--serif);white-space:nowrap}
+.om{display:grid;gap:10px}
+@media (min-width:640px){.om{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+.o-m .o-b{display:block;height:100%;padding:18px 20px 16px;border:1px solid var(--ln);border-radius:3px}
+.o-m b{display:block;margin-bottom:4px;font:italic 300 2.1rem/1.05 var(--serif)}
+.o-m small{display:block;font-size:.86rem;color:var(--mut)}
+.o-m .nf{margin-top:10px;color:var(--fg)}
+.o-m input:checked + .o-b{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.o-m input:checked + .o-b small{color:inherit}
+.o-m input:disabled + .o-b{opacity:.45}
+@media (hover:hover){.o-m input:not(:checked):not(:disabled):hover + .o-b{border-color:var(--fg)}}
+.cal-m{margin-bottom:14px;font:italic 300 1.3rem/1.2 var(--serif)}
+.cal-h,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-h span{padding-bottom:8px;text-align:center;font:500 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.cal .past,.o-d .o-b{position:relative;display:grid;place-items:center;aspect-ratio:1;min-height:44px;border-radius:50%;font:300 clamp(1.3rem,.7rem + 2.2vw,2.7rem)/1 var(--serif);font-variant-numeric:lining-nums}
+.cal .past{opacity:.22}
+.o-d small{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:500 .56rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.o-d input:checked + .o-b{background:var(--ac);color:var(--on)}
+.o-d input:checked + .o-b small{color:inherit}
+.o-d input:disabled + .o-b .n{opacity:.3}
+.o-d input:disabled + .o-b::after{content:'';position:absolute;left:30%;right:30%;top:50%;height:1px;background:var(--fg);opacity:.4;transform:rotate(-40deg)}
+@media (hover:hover){.o-d input:not(:disabled):not(:checked):hover + .o-b{box-shadow:inset 0 0 0 1px var(--fg)}}
+@media (max-width:639px){.o-d small{bottom:4%;font-size:.5rem;letter-spacing:.04em}}
+.t-info{margin-bottom:16px;font-size:.95rem;color:var(--mut)}
+.tg + .tg{margin-top:22px}
+.tg .lab{margin-bottom:10px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px}
+.o-t .o-b{display:grid;place-items:center;min-height:48px;border:1px solid var(--ln);border-radius:999px;font:500 .98rem/1 var(--sans);font-variant-numeric:tabular-nums}
+.o-t input:checked + .o-b{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+@media (hover:hover){.o-t input:not(:checked):hover + .o-b{border-color:var(--fg)}}
+.err{margin-top:16px;padding:12px 16px;border-left:2px solid var(--fg);background:var(--bg);font-weight:500}
+.err:empty{display:none}
+.fs{display:grid;gap:24px}
+@media (min-width:640px){.fs{grid-template-columns:1fr 1fr}.fs .full{grid-column:1/-1}}
+.f label{display:block;margin-bottom:4px}
+.f input{width:100%;min-height:52px;padding:10px 0;border:0;border-bottom:1px solid var(--fg);border-radius:0;background:transparent;color:var(--fg);font:400 1.15rem var(--sans)}
+.f input::placeholder{color:var(--mut);opacity:.8}
+.f input[aria-invalid=true]{border-bottom-width:2px}
+.ck{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;padding:8px 0;font-size:.92rem;color:var(--mut);cursor:pointer}
+.ck input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ac)}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+.sub .btn{min-height:56px;padding:0 34px}
+.sub small{color:var(--mut);font-size:.88rem}
+.sp{display:none;width:14px;height:14px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.btn[aria-busy=true]{cursor:progress}
+.btn[aria-busy=true] .sp{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done{padding-bottom:8px}
+.done h3{margin:14px 0 22px;font:300 clamp(2.8rem,1.6rem + 4.6vw,5.6rem)/1 var(--serif);letter-spacing:-.025em}
+.done h3:focus{outline:none}
+.done .dl{max-width:40ch;font-size:1.15rem}
+.mini{position:relative;height:64px;margin:36px 0 22px;overflow:hidden}
+.mini::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--fg)}
+.mini i{position:absolute;left:calc(var(--x)*100%);bottom:calc(var(--y)*1px - 9px);width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#e0a565}
+@media (prefers-reduced-motion:no-preference){.mini i{animation:sunup 1.6s var(--io) .2s both}}
+@keyframes sunup{from{transform:translateY(calc(var(--y)*1px + 9px))}}
+.done .mut{max-width:46ch;color:var(--mut)}
+.done .acts{margin-top:30px}
+
+/* Kontakt */
+.kg{display:grid;gap:56px}
+@media (min-width:1024px){.kg{grid-template-columns:6fr 1fr 5fr}.kg > :last-child{grid-column:3}}
+.addr{font:300 clamp(2.5rem,1.4rem + 4.2vw,5.2rem)/1.02 var(--serif);font-style:normal;letter-spacing:-.024em}
+.addr span{display:block;color:var(--mut)}
+.k-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:36px}
+.k-st{margin-top:28px}
+.hours li{display:grid;grid-template-columns:minmax(6.6em,auto) 1fr auto;gap:16px;align-items:center;min-height:50px;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}
+.hours li:last-child{border-bottom:1px solid var(--ln)}
+.hours li.td{font-weight:600}
+.hours small{font:500 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:6px}
+.bar{position:relative;height:1px;background:var(--ln)}
+.bar i{position:absolute;top:-1px;left:calc(var(--a)*100%);width:calc((var(--b) - var(--a))*100%);height:3px;background:var(--fg);transform-origin:left;transition:transform 1.2s var(--out)}
+.js .hours:not(.in) .bar i{transform:scaleX(0)}
+.hours li:nth-child(2) .bar i{transition-delay:.06s}.hours li:nth-child(3) .bar i{transition-delay:.12s}.hours li:nth-child(4) .bar i{transition-delay:.18s}.hours li:nth-child(5) .bar i{transition-delay:.24s}.hours li:nth-child(6) .bar i{transition-delay:.3s}
+.bar b{position:absolute;top:-5px;left:calc(var(--n)*100%);width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px var(--bg)}
+
+/* Fuß */
+.ft{padding:clamp(120px,15vw,210px) 0 36px}
+.mark{position:relative;overflow:hidden;padding-top:12px}
+.mark p{font:300 clamp(5rem,23vw,21rem)/.8 var(--sans);letter-spacing:.06em;margin-left:-.04em}
+.mark i{position:absolute;right:12%;bottom:0;width:clamp(44px,7vw,96px);aspect-ratio:1;border-radius:50%;background:var(--sun);transform:translateY(50%)}
+.mark::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--fg)}
+.ft-i{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:28px;font-size:.92rem;color:var(--mut)}
+.ft-i a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (prefers-reduced-motion:reduce){
+  .gl::before,.line,.rf i,.sp{animation:none}
+  .sun,.gl,.rf,.hz.glide :is(.sun,.gl,.rf){transition:none}
+  .js .rv{transform:none;transition:opacity .15s}
+  .pr-d i::after,.bar i{transition:none}
+  .js .pr:not(.in) .pr-d i::after,.js .hours:not(.in) .bar i{transform:none}
+}
+  @view-transition { navigation: auto; }
+  img[src="img/hero.webp"] { view-transition-name: hero; }
+  ::view-transition-group(hero) { animation-duration: .65s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+</style>
+<script id="salon-data" type="application/json">
+{ "name": "NORD", "address": "Holtenauer Straße 118, 24105 Kiel", "phone": "0431 000 11 80", "du": true,
+  "hours": [null, ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","15:00"]],
+  "step": 30, "daysAhead": 21,
+  "services": [
+    { "id": "kurz", "name": "Schnitt, kurzes Haar", "min": 30, "price": 39, "note": "Pixie, Bob, alles bis zum Kinn." },
+    { "id": "lang", "name": "Schnitt, langes Haar", "min": 60, "price": 54, "note": "Ab Schulterlänge. Spitzen, Stufen oder etwas ganz Neues." },
+    { "id": "herren", "name": "Herrenschnitt", "min": 30, "price": 32, "note": "Kurz, klassisch oder oben mit Länge." },
+    { "id": "foehnen", "name": "Waschen & Föhnen", "min": 30, "price": 29, "note": "Für einen Anlass, ein Foto oder einfach so." },
+    { "id": "toner", "name": "Toner / Glossing", "min": 30, "price": 35, "note": "Nimmt den Gelbstich raus und bringt den Glanz zurück." },
+    { "id": "straehnen", "name": "Strähnen", "min": 120, "price": 89, "from": true, "note": "Fein oder kräftig. Der Preis richtet sich nach Länge und Menge." }
+  ],
+  "masters": [
+    { "id": "frida", "name": "Frida", "role": "Friseurmeisterin", "services": ["kurz", "lang", "herren", "foehnen", "straehnen", "toner"],
+      "about": "Klare Linien, gerade Ponys, Bobs, die auch nach sechs Wochen noch sitzen. Wenn du nicht genau weißt, was du willst: Fang bei Frida an." },
+    { "id": "ole", "name": "Ole", "role": "Friseur", "services": ["kurz", "herren", "foehnen"],
+      "about": "Herrenschnitte und kurze Schnitte, ruhig und genau. Redet gern, muss aber nicht." },
+    { "id": "liv", "name": "Liv", "role": "Coloristin", "services": ["lang", "straehnen", "toner", "foehnen"],
+      "about": "Blond, Toner, Strähnen. Liv mischt die Farbe für dein Haar und nicht für das Foto auf deinem Handy." }
+  ] }
+</script>
+</head>
+<body>
+<a class="skip" href="#buchen">Direkt zur Terminbuchung</a>
+
+<header class="hd" id="hd">
+  <div class="w">
+    <a class="logo" href="#top" aria-label="NORD – zum Seitenanfang"><span>NORD</span><i aria-hidden="true"></i></a>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a href="#preise">Preise</a><a href="#team">Team</a><a href="#salon">Salon</a><a href="#kontakt">Kontakt</a>
+    </nav>
+    <button class="mb" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+    <a class="btn" href="#buchen">Termin</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="w">
+      <div class="hero-g">
+        <div class="hero-t">
+          <p class="eb lab">Friseur · Holtenauer Straße · Kiel</p>
+          <h1 id="h1"><span class="ln"><span>Ein guter</span></span><span class="ln"><span>Schnitt muss</span></span><span class="ln"><span>nicht <em>laut</em> sein.</span></span></h1>
+          <p class="lead">Frida, Ole und Liv schneiden, föhnen und färben an der Holtenauer Straße. Mit Zeit zum Zuhören und ohne Musik, gegen die man anreden muss.</p>
+          <div class="acts"><a class="btn" href="#buchen">Termin buchen <span class="ar" aria-hidden="true">→</span></a><a class="lnk" href="#preise">Preise ansehen</a></div>
+        </div>
+        <div class="ph"><img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Frau mit glattem blondem Bob im Profil vor einer hellen Wand, weiches Tageslicht"></div>
+      </div>
+
+      <div class="hz" id="hz">
+        <div class="gl" aria-hidden="true"></div>
+        <div class="sky" aria-hidden="true"><span class="sun"></span></div>
+        <span class="line" aria-hidden="true"></span>
+        <span class="op" id="op" aria-hidden="true"><span></span></span>
+        <span class="rf" id="rf" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tk" style="--t:.25" aria-hidden="true">06:00</span><span class="tk" style="--t:.5" aria-hidden="true">12:00</span><span class="tk" style="--t:.75" aria-hidden="true">18:00</span>
+        <label class="sr" for="licht">Tageszeit wählen – die Seite zeigt sich im Licht dieser Uhrzeit</label>
+        <input type="range" id="licht" min="0" max="24" step="0.25" value="12">
+      </div>
+
+      <div class="info">
+        <div><span class="lab">Adresse</span><p><a class="lnk" href="#kontakt">Holtenauer Straße 118</a><br>24105 Kiel</p></div>
+        <div><span class="lab">Gerade</span><p id="now">Mo–Fr 9–19 Uhr, Sa 9–15 Uhr</p></div>
+        <div><span class="lab">Nächster freier Termin</span><p id="nf"><a class="lnk" href="#buchen">Online buchen</a></p></div>
+        <div class="lc"><span class="lab">Licht in Kiel</span><p id="lt">Die Seite folgt der Tageszeit in Kiel.</p><span class="hint" id="hint">Zieh die Sonne über den Horizont.</span><button class="lnk" id="rst" type="button" hidden>Zurück zu jetzt</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec hal" aria-labelledby="h-hal">
+    <div class="w">
+      <div class="rule lab"><span>So arbeiten wir</span><span>54° 20′ N</span></div>
+      <h2 class="big rv" id="h-hal">Erst reden wir über dein Haar. <em>Dann</em> schneiden wir.</h2>
+      <p class="txt rv">Du erzählst, wie du morgens wirklich frisierst: mit Föhn, mit den Fingern oder gar nicht. Wir schauen uns Wirbel, Dichte und Wuchsrichtung an und schlagen einen Schnitt vor, der auch in sechs Wochen noch funktioniert. Und wenn eine Idee nicht zu deinem Haar passt, sagen wir es vorher.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="preise" aria-labelledby="h-preise">
+    <div class="w">
+      <div class="rule lab"><span>Preise</span><span>Endpreise in Euro</span></div>
+      <div class="pg">
+        <div class="pg-l">
+          <h2 id="h-preise" class="rv">Was es <em>kostet.</em></h2>
+          <p class="txt rv">Alles steht hier. Bei Strähnen hängt der Preis von Länge und Menge ab – das klären wir vor dem ersten Pinselstrich, nicht an der Kasse.</p>
+          <figure class="rv"><div class="ph"><img src="img/work-1.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Stumpf geschnittener blonder Bob von hinten vor weißem Hintergrund"></div><figcaption>Stumpfer Bob, frisch geschnitten.</figcaption></figure>
+        </div>
+        <ul class="pg-r" id="plist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="team" aria-labelledby="h-team">
+    <div class="w">
+      <div class="rule lab"><span>Team</span><span id="tnames"></span></div>
+      <h2 id="h-team" class="rv" style="margin-bottom:clamp(40px,6vw,80px)">Wer hier die Schere <em>hält.</em></h2>
+      <ul id="tlist"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="salon" aria-labelledby="h-salon">
+    <div class="w">
+      <div class="rule lab"><span>Der Salon</span><span>Holtenauer Straße 118</span></div>
+      <div class="sg-t">
+        <h2 id="h-salon" class="rv">Viel Licht, <em>wenig</em> Kram.</h2>
+        <p class="txt rv">Weiße Wände, helles Holz, viel Tageslicht. Hier lenkt nichts ab – dich nicht und uns auch nicht.</p>
+      </div>
+      <div class="sg">
+        <figure class="wide rv"><div class="ph"><img data-par=".035" src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Heller, minimalistischer Salon mit weißen Wänden, Eichenboden, rundem Spiegel und Holzstuhl"></div><figcaption>Der Salon an der Holtenauer Straße.</figcaption></figure>
+        <figure class="tall rv" data-par=".07"><div class="ph"><img src="img/work-2.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Hände kämmen nasses Haar mit einem breiten Holzkamm, hellblaues Leinenhandtuch"></div><figcaption>Grober Kamm, nasses Haar, keine Eile.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bk" id="buchen" aria-labelledby="h-buchen">
+    <div class="w">
+      <div class="rule lab"><span>Termin</span><span>Online, rund um die Uhr</span></div>
+      <div class="bkg">
+        <div class="bk-l">
+          <h2 id="h-buchen">Termin <em>buchen.</em></h2>
+          <p class="txt">Vier Entscheidungen, keine Anmeldung. Lieber telefonieren? <a href="tel:+494310001180">0431 000 11 80</a></p>
+          <div class="sum sum-side" aria-hidden="true"></div>
+        </div>
+        <div class="bk-r">
+          <noscript><p class="note">Für die Online-Buchung braucht dein Browser JavaScript. Ruf uns einfach an: 0431 000 11 80.</p></noscript>
+          <form id="bk" novalidate>
+            <fieldset class="step" id="st-1">
+              <legend class="q"><span class="lab">Schritt 1 von 5</span>Was darf’s sein?</legend>
+              <p class="note" id="pref" hidden></p>
+              <div class="os" id="o-s"></div>
+            </fieldset>
+            <fieldset class="step" id="st-2" hidden>
+              <legend class="q"><span class="lab">Schritt 2 von 5</span>Bei wem?</legend>
+              <div id="o-m"></div>
+            </fieldset>
+            <fieldset class="step" id="st-3" hidden>
+              <legend class="q"><span class="lab">Schritt 3 von 5</span>Welcher Tag?</legend>
+              <div id="o-d"></div>
+            </fieldset>
+            <fieldset class="step" id="st-4" hidden>
+              <legend class="q"><span class="lab">Schritt 4 von 5</span>Um wie viel Uhr?</legend>
+              <p class="t-info" id="t-info" aria-live="polite"></p>
+              <p class="err" id="t-err" role="alert"></p>
+              <div id="o-t"></div>
+            </fieldset>
+            <fieldset class="step" id="st-5" hidden>
+              <legend class="q"><span class="lab">Schritt 5 von 5</span>Wer kommt?</legend>
+              <div class="sum sum-in"></div>
+              <div class="fs">
+                <div class="f"><label class="lab" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Vor- und Nachname"></div>
+                <div class="f"><label class="lab" for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Für Rückfragen"></div>
+                <div class="f full"><label class="lab" for="f-email">E-Mail <span style="text-transform:none;letter-spacing:0">(freiwillig)</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@beispiel.de"></div>
+                <label class="ck full"><input type="checkbox" name="consent" id="f-consent"><span>Ich bin einverstanden, dass NORD meine Angaben speichert, um den Termin zu verwalten. Ich kann das jederzeit widerrufen.</span></label>
+              </div>
+              <p class="err" id="err" role="alert"></p>
+              <div class="sub"><button class="btn" id="go" type="submit"><span class="sp" aria-hidden="true"></span><span id="go-t">Termin verbindlich buchen</span></button><small>Absagen? Ein kurzer Anruf reicht.</small></div>
+            </fieldset>
+          </form>
+          <div class="done" id="done" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="kontakt" aria-labelledby="h-kontakt">
+    <div class="w">
+      <div class="rule lab"><span>Kontakt</span><span>10° 08′ O</span></div>
+      <div class="kg">
+        <div>
+          <h2 class="sr" id="h-kontakt">Kontakt und Öffnungszeiten</h2>
+          <address class="addr rv">Holtenauer<br>Straße 118<span>24105 Kiel</span></address>
+          <p class="k-st txt" id="kst"></p>
+          <div class="k-acts"><a class="btn" id="tel" href="tel:+494310001180">0431 000 11 80</a><a class="lnk" id="route" href="https://www.openstreetmap.org/search?query=Holtenauer%20Stra%C3%9Fe%20118%2C%2024105%20Kiel" target="_blank" rel="noopener">Route planen ↗</a></div>
+        </div>
+        <div>
+          <p class="lab" style="margin-bottom:16px">Öffnungszeiten</p>
+          <ul class="hours rv" id="hours"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="w">
+    <div class="mark rv" aria-hidden="true"><p>NORD</p><i></i></div>
+    <div class="ft-i">
+      <span>Friseur · Holtenauer Straße 118 · 24105 Kiel</span>
+      <span>Demo-Konzept – Salon, Personen und Adresse sind frei erfunden.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="booking.js"></script>
+<script>
+(() => {
+  const B = window.Booking, C = B.cfg, D = document, html = D.documentElement;
+  const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+  const hm = (m) => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+  const t9 = (t) => t.replace(/^0/, '');
+  const dur = (m) => (m % 60 ? m + ' Min.' : m / 60 + ' Std.');
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const and = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' und ' + a.at(-1) : a[0]);
+  const DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  const dayDiff = (date) => Math.round((new Date(date + 'T00:00') - new Date(new Date().toDateString())) / 864e5);
+  const when = (date) => ['heute', 'morgen'][dayDiff(date)] || B.formatDate(date, { weekday: 'short', day: 'numeric', month: 'short' });
+  const go = (el) => el.scrollIntoView({ behavior: rm.matches ? 'auto' : 'smooth', block: 'start' });
+  const tel = 'tel:+49' + C.phone.replace(/\D/g, '').slice(1);
+
+  /* ---------- Licht: Farben nach Uhrzeit in Kiel ---------- */
+  const PH = {
+    morgen: ['Morgenlicht', 'Die Förde ist noch still, die Scheren sind schon wach.', '#efe9df'],
+    tag: ['Tageslicht', 'Viel Licht im Salon – gut, um Farbe zu beurteilen.', '#f3f4f2'],
+    abend: ['Abendblau', 'Moin. Sagt man hier auch abends.', '#2e4756'],
+    nacht: ['Nacht', 'Wir schlafen. Online buchen geht trotzdem.', '#13181b'],
+  };
+  const phase = (h) => (h < 5 || h >= 21 ? 'nacht' : h < 11 ? 'morgen' : h < 16 ? 'tag' : 'abend');
+  const kiel = () => {
+    const p = new Intl.DateTimeFormat('de-DE', { hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Berlin' }).formatToParts(new Date());
+    const g = (k) => +p.find((x) => x.type === k).value;
+    return g('hour') + g('minute') / 60;
+  };
+  const hz = $('#hz'), rng = $('#licht'), rst = $('#rst'), meta = $('meta[name=theme-color]');
+  let preview = null;
+  function light() {
+    const h = preview ?? kiel(), ph = phase(h), [nm, line, col] = PH[ph];
+    html.dataset.licht = ph;
+    meta.content = col;
+    const arc = $('.sky', hz).clientHeight, x = 22 + ((hz.clientWidth - 44) * h) / 24, y = Math.sin((Math.PI * h) / 24) * (arc - 22);
+    hz.style.setProperty('--x', x.toFixed(1));
+    hz.style.setProperty('--y', y.toFixed(1));
+    $('#rf').style.opacity = y > 14 ? 1 : 0;
+    const clock = hm(Math.round(h * 60));
+    rng.value = h;
+    rng.setAttribute('aria-valuetext', `${clock} Uhr, ${nm}`);
+    $('#lt').innerHTML = `<b>${preview === null ? 'Jetzt' : 'Vorschau'}: ${clock} Uhr · ${nm}.</b> ${line}`;
+    $('#hint').textContent = `Zieh ${ph === 'nacht' ? 'den Mond' : 'die Sonne'} über den Horizont.`;
+    rst.hidden = preview === null;
+  }
+  const glide = () => {
+    if (rm.matches) return light();
+    hz.classList.add('glide');
+    light();
+    clearTimeout(glide.t);
+    glide.t = setTimeout(() => hz.classList.remove('glide'), 1900);
+  };
+  rng.addEventListener('input', () => {
+    preview = +rng.value;
+    hz.classList.remove('glide');
+    light();
+  });
+  rst.addEventListener('click', () => {
+    preview = null;
+    glide();
+    rng.focus();
+  });
+  addEventListener('resize', light);
+  setInterval(() => preview === null && light(), 30000);
+  requestAnimationFrame(() => requestAnimationFrame(glide)); // Sonne geht beim Laden einmal auf
+
+  // heutige Öffnungszeit als kräftigeres Stück Horizont
+  const today = new Date().getDay(), th = C.hours[today], op = $('#op');
+  if (th) {
+    op.style.setProperty('--a', toMin(th[0]) / 1440);
+    op.style.setProperty('--b', toMin(th[1]) / 1440);
+    op.firstChild.textContent = `Heute ${t9(th[0])}–${t9(th[1])}`;
+  } else op.hidden = true;
+
+  /* ---------- Status & nächster Termin ---------- */
+  function status() {
+    const o = B.openNow();
+    if (o) return ['Geöffnet', `heute bis ${t9(o[1])} Uhr`];
+    const now = new Date(), m = now.getHours() * 60 + now.getMinutes(), h0 = C.hours[now.getDay()];
+    const head = !h0 ? 'Heute Ruhetag' : m < toMin(h0[0]) ? 'Noch geschlossen' : 'Feierabend';
+    for (let i = 0; i < 8; i++) {
+      const d = new Date(now);
+      d.setDate(d.getDate() + i);
+      const h = C.hours[d.getDay()];
+      if (h && (i > 0 || m < toMin(h[0]))) return [head, `${['heute', 'morgen'][i] || DAYS[d.getDay()]} ab ${t9(h[0])} Uhr wieder da`];
+    }
+    return [head, ''];
+  }
+  const [sh, sl] = status();
+  $('#now').innerHTML = `<b>${sh}</b><br>${sl}`;
+  $('#kst').innerHTML = `<b>${sh}</b> – ${sl}.`;
+  const quick = C.services.reduce((a, b) => (b.min < a.min ? b : a));
+  const nf = B.mastersFor(quick.id).map((m) => B.nextFree(m.id, quick.id)).filter(Boolean).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+  if (nf) $('#nf').innerHTML = `<a class="lnk" href="#buchen">${cap(when(nf.date))}, ${t9(nf.time)} Uhr</a>`;
+
+  /* ---------- Preise, Team, Öffnungszeiten aus den Salon-Daten ---------- */
+  $('#plist').innerHTML = C.services.map((s) => `<li class="pr rv">
+    <div><h3>${s.name}</h3><p>${s.note || ''}</p></div>
+    <span class="pr-d"><i style="--d:${Math.min(1, s.min / 120)}"></i>${dur(s.min)}</span>
+    <b class="pr-p">${B.price(s)}</b>
+    <a class="pr-a" href="#buchen" data-pick="${s.id}" aria-label="${s.name} buchen">Buchen <span aria-hidden="true">→</span></a></li>`).join('');
+
+  $('#tnames').textContent = C.masters.map((m) => m.name).join(' · ');
+  $('#tlist').innerHTML = C.masters.map((m) => {
+    const svc = C.services.filter((s) => m.services.includes(s.id));
+    const q = [...svc].sort((a, b) => a.min - b.min)[0], n = B.nextFree(m.id, q.id);
+    return `<li class="tm rv"><span class="mono" aria-hidden="true">${m.name[0]}</span>
+      <div><h3>${m.name}</h3><p class="role lab">${m.role}</p></div>
+      <div class="tm-b"><p>${m.about || ''}</p><p class="svc">${svc.map((s) => s.name).join(' · ')}</p></div>
+      <div class="tm-c"><a class="lnk" href="#buchen" data-pref="${m.id}">Termin bei ${m.name}</a>${n ? `<small>frei ab ${when(n.date)}, ${t9(n.time)} Uhr</small>` : ''}</div></li>`;
+  }).join('');
+
+  const open = C.hours.filter(Boolean), A = Math.min(...open.map((h) => toMin(h[0]))) - 60, Z = Math.max(...open.map((h) => toMin(h[1]))) + 60;
+  const pos = (m) => ((m - A) / (Z - A)).toFixed(3), nowM = new Date().getHours() * 60 + new Date().getMinutes();
+  $('#hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i) => {
+    const h = C.hours[i];
+    return `<li${i === today ? ' class="td"' : ''}><span>${DAYS[i]}${i === today ? '<small>heute</small>' : ''}</span>
+      <span class="bar" aria-hidden="true">${h ? `<i style="--a:${pos(toMin(h[0]))};--b:${pos(toMin(h[1]))}"></i>` : ''}${i === today && B.openNow() ? `<b style="--n:${pos(nowM)}"></b>` : ''}</span>
+      <span>${h ? `${t9(h[0])}–${t9(h[1])} Uhr` : 'Ruhetag'}</span></li>`;
+  }).join('');
+  $('#route').href = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(C.address);
+  $$('a[href^="tel:"]').forEach((a) => (a.href = tel));
+
+  /* ---------- Buchung ---------- */
+  const form = $('#bk'), done = $('#done'), KEYS = ['service', 'master', 'date', 'time'];
+  const st = { service: null, master: null, date: null, time: null, pref: null };
+  let ptr = false;
+  const opt = (name, val, inner, cls, dis) =>
+    `<label class="o ${cls}"><input type="radio" name="${name}" value="${val}"${st[name] === val ? ' checked' : ''}${dis ? ' disabled' : ''}><span class="o-b">${inner}</span></label>`;
+
+  $('#o-s').innerHTML = C.services.map((s) => opt('service', s.id, `<b>${s.name}</b><small>${dur(s.min)}</small><span class="pp">${B.price(s)}</span>`, 'o-s')).join('');
+
+  function masters() {
+    const s = B.service(st.service);
+    return `<p class="ctx">${s.name} · ${dur(s.min)} · ${B.price(s)}<a href="#st-1">ändern</a></p><div class="om">` +
+      B.mastersFor(s.id).map((m) => {
+        const n = B.nextFree(m.id, s.id);
+        return opt('master', m.id, `<b>${m.name}</b><small>${m.role}</small><small class="nf">${n ? `frei ab ${when(n.date)}, ${t9(n.time)} Uhr` : 'gerade ausgebucht'}</small>`, 'o-m', !n);
+      }).join('') + '</div>';
+  }
+
+  function days() {
+    const list = B.days(), lead = (list[0].day.getDay() + 6) % 7, cells = [];
+    for (let i = lead; i > 0; i--) {
+      const d = new Date(list[0].day);
+      d.setDate(d.getDate() - i);
+      cells.push(`<span class="past" aria-hidden="true">${d.getDate()}</span>`);
+    }
+    list.forEach((d, i) => {
+      const n = d.open ? B.slots(st.master, st.service, d.date).length : 0;
+      const tag = !d.open ? 'zu' : !n ? 'voll' : i === 0 ? 'heute' : d.day.getDate() === 1 ? B.formatDate(d.date, { month: 'short' }) : '';
+      const label = B.formatDate(d.date) + (!d.open ? ', Ruhetag' : !n ? ', ausgebucht' : '');
+      cells.push(opt('date', d.date, `<span class="sr">${label}</span><span class="n" aria-hidden="true">${d.day.getDate()}</span>${tag ? `<small aria-hidden="true">${tag}</small>` : ''}`, 'o-d', !n));
+    });
+    const m1 = B.formatDate(list[0].date, { month: 'long' }), m2 = B.formatDate(list.at(-1).date, { month: 'long', year: 'numeric' });
+    return `<p class="cal-m">${m1 === m2.split(' ')[0] ? m2 : m1 + ' / ' + m2}</p><div class="cal-h" aria-hidden="true">${'Mo Di Mi Do Fr Sa So'.split(' ').map((x) => `<span>${x}</span>`).join('')}</div><div class="cal">${cells.join('')}</div>`;
+  }
+
+  function times() {
+    const box = $('#o-t'), info = $('#t-info');
+    if (!st.date) return (box.innerHTML = info.textContent = '');
+    const sl = B.slots(st.master, st.service, st.date);
+    const groups = [['Vormittag', sl.filter((t) => t < '12:00')], ['Nachmittag', sl.filter((t) => t >= '12:00')]].filter((g) => g[1].length);
+    box.innerHTML = groups.map(([g, ts]) => `<div class="tg"><p class="lab">${g}</p><div class="times">${ts.map((t) => opt('time', t, t9(t), 'o-t')).join('')}</div></div>`).join('');
+    info.textContent = sl.length
+      ? `${sl.length} freie ${sl.length === 1 ? 'Zeit' : 'Zeiten'} am ${B.formatDate(st.date)} bei ${B.master(st.master).name}.`
+      : `Am ${B.formatDate(st.date)} ist nichts mehr frei. Such dir bitte einen anderen Tag aus.`;
+  }
+
+  function summary() {
+    const s = st.service && B.service(st.service);
+    const rows = [
+      ['Leistung', s && s.name],
+      ['Bei', st.master && B.master(st.master).name],
+      ['Tag', st.date && B.formatDate(st.date)],
+      ['Uhrzeit', st.time && `${t9(st.time)}–${hm(toMin(st.time) + s.min)} Uhr`],
+      ['Preis', s && B.price(s)],
+    ];
+    const out = `<dl>${rows.map(([k, v], i) => `<div${i === 4 ? ' class="tot"' : ''}><dt>${k}</dt><dd${v ? '' : ' class="e"'}>${v || '—'}</dd></div>`).join('')}</dl>`;
+    $$('.sum').forEach((el) => (el.innerHTML = out));
+  }
+
+  function sync(k) {
+    if (k <= 1) $('#o-m').innerHTML = st.service ? masters() : '';
+    if (k <= 2) $('#o-d').innerHTML = st.master ? days() : '';
+    if (k <= 3) times();
+    KEYS.forEach((key, i) => ($('#st-' + (i + 2)).hidden = !st[key]));
+    if (k <= 2) $$('#o-d .cal > *').forEach((c, i) => c.style.setProperty('--i', i));
+    if (k <= 3) $$('#o-t .o').forEach((c, i) => c.style.setProperty('--i', i));
+    summary();
+  }
+
+  function next(force) {
+    const i = KEYS.findIndex((k) => !st[k]), el = $('#st-' + (i < 0 ? 5 : i + 1)), top = el.getBoundingClientRect().top;
+    if (force || top > innerHeight * 0.55 || top < 60) go(el);
+  }
+
+  form.addEventListener('pointerdown', () => (ptr = true));
+  form.addEventListener('keydown', () => (ptr = false));
+  form.addEventListener('change', (e) => {
+    const i = KEYS.indexOf(e.target.name);
+    if (i < 0) return;
+    st[KEYS[i]] = e.target.value;
+    KEYS.slice(i + 1).forEach((k) => (st[k] = null));
+    if (i === 0) {
+      const ms = B.mastersFor(st.service), p = ms.find((m) => m.id === st.pref) || (ms.length === 1 && ms[0]);
+      if (p && B.nextFree(p.id, st.service)) st.master = p.id;
+      st.pref = null;
+      $('#pref').hidden = true;
+    }
+    $('#t-err').textContent = '';
+    sync(i + 1);
+    if (ptr) next();
+  });
+
+  D.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-pick],[data-pref]');
+    if (!a) return;
+    e.preventDefault();
+    reset();
+    if (a.dataset.pref) {
+      const m = B.master(a.dataset.pref);
+      st.pref = m.id;
+      const note = $('#pref');
+      note.hidden = false;
+      note.textContent = `Termin bei ${m.name}: ${m.name} macht ${and(C.services.filter((s) => m.services.includes(s.id)).map((s) => s.name))}.`;
+      go($('#buchen'));
+    } else {
+      const r = $(`input[name=service][value="${a.dataset.pick}"]`, form);
+      r.checked = true;
+      ptr = false;
+      r.dispatchEvent(new Event('change', { bubbles: true }));
+      next(true);
+    }
+  });
+
+  function reset() {
+    KEYS.forEach((k) => (st[k] = null));
+    st.pref = null;
+    $('#pref').hidden = true;
+    $$('input[name=service]', form).forEach((i) => (i.checked = false));
+    $('#err').textContent = '';
+    form.hidden = false;
+    done.hidden = true;
+    sync(1);
+  }
+
+  const FIELD = [[/Namen/, 'name'], [/Telefon/, 'phone'], [/E-Mail/, 'email'], [/Datenverarbeitung/, 'consent']];
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('#go');
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    btn.setAttribute('aria-busy', 'true');
+    $('#go-t').textContent = 'Einen Moment …';
+    $('#err').textContent = '';
+    $$('[aria-invalid]', form).forEach((f) => f.removeAttribute('aria-invalid'));
+    const f = new FormData(form);
+    const r = await B.book({ master: st.master, service: st.service, date: st.date, time: st.time, name: f.get('name'), phone: f.get('phone'), email: f.get('email'), consent: f.get('consent') === 'on' });
+    btn.removeAttribute('aria-busy');
+    $('#go-t').textContent = 'Termin verbindlich buchen';
+    if (r.ok) return confirmed(r.booking);
+    if (r.taken) {
+      st.time = null;
+      sync(3);
+      $('#t-err').textContent = r.error;
+      return go($('#st-4'));
+    }
+    $('#err').textContent = r.error;
+    const hit = FIELD.find(([re]) => re.test(r.error));
+    if (hit) {
+      form.elements[hit[1]].setAttribute('aria-invalid', 'true');
+      form.elements[hit[1]].focus();
+    }
+  });
+
+  function confirmed(b) {
+    const s = B.service(b.service), m = B.master(b.master), h = toMin(b.time) / 60, dd = dayDiff(b.date);
+    const bis = ['nachher', 'morgen'][dd] || DAYS[new Date(b.date + 'T00:00').getDay()];
+    const mood = { morgen: 'Du kommst im Morgenlicht.', tag: 'Du kommst bei Tageslicht.', abend: 'Du kommst im Abendblau.', nacht: '' }[phase(h)];
+    done.innerHTML = `<p class="lab">Gebucht</p>
+      <h3 tabindex="-1">Bis ${bis}, ${esc(b.name.split(/\s+/)[0])}.</h3>
+      <p class="dl">${m.name} erwartet dich am ${B.formatDate(b.date)} um ${t9(b.time)}&nbsp;Uhr. ${s.name}, ${dur(s.min)}, ${B.price(s)}.</p>
+      <div class="mini" style="--x:${(h / 24).toFixed(3)};--y:${(Math.sin((Math.PI * h) / 24) * 46).toFixed(1)}" aria-hidden="true"><i></i></div>
+      <p class="mut">${mood} ${esc(C.address)}. Falls etwas dazwischenkommt: <a href="${tel}">${C.phone}</a>.</p>
+      <div class="acts"><a class="btn" href="${B.icsUrl(b)}" download="termin.ics">In Kalender eintragen</a><button type="button" class="lnk" id="again">Noch einen Termin buchen</button></div>`;
+    form.hidden = true;
+    done.hidden = false;
+    $('h3', done).focus({ preventScroll: true });
+    go($('#buchen'));
+  }
+  done.addEventListener('click', (e) => {
+    if (e.target.id !== 'again') return;
+    reset();
+    go($('#buchen'));
+    $('input[name=service]', form).focus({ preventScroll: true });
+  });
+  sync(1);
+
+  /* ---------- Kopf, Menü, Einblendungen, Bilder ---------- */
+  const hd = $('#hd'), mb = $('.mb');
+  const menu = (o) => { hd.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); };
+  mb.addEventListener('click', () => menu(!hd.classList.contains('open')));
+  $('#nav').addEventListener('click', (e) => e.target.closest('a') && menu(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && hd.classList.contains('open')) { menu(false); mb.focus(); } });
+  addEventListener('scroll', () => hd.classList.toggle('sc', scrollY > 8), { passive: true });
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.pr, .tm').forEach((el) => el.style.setProperty('--i', [...el.parentElement.children].indexOf(el)));
+  $$('.rv').forEach((el) => io.observe(el));
+
+  // ruhiges Parallax auf den Salonfotos (Tablet/Desktop)
+  const par = $$('[data-par]');
+  if (par.length && matchMedia('(min-width:768px) and (prefers-reduced-motion:no-preference)').matches) {
+    let tk = 0;
+    const run = () => {
+      tk = 0;
+      const vh = innerHeight;
+      par.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        el.style.translate = `0 ${((r.top + r.height / 2 - vh / 2) * -el.dataset.par).toFixed(1)}px`;
+      });
+    };
+    addEventListener('scroll', () => { tk ||= requestAnimationFrame(run); }, { passive: true });
+    run();
+  }
+  $$('.ph img').forEach((img) => {
+    const ok = () => img.classList.add('ok');
+    img.complete && img.naturalWidth ? ok() : img.addEventListener('load', ok);
+  });
+})();
+</script>
+</body>
+</html>
