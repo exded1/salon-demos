@@ -91,7 +91,7 @@
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   document.getElementById('list').innerHTML = sites.map(([dir, name, what, tag], i) => `
     <li class="site"><a href="${dir}/">
-      <div class="shot"><img src="${dir}/img/hero.webp" width="1536" height="1024" alt="" ${i < 3 ? '' : 'loading="lazy"'} decoding="async"></div>
+      <div class="shot"><img src="${dir}/img/${dir === '11-die-bartei-hannover' ? 'interior' : 'hero'}.webp" width="1536" height="1024" alt="" ${i < 3 ? '' : 'loading="lazy"'} decoding="async"></div>
       <div class="meta"><span class="name">${esc(name)}</span><span class="what">${esc(what)}</span><span class="tag">${esc(tag)}</span></div>
     </a></li>`).join('');
 

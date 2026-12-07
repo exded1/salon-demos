@@ -2,908 +2,907 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEON FADE – Barbershop in Essen-Rüttenscheid · Fades bis 21 Uhr</title>
-<meta name="description" content="NEON FADE, Barbershop auf der Rüttenscheider Straße in Essen: Fade, Taper, Bart & Line-up, Hair-Designs. Montag bis Samstag bis 21 Uhr – Termin online in einer Minute.">
-<meta name="theme-color" content="#07070b">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307070b'/%3E%3Cpath d='M10 23V9l12 14V9' fill='none' stroke='%23ff2bd6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(1 1)'/%3E%3Cpath d='M10 23V9l12 14V9' fill='none' stroke='%2300f0ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEON FADE – Barbershop in Essen-Rüttenscheid, bis 21 Uhr</title>
+<meta name="description" content="NEON FADE, Barbershop auf der Rüttenscheider Straße in Essen: Fade, Taper, Bart & Line-up, Hair-Designs. Montag bis Samstag bis 21 Uhr. Termin online buchen.">
+<meta name="theme-color" content="#0d0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0b0c'/%3E%3Cpath d='M10 23V9l12 14V9' fill='none' stroke='%23ff4d8d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=unbounded:400,700,900|jetbrains-mono:400,700&display=swap">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=barlow-condensed:600,700|barlow:400,500,600&display=swap">
 <script>document.documentElement.classList.add('js');addEventListener('pagereveal',(e)=>{if(e.viewTransition)document.documentElement.classList.add('vt')})</script>
 <style>
-:root{--bg:#07070b;--bg2:#0d0d16;--bg3:#13131f;--line:rgba(255,255,255,.1);--tx:#ececf4;--mu:#a0a0b8;--cy:#00f0ff;--mg:#ff2bd6;--ac:#b6ff00;--ease:cubic-bezier(.23,1,.32,1);--fd:'Unbounded',sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;--px:clamp(16px,4vw,48px)}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.65 var(--fm);overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 92% 4%,rgba(255,43,214,.13),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(0,240,255,.09),transparent 70%),linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/64px 100%}
-img{display:block;max-width:100%;height:auto}
-img.x{opacity:0}
-a{color:inherit}
-button,input{font:inherit;color:inherit}
-h1,h2,h3,p{margin:0}
-:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-[hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--px)}
-.eye{font:700 .72rem/1.4 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--mg)}
-.eye::before{content:'// '}
-h2{font:700 clamp(2rem,5.2vw,3.7rem)/1.02 var(--fd);letter-spacing:-.03em;margin-top:.9rem;text-wrap:balance}
-.lead{color:var(--mu);max-width:44ch;margin-top:1.1rem}
-main{position:relative;z-index:1}
-section{position:relative}
-.sec{padding-block:clamp(80px,10vw,150px)}
+@view-transition { navigation: auto; }
+img[src="img/hero.webp"] { view-transition-name: hero; }
+::view-transition-group(hero) { animation-duration: .65s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
-/* Buttons */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:0 1.35rem;font:700 .74rem/1.1 var(--fd);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#07070b;background:var(--cy);border:0;border-radius:3px;cursor:pointer;transition:transform 160ms var(--ease);-webkit-tap-highlight-color:transparent}
-.btn::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 1px var(--cy),0 0 30px 2px rgba(0,240,255,.55);opacity:.4;transition:opacity 200ms ease;pointer-events:none}
-.btn:active{transform:scale(.97)}
-.btn-o{background:transparent;color:var(--cy);box-shadow:inset 0 0 0 1px rgba(0,240,255,.6)}
-.btn-o::after{opacity:0}
-.btn-m{background:var(--mg);color:#07070b}
-.btn-m::after{box-shadow:0 0 0 1px var(--mg),0 0 30px 2px rgba(255,43,214,.55)}
-@media (hover:hover) and (pointer:fine){.btn:hover::after{opacity:1}}
-.btn[disabled]{cursor:progress}
+:root {
+  --bg: #0d0b0c; --s1: #161214; --s2: #211b1d; --ink: #efe8e1; --mute: #a99e97; --bone: #ece4da; --dark: #0d0b0c;
+  --glow: #ff4d8d; --glow-d: #e23a77;
+  --head-f: 'Barlow Condensed', 'Arial Narrow', sans-serif; --sans: 'Barlow', 'Helvetica Neue', sans-serif;
+  --out: cubic-bezier(.23,1,.32,1); --io: cubic-bezier(.77,0,.175,1);
+  --pad: clamp(20px, 5vw, 72px); --head: 72px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+[id], #bk { scroll-margin-top: calc(var(--head) + 8px); }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+.ph img, .hero img { filter: saturate(.82) contrast(1.04); }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--head-f); font-weight: 700; line-height: .95; letter-spacing: -.01em; margin: 0; }
+h1, h2 { text-transform: uppercase; }
+h2 { font-size: clamp(3rem, 6.4vw, 6rem); }
+p { margin: 0 0 1em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; border-radius: 4px; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--bone); color: var(--dark); padding: 12px 18px; border-radius: 8px; text-decoration: none; }
+.skip:focus { top: 12px; }
+.wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 var(--pad); }
 
-/* Glitch: statische Ausschnitte, animiert nur über transform/opacity */
-.gl{position:relative}
-.gl::before,.gl::after{content:attr(data-t);content:attr(data-t)/'';position:absolute;inset:0;opacity:0;pointer-events:none;-webkit-text-stroke:0}
-.gl::before{color:var(--cy);clip-path:inset(0 0 58% 0)}
-.gl::after{color:var(--mg);clip-path:inset(62% 0 0 0)}
-@keyframes g1{0%{opacity:1;transform:translate(-4px,0)}30%{transform:translate(4px,-1px)}60%{transform:translate(-2px,1px)}100%{opacity:0;transform:none}}
-@keyframes g2{0%{opacity:1;transform:translate(4px,0)}30%{transform:translate(-3px,1px)}60%{transform:translate(2px,0)}100%{opacity:0;transform:none}}
-@media (hover:hover) and (pointer:fine){.hv:hover .gl::before{animation:g1 380ms steps(3) both}.hv:hover .gl::after{animation:g2 380ms steps(3) 40ms both}}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 52px; padding: 0 28px; border: 0; border-radius: 6px; background: var(--glow); color: #1a0710; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; transition: transform 160ms var(--out), box-shadow 300ms ease, background-color 200ms ease; }
+.btn:active { transform: scale(.97); }
+.btn[disabled] { opacity: .7; cursor: progress; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(239,232,225,.5); }
+.lnk { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color 200ms ease; background: none; border: 0; padding: 0; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: #ff6b9f; }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .lnk:hover { text-decoration-color: currentColor; }
+}
 
-/* Cursor-Glow */
-.cg{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(circle,rgba(0,240,255,.13),rgba(255,43,214,.06) 38%,transparent 66%);transition:opacity 400ms ease;will-change:transform}
-
-/* Header */
-.hud{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:1rem;height:64px;padding-inline:var(--px);background:rgba(7,7,11,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:900 .95rem/1 var(--fd);letter-spacing:-.01em;min-height:44px}
-.logo b{color:var(--cy);font-weight:900;text-shadow:0 0 14px rgba(0,240,255,.7)}
-.logo svg{width:30px;height:30px;flex:none}
-.st{display:none;align-items:center;gap:.5rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:.35rem .75rem}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--mg);box-shadow:0 0 10px var(--mg);flex:none;display:inline-block}
-.open .dot,.dot.ok{background:var(--ac);box-shadow:0 0 10px var(--ac)}
-.open .dot{animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.nav{display:none;gap:.25rem;margin-left:auto}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;text-decoration:none;font-size:.78rem;letter-spacing:.04em;color:var(--mu)}
-@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--cy)}}
-.hud .btn{margin-left:auto;min-height:44px;padding:0 1rem}
-@media (min-width:600px){.st{display:inline-flex}}
-@media (min-width:1080px){.nav{display:flex}.hud .btn{margin-left:.5rem}}
+/* Kopf */
+.top { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--head); transition: background-color 300ms ease; }
+.top.scrolled { background: var(--bg); }
+.top .wrap { height: 100%; display: flex; align-items: center; gap: 28px; }
+.logo { font-family: var(--head-f); font-weight: 700; font-size: 26px; letter-spacing: .02em; text-decoration: none; margin-right: auto; padding: 8px 0; }
+.nav { display: flex; gap: 26px; }
+.nav a, .mine-open { font-size: 16px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.mine-open { background: none; border: 0; padding: 0; cursor: pointer; gap: 8px; }
+.mine-open .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--glow); display: none; }
+.mine-open.has .dot { display: inline-block; }
+.top .btn { min-height: 46px; padding: 0 20px; }
+.menu { display: none; }
+@media (hover: hover) and (pointer: fine) { .nav a:hover, .mine-open:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; } }
+@media (max-width: 960px) {
+  .nav, .top .btn { display: none; }
+  .menu { display: block; }
+  .menu summary { list-style: none; cursor: pointer; min-width: 44px; min-height: 44px; display: grid; place-items: center; font-weight: 600; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu[open] summary .m-o, .menu:not([open]) summary .m-c { display: none; }
+  .menu:not([open]) nav { display: none; }
+  .menu nav { position: fixed; inset: var(--head) 0 auto 0; background: var(--bg); padding: 12px var(--pad) 28px; display: grid; }
+  .menu nav a { font-family: var(--head-f); font-weight: 700; text-transform: uppercase; font-size: 36px; text-decoration: none; padding: 6px 0; }
+  .top:has(.menu[open]) { background: var(--bg); }
+}
 
 /* Hero */
-.hero{padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr)}
-.ttl{font:900 clamp(3.4rem,22.5vw,13.6rem)/.84 var(--fd);letter-spacing:-.045em;margin:.9rem 0 0;position:relative;z-index:2;text-transform:uppercase}
-.ttl>span{display:block}
-.neon{color:#ffd0f5;text-shadow:0 0 4px #ff2bd6,0 0 14px #ff2bd6,0 0 38px rgba(255,43,214,.7),0 0 90px rgba(255,43,214,.35)}
-.fade{background:linear-gradient(180deg,var(--cy) 18%,rgba(0,240,255,.5) 62%,rgba(0,240,255,.08) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(0,240,255,.35));padding-bottom:.06em}
-.js .neon{animation:flick 1.5s linear both}
-.js .neon .bk{animation:brk 7s linear 2.5s infinite}
-@keyframes flick{0%{opacity:0}6%{opacity:.9}9%{opacity:.1}16%{opacity:1}19%{opacity:.25}27%{opacity:1}31%{opacity:.6}36%,100%{opacity:1}}
-@keyframes brk{0%,90%,100%{opacity:1}91%{opacity:.2}92%{opacity:1}93.5%{opacity:.35}95%{opacity:1}}
-.js .fade{animation:rise 700ms var(--ease) 300ms both}
-@keyframes rise{from{opacity:0;transform:translateY(.15em)}}
-.mon{position:relative;margin:-.14em 0 0;font-size:clamp(3.4rem,22.5vw,13.6rem);z-index:1}
-.scr{position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;background:linear-gradient(135deg,#1c0a24,#081a22 70%);border:1px solid rgba(0,240,255,.35);font-size:15px}
-.scr::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
-.scr img{width:100%;height:100%;object-fit:cover}
-.scr .fb{position:absolute;inset:0;display:grid;place-items:center;font:700 .7rem var(--fm);letter-spacing:.3em;color:rgba(0,240,255,.35)}
-.scr img+.fb{z-index:-1}
-.tag,.clk{position:absolute;z-index:2;font:700 .66rem/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;padding:.45rem .55rem;background:rgba(7,7,11,.7);color:var(--tx)}
-.tag{left:10px;top:10px;display:flex;gap:.45rem;align-items:center}
-.tag i{width:7px;height:7px;border-radius:50%;background:#ff3355;box-shadow:0 0 8px #ff3355;animation:pulse 1.4s steps(2) infinite}
-.clk{right:10px;bottom:10px;color:var(--cy);font-variant-numeric:tabular-nums}
-.brk{position:absolute;width:22px;height:22px;border:2px solid var(--cy);pointer-events:none;z-index:3}
-.brk.a{left:-7px;top:-7px;border-right:0;border-bottom:0}.brk.b{right:-7px;bottom:-7px;border-left:0;border-top:0}
-.js .mon .scr{animation:crt 800ms var(--ease) 250ms both}
-@keyframes crt{0%{opacity:0;transform:scale(.55,.006)}35%{opacity:1;transform:scale(1,.006)}100%{transform:none}}
-/* Hero-Auftritt (≤1,2 s): Zeile tippt sich, NEON flackert an, Monitor schaltet ein, Ecken rasten ein, CTAs flackern zuletzt an */
-@view-transition{navigation:auto}
-img[src="img/hero.webp"]{view-transition-name:hero}
-::view-transition-group(hero){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-html.vt .mon .scr{animation:none}
-@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes snapA{from{opacity:0;transform:translate(-14px,-14px)}}
-@keyframes snapB{from{opacity:0;transform:translate(14px,14px)}}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
-@keyframes on{0%{opacity:0}20%{opacity:1}30%{opacity:.2}45%,100%{opacity:1}}
-.js .hero .eye{animation:type 480ms steps(22) 40ms both}
-.js .mon .brk.a{animation:snapA 300ms cubic-bezier(.7,0,.2,1) 820ms both}
-.js .mon .brk.b{animation:snapB 300ms cubic-bezier(.7,0,.2,1) 860ms both}
-.js .hx .lead{animation:up 450ms var(--ease) 520ms both}
-.js .hx .cta>*{animation:on 420ms linear 700ms both}
-.js .hx .cta>:nth-child(2){animation-delay:780ms}
-.js .hx .nf{animation:up 450ms var(--ease) 850ms both}
-.hx{margin-top:1.6rem}
-.hx .lead{font-size:1rem;color:var(--tx);max-width:34ch}
-.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
-.nf{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.2rem .7rem;margin-top:1.5rem;padding-top:1.1rem;border-top:1px dashed var(--line);font-size:.8rem;color:var(--mu)}
-.nf b{color:var(--ac);font-weight:700}
-.nf .lnk{grid-column:2;justify-self:start;min-height:44px;padding:0;background:none;border:0;color:var(--cy);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:.8rem}
-@media (min-width:1024px){
- .hero{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;min-height:calc(100svh - 64px);align-content:center}
- .hero .eye{grid-column:1/-1}
- .ttl{grid-column:1/9;grid-row:2;font-size:clamp(5rem,13.4vw,13.6rem);align-self:start}
- .mon{grid-column:6/13;grid-row:2/4;margin:4.2rem 0 0;font-size:1rem;align-self:start}
- .hero .tag{left:auto;right:10px}.hero .clk{right:auto;left:10px}
- .hx{grid-column:1/6;grid-row:3;align-self:end;margin-top:2rem}
- .nf{display:flex;flex-wrap:wrap}
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; isolation: isolate; overflow: hidden; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; z-index: -2; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(13,11,12,.9) 0%, rgba(13,11,12,.55) 42%, rgba(13,11,12,0) 70%), linear-gradient(0deg, rgba(13,11,12,.95) 0%, rgba(13,11,12,0) 45%), linear-gradient(180deg, rgba(13,11,12,.6) 0%, rgba(13,11,12,0) 18%); }
+html.js .hero > img { animation: settle 1.8s var(--out) both; }
+html.vt .hero > img { animation: none; }
+@keyframes settle { from { transform: scale(1.06); } }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px clamp(28px, 5vw, 80px); align-items: end; padding-top: calc(var(--head) + 40px); padding-bottom: clamp(36px, 7vh, 72px); }
+.hero h1 { font-size: clamp(3.2rem, 5.6vw, 6rem); max-width: 15ch; }
+.tube { display: block; width: min(260px, 50%); height: 3px; margin: 30px 0 26px; border-radius: 3px; background: var(--glow); box-shadow: 0 0 6px var(--glow), 0 0 22px rgba(255,77,141,.75), 0 0 60px rgba(255,77,141,.35); transform-origin: left; }
+html.js .tube { animation: tube 1.4s var(--out) .55s both; }
+@keyframes tube { from { transform: scaleX(0); opacity: 0; } 30% { opacity: 1; } }
+.lead { font-size: clamp(17px, 1.35vw, 19px); max-width: 32em; color: #d6ccc5; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; margin-top: 8px; }
+.status { font-size: 15px; color: #d6ccc5; margin: 0 0 22px; display: flex; align-items: center; gap: 10px; }
+.status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #6d625d; }
+.status.open::before { background: var(--glow); }
+html.js .hero-txt > *, html.js .soon { animation: up 900ms var(--out) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+@keyframes up { from { opacity: 0; transform: translateY(22px); } }
+
+/* Bald frei */
+.soon { background: rgba(13,11,12,.92); border-radius: 8px; padding: 22px 24px 14px; }
+.soon h2 { text-transform: none; font: 600 15px/1.4 var(--sans); letter-spacing: 0; margin: 0 0 6px; color: var(--mute); }
+.soon ul { list-style: none; margin: 0; padding: 0; }
+.soon li + li { border-top: 1px solid rgba(239,232,225,.08); }
+.soon button { width: 100%; display: flex; align-items: baseline; gap: 14px; min-height: 50px; padding: 8px 0; background: none; border: 0; text-align: left; cursor: pointer; transition: transform 200ms var(--out); }
+.soon .n { font-family: var(--head-f); font-weight: 700; font-size: 24px; text-transform: uppercase; min-width: 4em; }
+.soon .w { flex: 1; font-size: 16px; }
+.soon .w small { color: var(--mute); font-size: 15px; }
+.soon .go { color: var(--glow); font-weight: 600; font-size: 15px; }
+.soon button:active { transform: scale(.985); }
+@media (hover: hover) and (pointer: fine) { .soon button:hover .w { text-decoration: underline; text-underline-offset: 5px; } }
+@media (max-width: 860px) {
+  .hero { min-height: 0; display: block; }
+  .hero > img { position: relative; height: 56svh; min-height: 340px; object-position: 64% 50%; }
+  .hero::before { background: linear-gradient(0deg, var(--bg) 0, rgba(13,11,12,0) 30%); height: 56svh; min-height: 340px; bottom: auto; }
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 0; margin-top: -60px; position: relative; }
+  .soon { padding: 18px 0 6px; background: none; }
 }
 
-/* Ticker */
-.tick{overflow:hidden;border-block:1px solid rgba(0,240,255,.25);background:rgba(13,13,22,.8);white-space:nowrap}
-.tk{display:inline-flex;animation:run 46s linear infinite}
-.tk span{font:700 .85rem/1 var(--fd);letter-spacing:.04em;text-transform:uppercase;padding:1.05rem 0}
-.tk span::after{content:'✕';color:var(--mg);margin:0 1.4rem;font-size:.7em;vertical-align:.12em;text-shadow:0 0 8px var(--mg)}
-.tk span:nth-child(3n+2){color:var(--cy)}
-@keyframes run{to{transform:translateX(-50%)}}
 
-/* Fade-Regler */
-.rg{display:grid;gap:2.5rem}
-@media (max-width:767px){.rg{gap:0}.rg>.rv:first-child{display:contents}.meter{order:1;height:270px;margin-top:2rem}.rg-l,.range,.ticks,.sug{order:2}}
-.rg-l{display:block;margin-top:2.2rem;font:700 .72rem var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
-.range{width:100%;height:48px;margin:.4rem 0 0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y}
-.range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mg),var(--cy));box-shadow:0 0 14px rgba(0,240,255,.45)}
-.range::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mg),var(--cy))}
-.range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:4px;background:var(--bg);border:2px solid var(--cy);box-shadow:0 0 0 5px rgba(0,240,255,.14),0 0 22px var(--cy)}
-.range::-moz-range-thumb{width:26px;height:26px;border-radius:4px;background:var(--bg);border:2px solid var(--cy);box-shadow:0 0 22px var(--cy)}
-.range:focus-visible{outline-offset:6px}
-.ticks{display:flex;justify-content:space-between;margin:0 -7px}
-.ticks span{width:44px;min-height:44px;display:grid;place-items:center;font:700 .85rem var(--fd);color:var(--mu);cursor:pointer;user-select:none}
-.ticks span.on{color:var(--cy);text-shadow:0 0 12px var(--cy)}
-.sug{margin-top:1.6rem;padding:1.3rem 1.3rem 1.4rem;border:1px solid var(--line);border-left:3px solid var(--mg);background:rgba(13,13,22,.75)}
-.sug-k{font:700 .7rem var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--mg)}
-.sug h3{font:700 1.45rem/1.15 var(--fd);margin-top:.5rem;letter-spacing:-.02em}
-.sug p+p{color:var(--mu);margin-top:.5rem;min-height:4.9em}
-.sug-b{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
-.meter{position:relative;height:340px;border:1px solid var(--line);background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/100% 28px,var(--bg2);overflow:hidden}
-.bars{position:absolute;inset:28px 22% 28px 34%;display:flex;flex-direction:column-reverse;gap:5px}
-.bar{flex:1;border-radius:2px;background:var(--c);box-shadow:0 0 12px var(--c);transform-origin:50% 50%;transition:transform 520ms var(--ease),opacity 520ms var(--ease)}
-.mline{position:absolute;left:0;right:0;bottom:28px;height:calc(100% - 56px);pointer-events:none;transition:transform 520ms var(--ease)}
-.mline::before{content:'';position:absolute;left:30%;right:0;bottom:0;border-top:1px dashed var(--ac);opacity:.8}
-.mline span{position:absolute;right:10px;bottom:6px;font:700 .62rem var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
-.m-ax{position:absolute;right:10px;font:700 .62rem var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-.m-ax.t{top:8px}.m-ax.b{bottom:8px}
-.m-num{position:absolute;left:16px;bottom:44px;font:900 clamp(4rem,15vw,8.5rem)/.9 var(--fd);color:var(--cy);text-shadow:0 0 30px rgba(0,240,255,.55);letter-spacing:-.05em}
-.m-mm{position:absolute;left:18px;bottom:16px;font:700 .72rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--tx);max-width:30%}
-@media (min-width:768px){.rg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem)}.meter{height:520px}}
-@media (min-width:1024px){.rg{grid-template-columns:5fr 6fr}.meter{height:580px}.bars{left:38%;right:20%}}
+/* Die Karte: über dem Foto vom Laden */
+.karte { position: relative; isolation: isolate; padding: clamp(110px, 14vw, 200px) 0 clamp(90px, 12vw, 170px); }
+.karte > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 55%; z-index: -2; filter: saturate(.7) contrast(1.05); }
+.karte::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--bg) 0%, rgba(13,11,12,.78) 22%, rgba(13,11,12,.86) 70%, var(--bg) 100%); }
+.karte .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px clamp(28px, 6vw, 110px); align-items: start; }
+.karte-side { position: sticky; top: calc(var(--head) + 32px); }
+.karte-side h2 { margin-bottom: 18px; }
+.karte-side p { color: #d6ccc5; max-width: 22em; }
+.plist { list-style: none; margin: 0; padding: 0; }
+.plist li { padding: 22px 0 24px; }
+.plist li + li { border-top: 1px solid rgba(239,232,225,.14); }
+.prow { display: flex; align-items: baseline; gap: 20px; justify-content: space-between; }
+.plist h3 { font-size: clamp(30px, 3vw, 44px); text-transform: uppercase; }
+.plist .pr { font-family: var(--head-f); font-weight: 600; font-size: clamp(28px, 2.8vw, 40px); white-space: nowrap; }
+.plist p { color: #cfc5be; margin: 6px 0 4px; max-width: 34em; }
+.pmeta { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; font-size: 15px; color: var(--mute); }
+.pmeta .lnk { color: var(--ink); font-size: 16px; }
+@media (max-width: 860px) { .karte .wrap { grid-template-columns: 1fr; } .karte-side { position: static; } }
 
-/* Preise */
-.pr{display:grid;gap:2.5rem}
-.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.prow{position:relative;display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.3rem 1rem;align-items:baseline;padding:1.35rem .5rem 1.35rem 0;border-bottom:1px solid var(--line)}
-.prow::before{content:'';position:absolute;inset:0 -12px;background:linear-gradient(90deg,rgba(255,43,214,.12),rgba(0,240,255,.06) 60%,transparent);opacity:0;transition:opacity 220ms ease;pointer-events:none}
-.prow:hover::before,.prow:focus-within::before{opacity:1}
-.pn{font:700 .72rem var(--fm);color:var(--mg)}
-.pm h3{font:700 clamp(1.05rem,2.4vw,1.5rem)/1.15 var(--fd);letter-spacing:-.02em}
-.pm p{color:var(--mu);font-size:.84rem;margin-top:.35rem;max-width:52ch}
-.pp{font:700 clamp(1.35rem,3vw,2rem)/1 var(--fd);color:var(--cy);text-shadow:0 0 18px rgba(0,240,255,.5);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
-.pmeta{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.45rem}
-.pmin{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-.pb{min-height:44px;padding:0 .2rem;background:none;border:0;cursor:pointer;font:700 .72rem var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--cy)}
-.pb::after{content:'';position:absolute;inset:0;z-index:1}
-.pb span{display:inline-block;transition:transform 200ms var(--ease)}
-.prow:hover .pb span{transform:translateX(5px)}
-.pnote{color:var(--mu);font-size:.8rem;margin-top:1.4rem}
-@media (min-width:768px){.prow{grid-template-columns:3rem minmax(0,1fr) 7rem 6rem 7.5rem;align-items:center}.pmeta{display:contents}.pmin{order:0}.pp{order:1}.pb{order:2;justify-self:end}}
-@media (min-width:1024px){.pr{grid-template-columns:4fr 8fr;gap:4rem;align-items:start}.pr-h{position:sticky;top:110px}}
+/* Team als große Typografie */
+.team { padding: clamp(90px, 12vw, 170px) 0; overflow: hidden; }
+.team h2 { text-transform: none; font-size: clamp(26px, 2.4vw, 34px); color: var(--mute); margin-bottom: 18px; }
+.crew { list-style: none; margin: 0; padding: 0; }
+.mate { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px clamp(24px, 4vw, 64px); align-items: end; padding: clamp(10px, 2vw, 28px) 0; }
+.mate + .mate { border-top: 1px solid rgba(239,232,225,.1); }
+.mate:nth-child(2) { grid-template-columns: minmax(0, 1fr) auto; }
+.mate:nth-child(2) .giant { order: 2; text-align: right; }
+.mate:nth-child(2) .info { text-align: right; justify-self: end; }
+.giant { font-size: clamp(5.4rem, 19vw, 19rem); line-height: .8; text-transform: uppercase; letter-spacing: -.02em; margin-bottom: -.06em; }
+.info { max-width: 26em; padding-bottom: clamp(8px, 1.4vw, 22px); }
+.info .role { font-weight: 600; margin: 0 0 6px; }
+.info p { color: #d6ccc5; margin: 0 0 10px; }
+.info .nx { font-size: 15px; color: var(--mute); margin: 0; }
+.info .nx b { color: var(--ink); font-weight: 600; }
+@media (max-width: 760px) {
+  .mate, .mate:nth-child(2) { grid-template-columns: 1fr; }
+  .mate:nth-child(2) .giant { order: 0; text-align: left; }
+  .mate:nth-child(2) .info { text-align: left; justify-self: start; }
+}
 
-/* Crew */
-.cr-h{display:grid;gap:1rem}
-.clist{list-style:none;margin:3rem 0 0;padding:0}
-.crow{display:grid;gap:1.1rem;padding:1.6rem 0 2rem;border-top:1px solid var(--line)}
-.crow:last-child{border-bottom:1px solid var(--line)}
-.cname{font:900 clamp(2.8rem,14.6vw,10rem)/.9 var(--fd);letter-spacing:-.05em;text-transform:uppercase;color:var(--c);text-shadow:0 0 6px color-mix(in srgb,var(--c) 60%,transparent),0 0 34px color-mix(in srgb,var(--c) 40%,transparent)}
-.js .crow.in .cname{animation:flick 1.3s linear 150ms both}
-.cinfo{display:grid;gap:.5rem;align-content:start}
-.crole{font:700 .72rem var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
-.cbio{color:var(--tx);max-width:40ch}
-.csk{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 0;padding:0;list-style:none}
-.csk li{font-size:.7rem;padding:.25rem .5rem;border:1px solid var(--line);color:var(--mu)}
-.cnext{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--mu);margin-top:.4rem}
-.cnext b{color:var(--ac)}
-.cinfo .btn{justify-self:start;margin-top:.6rem}
-@media (min-width:768px){.cr-h{grid-template-columns:1fr 1fr;align-items:end}.cinfo{grid-template-columns:1fr auto;column-gap:2rem}.cinfo .btn{grid-column:2;grid-row:1/5;align-self:center}}
-@media (min-width:1080px){.crow{grid-template-columns:minmax(0,1fr) 400px;align-items:center;gap:2rem}.cname{font-size:clamp(4rem,9.4vw,9.6rem)}.cinfo{grid-template-columns:1fr}.cinfo .btn{grid-column:auto;grid-row:auto}}
+/* Handwerk */
+.craft { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0 clamp(28px, 6vw, 110px); padding: 0 var(--pad) clamp(70px, 9vw, 130px) 0; align-items: center; max-width: 1440px; margin: 0 auto; }
+.craft .ph { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.craft .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.craft-txt { max-width: 520px; }
+.craft-txt h2 { margin-bottom: 28px; }
+.craft-txt p { font-size: 18px; color: #d6ccc5; }
+@media (max-width: 860px) { .craft { grid-template-columns: 1fr; padding: 0 0 64px; } .craft .ph { aspect-ratio: 4 / 4.4; } .craft-txt { padding: 40px var(--pad) 0; } }
 
-/* Laden */
-.ld{display:grid;gap:1.4rem;grid-template-columns:1fr 1fr}
-.ld .c1{grid-column:1/-1}
-.ld .lt{grid-column:1/-1;padding-top:1rem}
-.ld .scr.v{aspect-ratio:2/3}
-.cap{display:block;margin-top:.55rem;font:700 .64rem var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-.ld figure{margin:0}
-@media (min-width:768px){.ld{grid-template-columns:repeat(6,1fr);gap:1.6rem}.ld .c1{grid-column:1/5}.ld .lt{grid-column:5/7;grid-row:1;align-self:end}.ld .c2{grid-column:2/4}.ld .c3{grid-column:4/6;margin-top:5rem}}
-@media (min-width:1080px){.ld{grid-template-columns:1.7fr 1fr 1fr;gap:1.8rem;align-items:start}.ld .c1{grid-column:1;grid-row:1}.ld .lt{grid-column:1;grid-row:2;align-self:start;padding-top:1rem}.ld .c2{grid-column:2;grid-row:1/3;margin-top:4rem}.ld .c3{grid-column:3;grid-row:1/3;margin-top:9rem}}
+/* Galerie: Paare, randlos */
+.pairs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.pairs button { position: relative; display: block; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: var(--s1); height: clamp(260px, 38vw, 620px); }
+.pairs img { width: 100%; height: 100%; object-fit: cover; object-position: var(--p, 50% 50%); transform: scale(var(--z, 1)); transform-origin: var(--p, 50% 50%); transition: transform 900ms var(--out); filter: saturate(.82) contrast(1.04); }
+@media (hover: hover) and (pointer: fine) { .pairs button:hover img { transform: scale(calc(var(--z, 1) * 1.03)); } }
+.pairs .w7 { grid-column: span 7; } .pairs .w5 { grid-column: span 5; }
+@media (max-width: 760px) { .pairs button { height: 64vw; } .pairs .w7, .pairs .w5 { grid-column: span 6; } .pairs .w7 { grid-column: 1 / -1; } }
 
 /* Buchung */
-.bk-h{display:grid;gap:1rem;margin-bottom:2.6rem}
-.bk-g{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
-.step{scroll-margin-top:84px;border-left:1px solid var(--line);padding:0 0 2.2rem 1.1rem;position:relative}
-.step::before{content:'';position:absolute;left:-5px;top:.45rem;width:9px;height:9px;background:var(--bg);border:1px solid var(--mu);transform:rotate(45deg)}
-.step.ok::before{background:var(--cy);border-color:var(--cy);box-shadow:0 0 10px var(--cy)}
-.step h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem;font:700 1.05rem/1.3 var(--fd);letter-spacing:-.01em}
-.step h3 span{font:700 .75rem var(--fm);color:var(--mg)}
-.step h3 em{font:400 .78rem var(--fm);font-style:normal;color:var(--ac);margin-left:auto}
-.step.lock h3{color:var(--mu)}
-.lk{font-size:.78rem;color:var(--mu);margin-top:.5rem}
-.opts{margin-top:1rem}
-.hint{font-size:.8rem;color:var(--mu);margin-bottom:.8rem}
-.hint b{color:var(--ac)}
-.grid{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
-.opt{position:relative;display:grid;gap:.25rem;align-content:center;min-height:56px;padding:.7rem .9rem;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:3px;cursor:pointer;transition:transform 140ms var(--ease);-webkit-tap-highlight-color:transparent}
-.opt:active{transform:scale(.97)}
-.opt b{font:700 .86rem/1.25 var(--fd)}
-.opt small{font-size:.74rem;color:var(--mu)}
-.opt small i{font-style:normal;color:var(--ac)}
-.opt[aria-pressed=true]{border-color:var(--cy);background:rgba(0,240,255,.09);box-shadow:inset 0 0 0 1px var(--cy),0 0 22px rgba(0,240,255,.25)}
-.opt[aria-pressed=true] b{color:var(--cy)}
-@media (hover:hover) and (pointer:fine){.opt:not([disabled]):hover{border-color:rgba(0,240,255,.55)}}
-.svc{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
-.mst{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
-.mst .opt{grid-template-columns:auto 1fr;column-gap:.8rem}
-.mono{grid-row:1/4;width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--c);color:var(--c);font:900 1rem var(--fd);border-radius:50%;box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent)}
-.calh,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.calh span{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);text-align:center;padding-bottom:.3rem}
-.day{position:relative;min-height:54px;display:grid;place-items:center;align-content:center;gap:1px;padding:.3rem 0;background:var(--bg2);border:1px solid var(--line);border-radius:3px;cursor:pointer;transition:transform 140ms var(--ease)}
-.day:active{transform:scale(.95)}
-.day b{font:700 .95rem/1 var(--fd)}
-.day small{font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-.day i{font-style:normal;font-size:.55rem;color:var(--mg);text-transform:uppercase;letter-spacing:.06em}
-.day[disabled]{cursor:not-allowed;opacity:.4;background:transparent;border-style:dashed}
-.day[aria-pressed=true]{border-color:var(--cy);background:rgba(0,240,255,.12);box-shadow:0 0 18px rgba(0,240,255,.3)}
-.day[aria-pressed=true] b{color:var(--cy)}
-.cnt{font-size:.8rem;color:var(--mu);margin-top:.8rem}
-.tg+.tg{margin-top:1rem}
-.tg p{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mg);margin-bottom:.45rem}
-.times{display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
-.opt.t{min-height:44px;text-align:center;padding:.4rem;font:700 .85rem var(--fm);font-variant-numeric:tabular-nums}
-fieldset{border:0;margin:1rem 0 0;padding:0;min-width:0}
-fieldset[disabled]{opacity:.45}
-.fr{display:grid;gap:.9rem}
-.fld label{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:.35rem}
-.fld input{width:100%;min-height:50px;padding:.7rem .85rem;font-size:16px;background:var(--bg2);border:1px solid rgba(255,255,255,.22);border-radius:3px;color:var(--tx)}
-.fld input:focus-visible{outline:2px solid var(--cy);outline-offset:0;border-color:var(--cy)}
-.cons{display:flex;gap:.75rem;align-items:flex-start;font-size:.8rem;color:var(--mu);margin-top:1rem;cursor:pointer}
-.cons input{width:22px;height:22px;margin:.1rem 0 0;flex:none;accent-color:var(--cy)}
-.err{margin-top:1rem;padding:.8rem 1rem;border:1px solid var(--mg);background:rgba(255,43,214,.1);color:#ffd2f4;font-size:.85rem}
-.sub{width:100%;margin-top:1.2rem;min-height:56px;font-size:.82rem;overflow:hidden}
-.sub.busy{background:transparent;color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy)}
-.sub.busy::before{content:'';position:absolute;left:0;bottom:0;height:3px;width:40%;background:var(--cy);box-shadow:0 0 12px var(--cy);animation:load 700ms linear infinite}
-@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
-@media (min-width:600px){.fr{grid-template-columns:1fr 1fr}.fr .w{grid-column:1/-1}.sub{width:auto;padding:0 2.2rem}}
-.done h3{font:700 clamp(1.6rem,4vw,2.4rem)/1.1 var(--fd);letter-spacing:-.02em;color:var(--ac);text-shadow:0 0 22px rgba(182,255,0,.35)}
-.done p{margin-top:1rem;max-width:46ch}
-.done p a{white-space:nowrap;color:var(--cy)}
-.done .cta{margin-top:1.6rem}
-.bk.done .steps{display:none}
+.book { padding: clamp(90px, 12vw, 170px) 0; }
+.book .wrap { max-width: 880px; }
+.book-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 32px; margin-bottom: 32px; }
+.book-intro h2 { flex-basis: 100%; }
+.book-intro p { margin: 0; }
+.book-intro h2 { margin-bottom: 24px; }
+.book-intro p { color: var(--mute); max-width: 24em; }
+.book-intro .lnk { color: var(--ink); }
+.bk { background: var(--s1); border-radius: 12px; padding: clamp(22px, 3.4vw, 48px); min-height: 520px; }
+.sum { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; min-height: 44px; margin: 0 0 22px; font-size: 16px; color: var(--mute); }
+.sum button { background: var(--s2); border: 0; border-radius: 6px; padding: 0 14px; min-height: 36px; font-size: 15px; font-weight: 500; color: var(--ink); cursor: pointer; position: relative; }
+.sum button::after { content: ''; position: absolute; inset: -5px 0; }
+.sum button:active { transform: scale(.97); }
+.st h3 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 22px; outline: none; }
+html.js .st.enter { animation: stIn 380ms var(--out) both; }
+@keyframes stIn { from { opacity: 0; transform: translateY(14px); } }
+.ch { display: grid; gap: 8px; }
+.ch-i { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 12px 18px; border: 0; border-radius: 8px; background: var(--s2); text-align: left; cursor: pointer; transition: transform 160ms var(--out), background-color 200ms ease, box-shadow 200ms ease; }
+.ch-i:active { transform: scale(.985); }
+.ch-i b { font-weight: 600; font-size: 17px; flex: 1; }
+.ch-i small { font-size: 15px; color: var(--mute); }
+.ch-i .r { text-align: right; white-space: nowrap; font-weight: 600; }
+.ch-i .r small { font-weight: 400; }
+.ch-i[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--glow); }
+.ch-i:disabled { opacity: .35; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) { .ch-i:not(:disabled):hover { background: #2c2427; } }
+.m-i b { font-family: var(--head-f); font-weight: 700; text-transform: uppercase; font-size: 28px; flex: 0 0 auto; min-width: 4em; }
+.m-i .who { flex: 1; display: grid; }
+.cal-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-size: 15px; color: var(--mute); gap: 12px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal .wd { text-align: center; font-size: 13px; color: var(--mute); padding-bottom: 4px; }
+.cal .ch-i { flex-direction: column; justify-content: center; gap: 0; min-height: 58px; padding: 6px 2px; text-align: center; }
+.cal .ch-i b { flex: 0; font-family: var(--head-f); font-size: 22px; line-height: 1.1; }
+.cal .ch-i small { font-size: 13px; }
+.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.times .ch-i { justify-content: center; min-height: 52px; padding: 0; font-weight: 600; }
+html.js .ch > *, html.js .times > * { animation: up 420ms var(--out) both; animation-delay: calc(min(var(--k, 0), 12) * 28ms); }
+.say { color: var(--mute); margin: -10px 0 18px; }
+.hint { color: var(--mute); }
+.fld { display: grid; gap: 6px; margin-bottom: 16px; }
+.fld label { font-weight: 600; font-size: 15px; }
+.fld label small { font-weight: 400; color: var(--mute); font-size: 15px; }
+.fld input, .fld textarea, .fld select { width: 100%; min-height: 52px; padding: 12px 16px; border: 1.5px solid #3a3134; border-radius: 8px; background: var(--bg); font-size: 17px; transition: border-color 200ms ease; }
+.fld input:focus, .fld textarea:focus, .fld select:focus { border-color: var(--glow); outline: none; box-shadow: 0 0 0 3px rgba(255,77,141,.2); }
+.fld [aria-invalid="true"] { border-color: #ff8a80; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--mute); margin: 6px 0 22px; cursor: pointer; }
+.consent input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--glow); flex: none; }
+.err { color: #ff9b91; font-weight: 500; margin: 14px 0 0; }
+.err:empty { display: none; }
+.demo-n { font-size: 14px; color: var(--mute); margin: 16px 0 0; }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: rot .7s linear infinite; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.back { margin-top: 18px; color: var(--mute); }
+.done .swatch { height: 150px; margin: calc(clamp(22px, 3.4vw, 48px) * -1) calc(clamp(22px, 3.4vw, 48px) * -1) 30px; border-radius: 12px 12px 0 0; overflow: hidden; position: relative; }
+.done .swatch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: saturate(.82); }
+.done .swatch::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--glow); transform-origin: left; }
+html.js .done.enter .swatch::after { animation: tube 1.2s var(--out) .2s both; }
+.done h3 { font-size: clamp(36px, 4vw, 54px); margin-bottom: 16px; }
+.done .when { font-size: 19px; }
+.done .acts { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 26px; }
+@media (max-width: 860px) { .bk { margin: 0 calc(var(--pad) * -1 + 8px); } }
 
-/* Neon-Pass */
-.pass{position:relative;width:100%;max-width:380px;justify-self:center;padding:1.4rem 1.4rem 1.3rem;border-radius:14px;border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(160deg,rgba(0,240,255,.5),rgba(255,43,214,.5)) border-box;display:none}
-.pass::before{content:'';position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 1px var(--cy),0 0 40px rgba(0,240,255,.45),0 0 90px rgba(255,43,214,.3);opacity:0;transition:opacity 600ms ease;pointer-events:none}
-.bk.done .pass{display:block}
-.pass.on::before{opacity:1}
-.ps-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:700 .68rem var(--fm);letter-spacing:.16em;text-transform:uppercase}
-.ps-top b{font:900 .8rem var(--fd);letter-spacing:0;color:var(--tx)}
-.ps-st{color:var(--mu);border:1px solid var(--line);padding:.25rem .5rem;border-radius:99px}
-.pass.on .ps-st{color:#07070b;background:var(--ac);border-color:var(--ac)}
-.ps-time{font:900 3.6rem/1 var(--fd);letter-spacing:-.04em;margin-top:1.3rem;color:var(--cy);text-shadow:0 0 24px rgba(0,240,255,.5);font-variant-numeric:tabular-nums}
-.ps-date{font-size:.86rem;margin-top:.4rem;color:var(--tx)}
-.ps-f{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem;margin:1.3rem 0 0}
-.ps-f dt,.ps-l{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
-.ps-f dd{margin:.15rem 0 0;font:700 .82rem/1.3 var(--fd);overflow-wrap:anywhere}
-.ps-cut{position:relative;height:1px;margin:1.3rem -1.4rem;border-top:1px dashed rgba(255,255,255,.22)}
-.ps-cut::before,.ps-cut::after{content:'';position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
-.ps-cut::before{left:-12px}.ps-cut::after{right:-12px}
-.ps-b{display:grid;grid-template-columns:76px 1fr;gap:1rem;align-items:center}
-.ps-b svg{width:76px;height:76px;fill:var(--mg);background:rgba(255,43,214,.06);padding:6px;filter:drop-shadow(0 0 6px rgba(255,43,214,.6))}
-.ps-n{font:700 .95rem/1.25 var(--fd);margin-top:.15rem;overflow-wrap:anywhere}
-.ps-a{font-size:.72rem;color:var(--mu);margin-top:.35rem}
-.ps-x{font-size:.72rem;color:var(--mu);margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
-.pass:not(.on) .ps-x{display:none}
-@media (min-width:1080px){.bk-g{grid-template-columns:minmax(0,1fr) 380px;gap:4rem;align-items:start}.pass{display:block;position:sticky;top:96px}.bk-h{grid-template-columns:1fr 1fr;align-items:end}}
+/* Gutschein: helles Band */
+.gift { background: var(--bone); color: var(--dark); padding: clamp(90px, 11vw, 160px) 0; }
+.gift .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px clamp(28px, 6vw, 110px); align-items: center; }
+.gift h2 { margin-bottom: 20px; }
+.gift p { max-width: 30em; }
+.gift :focus-visible { outline-color: #b0174f; }
+.gift .fld input, .gift .fld textarea, .gift .fld select { background: #fff; border-color: #cfc4b8; color: var(--dark); }
+.gift .fld input:focus, .gift .fld textarea:focus, .gift .fld select:focus { border-color: var(--dark); box-shadow: 0 0 0 3px rgba(13,11,12,.12); }
+.gift .fld label small { color: #5f5550; }
+.gift fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.gift legend { font-weight: 600; font-size: 15px; padding: 0; margin-bottom: 8px; }
+.amt { display: flex; flex-wrap: wrap; gap: 8px; }
+.amt label { position: relative; cursor: pointer; }
+.amt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.amt span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #b9ada1; font-weight: 600; transition: background-color 200ms ease, color 200ms ease; }
+.amt input:checked + span { background: var(--dark); color: var(--bone); box-shadow: none; }
+.amt input:focus-visible + span { outline: 2px solid #b0174f; outline-offset: 3px; }
+.gift .btn { background: var(--dark); color: var(--bone); }
+.gift .err { color: #9b1c1c; }
+.gift-ok { font-size: 19px; margin-top: 8px; font-weight: 500; }
+.voucher { position: relative; background: var(--dark); color: var(--ink); border-radius: 10px; overflow: hidden; min-height: 360px; display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); box-shadow: 0 40px 70px -30px rgba(13,11,12,.6); isolation: isolate; }
+.voucher > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; z-index: -2; opacity: .55; filter: saturate(.7); }
+.voucher::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(13,11,12,.95) 35%, rgba(13,11,12,.4)); }
+.voucher .vt { font-family: var(--head-f); font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: .02em; }
+.voucher .tube { margin: 14px 0 0; width: 72px; animation: none; }
+.voucher .va { font-family: var(--head-f); font-weight: 700; font-size: clamp(56px, 7vw, 96px); line-height: 1; margin: 26px 0 8px; overflow-wrap: anywhere; letter-spacing: -.03em; }
+.voucher .va.svc { font-size: clamp(36px, 4vw, 54px); }
+.voucher .vf { font-size: 16px; color: #d6ccc5; margin: 0; }
+.voucher .vw { font-size: 19px; line-height: 1.4; margin: 16px 0 0; max-width: 22em; overflow-wrap: anywhere; }
+.voucher .vx { margin-top: auto; padding-top: 22px; font-size: 14px; color: #c7bcb5; }
+@media (max-width: 860px) { .gift .wrap { grid-template-columns: 1fr; } }
 
-/* Kontakt */
-.kt{display:grid;gap:2.5rem}
-.adr{font:700 clamp(1.7rem,5vw,3.6rem)/1.05 var(--fd);letter-spacing:-.03em;margin-top:.9rem}
-.adr span{display:block;color:var(--cy);text-shadow:0 0 20px rgba(0,240,255,.4)}
-.kl{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
-.hrs{margin:0;border:1px solid var(--line);background:rgba(13,13,22,.7);padding:.6rem 1.2rem}
-.hrs div{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px dashed var(--line);font-size:.86rem}
-.hrs div:last-child{border:0}
-.hrs dt{color:var(--mu)}
-.hrs dd{margin:0;font-variant-numeric:tabular-nums}
-.hrs .now dt,.hrs .now dd{color:var(--cy);font-weight:700}
-.hrs .now dt::after{content:' · heute';color:var(--ac);font-weight:400}
-.hrs .off dd{color:var(--mg)}
-@media (min-width:768px){.kt{grid-template-columns:7fr 5fr;align-items:end}}
 
-footer{position:relative;z-index:1;border-top:1px solid var(--line);padding-block:2.4rem 3rem;font-size:.74rem;color:var(--mu)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
-footer b{font:900 .9rem var(--fd);color:var(--tx)}
+/* Anfahrt */
+.visit { padding: clamp(90px, 12vw, 170px) 0 0; }
+.visit .street { font-family: var(--head-f); font-weight: 700; text-transform: uppercase; font-size: clamp(3rem, 8.4vw, 8.6rem); line-height: .88; font-style: normal; margin: 0 0 clamp(28px, 4vw, 48px); }
+.visit .street small { display: block; font-size: .42em; color: var(--mute); line-height: 1.1; margin-top: .2em; }
+.visit-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px clamp(28px, 6vw, 110px); align-items: start; }
+.visit .hours-s { font-size: clamp(22px, 2vw, 28px); line-height: 1.35; margin-bottom: 18px; }
+.visit .tel { font-size: 20px; font-weight: 600; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+.visit .acts { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 14px; align-items: center; }
+.hrs { list-style: none; margin: 0; padding: 0; font-size: 17px; }
+.hrs li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(239,232,225,.08); }
+.hrs li.shut { color: var(--mute); }
+.hrs li.today { font-weight: 600; color: #fff; }
+@media (max-width: 860px) { .visit-row { grid-template-columns: 1fr; } }
 
-/* Scroll-Reveal nur mit JS */
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity 550ms var(--ease),transform 550ms var(--ease);transition-delay:var(--d,0ms)}
-.js .rv.in{opacity:1;transform:none}
-/* Überschriften glitchen beim Auftauchen einmal, Preise flackern an, Kamerabilder schalten sich wie ein CRT ein */
-.js .in h2.gl::before{animation:g1 380ms steps(3) 120ms both}
-.js .in h2.gl::after{animation:g2 380ms steps(3) 160ms both}
-.js .prow.rv .pp{opacity:0}
-.js .prow.in .pp{animation:on 500ms linear calc(var(--d,0ms) + 250ms) both}
-.js .ld .rv:not(.in) .scr{opacity:0}
-.js .ld .rv.in .scr{animation:crt 700ms var(--ease) calc(var(--d,0ms) + 80ms) both}
-.js .meter.rv .bars{clip-path:inset(100% 0 0);transition:clip-path 700ms steps(13) 200ms}
-.js .meter.rv.in .bars{clip-path:inset(0)}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
- .ld .c1 .scr img{animation:plx linear both;animation-timeline:view()}
- @keyframes plx{from{transform:translateY(-4%) scale(1.1)}to{transform:translateY(4%) scale(1.1)}}
-}}
-/* Buchung: neuer Schritt-Status flackert an, Pass wird neu "gedruckt" */
-.js .step.ok::before{animation:on 450ms linear}
-@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.js .pass.on{animation:print 600ms steps(12) backwards,flick 1.1s linear 150ms both}
-.js .done:not([hidden]) h3.gl::before{animation:g1 420ms steps(3) 100ms both}
-.js .done:not([hidden]) h3.gl::after{animation:g2 420ms steps(3) 140ms both}
-.js .done:not([hidden])>p,.js .done:not([hidden])>.cta{animation:up 450ms var(--ease) 250ms both}
+/* FAQ */
+.faq { padding: clamp(90px, 12vw, 170px) 0; }
+.faq .wrap { max-width: 980px; }
+.faq h2 { margin-bottom: 24px; }
+.faq details { border-bottom: 1px solid rgba(239,232,225,.12); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; min-height: 64px; padding: 14px 0; font-size: 19px; font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-size: 28px; line-height: 1; color: var(--glow); transition: transform 300ms var(--out); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--mute); max-width: 40em; padding-bottom: 12px; }
+html.js .faq details[open] p { animation: up 360ms var(--out) both; }
 
-@media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0ms!important}
- .tk{animation:none}.cg{display:none}
+.foot { padding: 32px 0 36px; background: var(--bone); color: #4a413d; font-size: 15px; border-top: 1px solid #d8cec3; }
+.foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.foot p { margin: 0; }
+.foot a { text-decoration: none; }
+.foot :focus-visible { outline-color: #b0174f; }
+
+.mbar { display: none; }
+@media (max-width: 760px) {
+  .mbar { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(13,11,12,.97); box-shadow: 0 -1px 0 rgba(239,232,225,.08); transition: transform 320ms var(--out); }
+  .mbar .btn { flex: 1; min-height: 50px; padding: 0 12px; }
+  .mbar.off { transform: translateY(110%); }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+
+dialog { border: 0; padding: 0; color: var(--ink); }
+dialog::backdrop { background: rgba(0,0,0,.7); }
+.dlg { width: min(560px, calc(100vw - 24px)); max-height: min(86vh, 760px); border-radius: 12px; background: var(--s1); }
+.dlg[open] { animation: dlgIn 280ms var(--out); }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.dlg-in { padding: 28px clamp(20px, 4vw, 36px) 32px; }
+.dlg-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.dlg-h h2 { font-size: 34px; outline: none; }
+.x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--s2); font-size: 22px; line-height: 1; cursor: pointer; }
+.x:active { transform: scale(.95); }
+.mine-l { list-style: none; margin: 0; padding: 0; }
+.mine-l li { padding: 18px 0; }
+.mine-l li + li { border-top: 1px solid rgba(239,232,225,.1); }
+.mine-l .when { font-family: var(--head-f); font-weight: 600; font-size: 26px; line-height: 1.15; margin: 0 0 4px; }
+.mine-l .what { color: var(--mute); margin: 0 0 8px; }
+.mine-l .acts { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.ask { margin-top: 10px; padding: 14px 16px; background: var(--s2); border-radius: 8px; }
+.ask p { margin: 0 0 10px; font-weight: 500; }
+.ask .acts { gap: 10px; }
+.ask .btn { min-height: 46px; padding: 0 20px; }
+.mine-msg { color: var(--mute); }
+.mine-msg:empty { display: none; }
+
+.lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; background: rgba(8,7,8,.97); }
+.lb[open] { display: grid; place-items: center; animation: fade 240ms ease; }
+@keyframes fade { from { opacity: 0; } }
+.lb-frame { width: min(92vw, calc(84dvh * var(--r, 1.5))); aspect-ratio: var(--r, 1.5); overflow: hidden; touch-action: pan-y; }
+.lb-frame img { width: 100%; height: 100%; object-fit: cover; object-position: var(--p, 50% 50%); transform: scale(var(--z, 1)); transform-origin: var(--p, 50% 50%); filter: saturate(.85); }
+.lb-frame.swap img { animation: lbIn 380ms var(--out); }
+@keyframes lbIn { from { opacity: .2; transform: translateX(calc(var(--dir, 1) * 24px)) scale(var(--z, 1)); } }
+.lb button { position: fixed; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(239,232,225,.12); color: var(--ink); font-size: 26px; cursor: pointer; }
+.lb button:active { transform: scale(.95); }
+.lb .lb-x { top: 16px; right: 16px; }
+.lb .lb-p { left: 16px; top: 50%; margin-top: -26px; }
+.lb .lb-n { right: 16px; top: 50%; margin-top: -26px; }
+@media (max-width: 760px) { .lb .lb-p, .lb .lb-n { top: auto; bottom: calc(20px + env(safe-area-inset-bottom)); } .lb .lb-p { left: calc(50% - 64px); } .lb .lb-n { right: calc(50% - 64px); } }
+
+html.js .rv { opacity: 0; transform: translateY(26px); transition: opacity 900ms var(--out), transform 900ms var(--out); transition-delay: var(--d, 0ms); }
+html.js .rv.in { opacity: 1; transform: none; }
+html.js .rp { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--io); }
+html.js .rp img { transform: scale(1.12); transition: transform 1.6s var(--out); }
+html.js .rp.in { clip-path: inset(0 0 0 0); }
+html.js .rp.in img { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  html.js .rv, html.js .rp, html.js .rp img { opacity: 1; transform: none; clip-path: none; }
 }
 </style>
-</head>
-<body>
-<div class="cg" aria-hidden="true"></div>
-
-<header class="hud">
-  <a class="logo" href="#top" aria-label="NEON FADE – zum Seitenanfang">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 23V9l12 14V9" fill="none" stroke="#ff2bd6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.4 1.2)"/><path d="M10 23V9l12 14V9" fill="none" stroke="#00f0ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>NEON&nbsp;<b>FADE</b></span>
-  </a>
-  <p class="st" id="status"><i class="dot"></i><span>Rü 144 · Essen</span></p>
-  <nav class="nav" aria-label="Hauptnavigation">
-    <a href="#regler">Fade-Regler</a><a href="#preise">Preise</a><a href="#crew">Crew</a><a href="#laden">Laden</a><a href="#kontakt">Anfahrt</a>
-  </nav>
-  <a class="btn" href="#buchen">Termin</a>
-</header>
-
-<main id="top">
-  <section class="hero wrap" aria-labelledby="ttl">
-    <p class="eye">Barbershop · Essen-Rüttenscheid</p>
-    <h1 class="ttl" id="ttl"><span class="neon">NE<span class="bk">O</span>N</span><span class="fade">FADE</span></h1>
-    <div class="mon">
-      <div class="scr">
-        <img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Barber schneidet einem jungen Mann einen Fade, der Laden leuchtet in Magenta und Cyan" onerror="this.classList.add('x')">
-        <span class="fb" aria-hidden="true">NEON FADE // RÜ 144</span>
-        <span class="tag" aria-hidden="true"><i></i>Rec · Rü 144</span>
-        <span class="clk" aria-hidden="true">--:--:--</span>
-      </div>
-      <i class="brk a" aria-hidden="true"></i><i class="brk b" aria-hidden="true"></i>
-    </div>
-    <div class="hx">
-      <p class="lead">Fades, Taper und Bärte mit sauberer Kante. Mitten auf der Rü, <span data-short>Mo–Sa bis 21 Uhr</span>.</p>
-      <div class="cta"><a class="btn" href="#buchen">Termin ziehen</a><a class="btn btn-o" href="#regler">Fade-Regler</a></div>
-      <p class="nf" id="nf" hidden></p>
-      <noscript><p class="nf">Für Preise und Online-Buchung bitte JavaScript aktivieren – oder einfach anrufen: 0201 000 14 40.</p></noscript>
-    </div>
-  </section>
-
-  <div class="tick" aria-hidden="true"><div class="tk" id="tk"></div></div>
-
-  <section class="sec wrap rg" id="regler" aria-labelledby="rg-h">
-    <div class="rv">
-      <p class="eye">01 · Fade-Regler</p>
-      <h2 id="rg-h">Wie kurz darf’s unten werden?</h2>
-      <p class="lead">Schieb den Regler auf deinen Aufsatz. Du siehst, wie der Übergang läuft – und was du dafür buchst. Unsicher? Am Stuhl zeigen wir’s dir im Spiegel.</p>
-      <label class="rg-l" for="guard">Aufsatz</label>
-      <input class="range" type="range" id="guard" min="0" max="5" step="1" value="2">
-      <div class="ticks" id="ticks" aria-hidden="true"></div>
-      <div class="sug">
-        <p class="sug-k">Das buchst du</p>
-        <h3 id="sgN">Low Fade</h3>
-        <p id="sgT"></p>
-        <div class="sug-b"><button type="button" class="btn" id="sgB"></button><button type="button" class="btn btn-o" id="sgX" hidden></button></div>
-      </div>
-    </div>
-    <div class="meter rv" style="--d:120ms" aria-hidden="true">
-      <div class="m-num" id="mNum">1</div>
-      <div class="m-mm" id="mMm">3 mm</div>
-      <span class="m-ax t">Deckhaar</span><span class="m-ax b">Nacken</span>
-      <div class="bars" id="bars"></div>
-      <div class="mline" id="mLine"><span>Übergang</span></div>
-    </div>
-  </section>
-
-  <section class="sec wrap pr" id="preise" aria-labelledby="pr-h">
-    <div class="pr-h rv">
-      <p class="eye">02 · Preise</p>
-      <h2 id="pr-h">Die Karte.</h2>
-      <p class="lead">Sieben Sachen, mehr braucht kein Kopf. Die Minuten sind Stuhlzeit, nicht Wartezeit.</p>
-    </div>
-    <div>
-      <ol class="plist" id="plist"></ol>
-      <p class="pnote">Tipp: Hair-Design am besten direkt nach dem Fade buchen – ohne frischen Fade fehlt die Leinwand.</p>
-    </div>
-  </section>
-
-  <section class="sec wrap" id="crew" aria-labelledby="cr-h">
-    <div class="cr-h rv">
-      <div><p class="eye">03 · Line-up</p><h2 id="cr-h">Drei Barber. Drei Handschriften.</h2></div>
-      <p class="lead">Such dir deinen Stuhl aus – oder nimm einfach den, der zuerst frei ist. Grün heißt: nächster freier Termin, live aus dem Kalender.</p>
-    </div>
-    <ul class="clist" id="clist"></ul>
-  </section>
-
-  <section class="sec wrap ld" id="laden" aria-labelledby="ld-h">
-    <figure class="c1 rv">
-      <div class="scr"><img src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Leerer Barbershop mit Neonröhren in Cyan und Magenta, schwarzen Wänden und spiegelndem Boden" onerror="this.classList.add('x')"><span class="fb" aria-hidden="true">CAM 01</span><span class="tag" aria-hidden="true"><i></i>Cam 01</span><span class="clk" aria-hidden="true">--:--:--</span></div>
-      <figcaption class="cap">Cam 01 · Der Laden</figcaption>
-    </figure>
-    <div class="lt rv">
-      <p class="eye">04 · Der Laden</p>
-      <h2 id="ld-h">Rü bei Nacht.</h2>
-      <p class="lead">Schwarze Wände, Neonröhren, Spiegel mit LED-Rahmen. Hier wird’s nicht hell, sondern bunt. Und weil wir abends lange schneiden, musst du nach Feierabend nicht hetzen.</p>
-    </div>
-    <figure class="c2 rv" style="--d:80ms">
-      <div class="scr v"><img src="img/work-1.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Frischer Fade mit rasierter Designlinie an der Seite, im cyanfarbenen Gegenlicht" onerror="this.classList.add('x')"><span class="fb" aria-hidden="true">CAM 02</span><span class="tag" aria-hidden="true"><i></i>Cam 02</span></div>
-      <figcaption class="cap">Cam 02 · Fade mit Linie</figcaption>
-    </figure>
-    <figure class="c3 rv" style="--d:160ms">
-      <div class="scr v"><img src="img/work-2.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Schwarze Haarschneidemaschine mit Aufsatz, magentafarbene Lichtreflexe" onerror="this.classList.add('x')"><span class="fb" aria-hidden="true">CAM 03</span><span class="tag" aria-hidden="true"><i></i>Cam 03</span></div>
-      <figcaption class="cap">Cam 03 · Werkzeug</figcaption>
-    </figure>
-  </section>
-
-  <section class="sec wrap bk" id="buchen" aria-labelledby="bk-h">
-    <div class="bk-h rv">
-      <div><p class="eye">05 · Buchung</p><h2 id="bk-h">Termin ziehen.</h2></div>
-      <p class="lead">Fünf Schritte, kein Konto, kein Anruf. Dauert kürzer als ein Line-up.</p>
-    </div>
-    <div class="bk-g">
-      <div>
-        <div class="steps" id="steps">
-          <div class="step" id="s1" role="group" aria-labelledby="h1"><h3 id="h1" tabindex="-1"><span>01</span>Leistung<em></em></h3><div class="opts"></div></div>
-          <div class="step" id="s2" role="group" aria-labelledby="h2"><h3 id="h2" tabindex="-1"><span>02</span>Barber<em></em></h3><div class="opts"></div></div>
-          <div class="step" id="s3" role="group" aria-labelledby="h3"><h3 id="h3" tabindex="-1"><span>03</span>Tag<em></em></h3><div class="opts"></div></div>
-          <div class="step" id="s4" role="group" aria-labelledby="h4"><h3 id="h4" tabindex="-1"><span>04</span>Uhrzeit<em></em></h3><p class="cnt" id="cnt" aria-live="polite"></p><div class="opts"></div></div>
-          <div class="step" id="s5" role="group" aria-labelledby="h5"><h3 id="h5" tabindex="-1"><span>05</span>Deine Daten<em></em></h3>
-            <form id="form" novalidate>
-              <p class="lk" id="lk5">Erst eine Uhrzeit wählen.</p>
-              <fieldset id="fs" disabled>
-                <legend class="sr">Kontaktdaten</legend>
-                <div class="fr">
-                  <div class="fld"><label for="fn">Name</label><input id="fn" name="name" autocomplete="name" required></div>
-                  <div class="fld"><label for="fp">Telefon</label><input id="fp" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-                  <div class="fld w"><label for="fe">E-Mail (optional)</label><input id="fe" name="email" type="email" autocomplete="email"></div>
-                </div>
-                <label class="cons"><input type="checkbox" id="fc" name="consent"><span>Ich bin einverstanden, dass NEON FADE meine Angaben speichert, um den Termin zu verwalten. In dieser Demo bleiben sie nur in deinem Browser.</span></label>
-                <p class="err" id="err" role="alert" hidden></p>
-                <button class="btn btn-m sub" id="sub" type="submit">Termin fixieren</button>
-              </fieldset>
-            </form>
-          </div>
-        </div>
-        <div class="done" id="done" hidden>
-          <h3 tabindex="-1" id="dH" class="gl" data-t="Läuft. Du stehst drin.">Läuft. Du stehst drin.</h3>
-          <p id="dT"></p>
-          <div class="cta"><a class="btn" id="ics" href="#" download="termin.ics">In Kalender eintragen</a><button type="button" class="btn btn-o" id="again">Noch einen Termin buchen</button></div>
-        </div>
-      </div>
-      <aside class="pass" id="pass" aria-label="Neon-Pass – deine Auswahl">
-        <div class="ps-top"><b>NEON FADE</b><span class="ps-st" id="pSt">Entwurf</span></div>
-        <p class="ps-time" id="pTime">--:--</p>
-        <p class="ps-date" id="pDate">Noch kein Tag gewählt</p>
-        <dl class="ps-f"><div><dt>Leistung</dt><dd id="pSvc">—</dd></div><div><dt>Barber</dt><dd id="pM">—</dd></div><div><dt>Dauer</dt><dd id="pMin">—</dd></div><div><dt>Preis</dt><dd id="pPr">—</dd></div></dl>
-        <div class="ps-cut" aria-hidden="true"></div>
-        <div class="ps-b"><svg id="pCode" viewBox="0 0 9 9" aria-hidden="true"></svg><div><p class="ps-l">Name</p><p class="ps-n" id="pName">—</p><p class="ps-a" id="pAdr"></p></div></div>
-        <p class="ps-x">Zeig ihn an der Tür – oder sag einfach deinen Namen.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="sec wrap kt" id="kontakt" aria-labelledby="kt-h">
-    <div class="rv">
-      <p class="eye">06 · Anfahrt</p>
-      <h2 class="adr" id="kt-h"></h2>
-      <div class="kl"><a class="btn" id="tel" href="#"></a><a class="btn btn-o" id="route" href="#" target="_blank" rel="noopener">Route planen ↗</a></div>
-    </div>
-    <div class="rv" style="--d:100ms">
-      <p class="eye" style="color:var(--cy);margin-bottom:.8rem">Öffnungszeiten</p>
-      <dl class="hrs" id="hrs"></dl>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap"><span><b>NEON FADE</b> · Barbershop · <span id="fAdr"></span></span><span>Demo-Konzept – Salon, Personen und Adresse sind frei erfunden.</span></div>
-</footer>
-
 <script id="salon-data" type="application/json">
 { "name": "NEON FADE", "address": "Rüttenscheider Straße 144, 45131 Essen", "phone": "0201 000 14 40", "du": true,
   "hours": [null, ["10:00","21:00"], ["10:00","21:00"], ["10:00","21:00"], ["10:00","21:00"], ["10:00","21:00"], ["10:00","21:00"]],
   "step": 30, "daysAhead": 21,
   "services": [
-    { "id": "fade", "name": "Fade", "min": 45, "price": 28, "desc": "Von Haut auf Länge, ohne Treppe dazwischen. Skin, Low, Mid oder High – du sagst, wo’s losgeht." },
-    { "id": "taper", "name": "Taper", "min": 30, "price": 25, "desc": "Nur Nacken und Koteletten laufen aus. Für alle, die’s sauber wollen, aber nicht laut." },
-    { "id": "combo", "name": "Haarschnitt + Bart", "min": 60, "price": 39, "desc": "Schnitt und Bart in einem Rutsch. Die Stunde, nach der du in jedes Schaufenster guckst." },
-    { "id": "bart", "name": "Bart & Line-up", "min": 30, "price": 15, "desc": "Bart in Form, Konturen mit der Klinge. Gerader als jede Spur auf der A40." },
-    { "id": "design", "name": "Hair-Design / Muster", "min": 30, "price": 15, "desc": "Linien, Blitze, Muster – rasiert in den Fade. Bring ein Foto mit oder lass Nico machen." },
+    { "id": "fade", "name": "Fade", "min": 45, "price": 28, "desc": "Von Haut auf Länge, ohne Treppe dazwischen. Skin, Low, Mid oder High, du sagst, wo es losgeht." },
+    { "id": "taper", "name": "Taper", "min": 30, "price": 25, "desc": "Nur Nacken und Koteletten laufen aus. Für alle, die es sauber wollen, aber nicht laut." },
+    { "id": "combo", "name": "Haarschnitt + Bart", "min": 60, "price": 39, "desc": "Schnitt und Bart in einem Rutsch, inklusive heißem Tuch." },
+    { "id": "bart", "name": "Bart & Line-up", "min": 30, "price": 15, "desc": "Bart in Form, Konturen mit der Klinge." },
+    { "id": "design", "name": "Hair-Design / Muster", "min": 30, "price": 15, "desc": "Linien und Muster, rasiert in den Fade. Bring ein Foto mit oder lass Nico machen." },
     { "id": "grey", "name": "Grey Blending", "min": 30, "price": 22, "desc": "Wir färben das Grau nicht weg, wir mischen es runter. Sieht nach dir aus, nur ausgeschlafener." },
-    { "id": "kids", "name": "Kids Fade", "min": 30, "price": 20, "desc": "Derselbe Fade wie bei den Großen. Nur mit mehr Geduld und Pausen zum Zappeln." }
+    { "id": "kids", "name": "Kids Fade", "min": 30, "price": 20, "desc": "Derselbe Fade wie bei den Großen, bis 12 Jahre. Mit mehr Geduld und Pausen zum Zappeln." }
   ],
   "masters": [
-    { "id": "dragan", "name": "Dragan", "role": "Barber & Inhaber", "bio": "Hat den Laden aufgemacht und kann alles, was auf der Karte steht.", "services": ["fade", "taper", "combo", "bart", "design", "kids", "grey"] },
-    { "id": "yusuf", "name": "Yusuf", "role": "Barber", "bio": "Fades, Taper, Bärte – und die Ruhe, die Kids auf dem Stuhl brauchen.", "services": ["fade", "taper", "combo", "bart", "kids"] },
+    { "id": "dragan", "name": "Dragan", "role": "Barber & Inhaber", "bio": "Hat den Laden aufgemacht und kann alles, was auf der Karte steht. Schneidet seit fünfzehn Jahren, die meisten davon in Rüttenscheid.", "services": ["fade", "taper", "combo", "bart", "design", "kids", "grey"] },
+    { "id": "yusuf", "name": "Yusuf", "role": "Barber", "bio": "Fades, Taper, Bärte. Und die Ruhe, die Kids auf dem Stuhl brauchen.", "services": ["fade", "taper", "combo", "bart", "kids"] },
     { "id": "nico", "name": "Nico", "role": "Barber & Hair-Designs", "bio": "Die ruhigste Hand im Laden: Linien, Muster und Grey Blending.", "services": ["fade", "taper", "design", "bart", "grey"] }
   ] }
 </script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#main" aria-label="NEON FADE, zum Seitenanfang">NEON FADE</a>
+    <nav class="nav" aria-label="Hauptmenü">
+      <a href="#preise">Preise</a><a href="#team">Team</a><a href="#kontakt">Anfahrt</a><a href="#gutschein">Gutschein</a>
+    </nav>
+    <button class="mine-open" type="button" data-mine><span class="dot" aria-hidden="true"></span>Mein Termin</button>
+    <a class="btn" href="#buchen">Termin buchen</a>
+    <details class="menu">
+      <summary aria-label="Menü"><span class="m-o">Menü</span><span class="m-c">Schließen</span></summary>
+      <nav aria-label="Menü">
+        <a href="#preise">Preise</a><a href="#team">Team</a><a href="#laden">Laden</a><a href="#buchen">Termin buchen</a><a href="#kontakt">Anfahrt</a><a href="#fragen">Fragen</a><a href="#gutschein">Gutschein</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="h1">
+  <img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Barber schneidet einem jungen Mann abends einen Fade, draußen Regen und ein Förderturm">
+  <div class="wrap">
+    <div class="hero-txt">
+      <p class="status" id="status" style="--i:0"></p>
+      <h1 id="h1" style="--i:1">Der Barbershop auf der Rü. Offen bis 21 Uhr.</h1>
+      <span class="tube" aria-hidden="true"></span>
+      <p class="lead" style="--i:2">Fade, Taper, Bart. Dragan, Yusuf und Nico schneiden Montag bis Samstag von zehn bis neun. Auch nach Feierabend, ohne Hetze.</p>
+      <div class="hero-cta" style="--i:3">
+        <a class="btn" href="#buchen">Termin buchen</a>
+        <a class="lnk" href="#preise">Preise ansehen</a>
+      </div>
+    </div>
+    <div class="soon" style="--i:5" aria-labelledby="soon-h">
+      <h2 id="soon-h">Als Nächstes frei für einen Fade</h2>
+      <ul id="soon"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="karte" id="preise" aria-labelledby="h-preise">
+  <img src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+  <div class="wrap">
+    <div class="karte-side">
+      <h2 id="h-preise" class="rv">Die Karte</h2>
+      <p class="rv">Waschen und Styling sind bei jedem Schnitt dabei. Bezahlen kannst du bar oder mit Karte.</p>
+    </div>
+    <ul class="plist" id="plist"></ul>
+  </div>
+</section>
+
+<section class="team" id="team" aria-labelledby="h-team">
+  <div class="wrap">
+    <h2 id="h-team">Wer dir die Haare schneidet</h2>
+    <ul class="crew" id="crew"></ul>
+  </div>
+</section>
+
+<section id="laden" aria-labelledby="h-craft">
+  <div class="craft">
+    <figure class="ph rp"><img src="img/work-1.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Frischer Skin Fade mit einer rasierten Linie, von hinten"></figure>
+    <div class="craft-txt">
+      <h2 id="h-craft" class="rv">45 Minuten für einen Fade</h2>
+      <p class="rv">Wir nehmen sie uns. Erst reden wir kurz, wie hoch es losgehen soll und wie viel oben bleibt. Dann Maschine, Schere, Klinge, in der Reihenfolge.</p>
+      <p class="rv">Den Übergang prüfen wir unter hellem Licht, egal wie gemütlich der Laden abends aussieht. Drei Stühle, Musik in vernünftiger Lautstärke, Kaffee oder Wasser gibt es immer.</p>
+    </div>
+  </div>
+  <div class="pairs" id="gal" aria-label="Galerie">
+    <button class="w7 rv" type="button" data-r="16/10" style="--p:40% 55%"><img src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Der Laden am Abend: schwarze Barberstühle, Spiegel mit Lichtleisten, spiegelnder Boden"></button>
+    <button class="w5 rv" type="button" data-r="4/5" style="--p:50% 60%"><img src="img/work-2.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Haarschneidemaschine, Schere und Rasierpinsel auf der Arbeitsfläche"></button>
+    <button class="w5 rv" type="button" data-r="4/5" style="--p:52% 30%;--z:1.6"><img src="./img/hero.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Detail: Dragan setzt die Maschine im Nacken an"></button>
+    <button class="w7 rv" type="button" data-r="16/10" style="--p:0% 40%;--z:1.4"><img src="./img/hero.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Blick aus dem Fenster: Regen und der Förderturm im Abendlicht"></button>
+  </div>
+</section>
+
+<section class="book" id="buchen" aria-labelledby="h-buchen">
+  <div class="wrap">
+    <div class="book-intro">
+      <h2 id="h-buchen" class="rv">Termin buchen</h2>
+      <p class="rv">Dauert eine Minute. Kein Konto, keine Anmeldung.</p>
+      <p class="rv">Lieber anrufen? <a class="lnk" href="tel:+492010001440">0201 000 14 40</a></p>
+    </div>
+    <div class="bk" id="bk">
+      <p class="sum" id="sum" aria-live="polite"></p>
+      <form id="bk-form" novalidate>
+        <div class="st" data-step="service" role="group" aria-labelledby="q-service"><h3 id="q-service" tabindex="-1">Was soll’s werden?</h3><div class="ch" id="c-service"></div></div>
+        <div class="st" data-step="master" role="group" aria-labelledby="q-master" hidden><h3 id="q-master" tabindex="-1">Bei wem?</h3><div class="ch" id="c-master"></div></div>
+        <div class="st" data-step="day" role="group" aria-labelledby="q-day" hidden><h3 id="q-day" tabindex="-1">Welcher Tag?</h3><div id="c-day"></div></div>
+        <div class="st" data-step="time" role="group" aria-labelledby="q-time" hidden><h3 id="q-time" tabindex="-1">Um wie viel Uhr?</h3><p class="say" id="say"></p><div id="c-time"></div></div>
+        <div class="st" data-step="you" role="group" aria-labelledby="q-you" hidden><h3 id="q-you" tabindex="-1">Wie erreichen wir dich?</h3>
+          <div class="two">
+            <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="fld"><label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="fld"><label for="f-email">E-Mail <small>(optional)</small></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+          <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span>NEON FADE darf meine Angaben speichern, um den Termin zu verwalten.</span></label>
+          <button class="btn" type="submit" id="bk-submit">Termin verbindlich buchen</button>
+          <p class="err" id="bk-err" role="alert"></p>
+          <p class="demo-n">Demo: Deine Angaben bleiben nur in diesem Browser.</p>
+        </div>
+        <div class="st done" data-step="done" hidden tabindex="-1" aria-labelledby="dn-h">
+          <div class="swatch" aria-hidden="true"><img src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt=""></div>
+          <h3 id="dn-h">Steht. Bis dann, <span id="dn-name"></span>.</h3>
+          <p class="when" id="dn-when"></p>
+          <p id="dn-text"></p>
+          <div class="acts">
+            <a class="btn" id="dn-ics" href="#" download="termin.ics">In Kalender eintragen</a>
+            <button class="lnk" type="button" id="dn-again">Noch einen Termin buchen</button>
+          </div>
+        </div>
+      </form>
+      <button class="lnk back" type="button" id="bk-back" hidden>Zurück</button>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="kontakt" aria-labelledby="h-visit">
+  <div class="wrap">
+    <h2 id="h-visit" class="sr">So findest du uns</h2>
+    <address class="street rv">Rüttenscheider Straße 144<small>45131 Essen-Rüttenscheid</small></address>
+    <div class="visit-row">
+      <div>
+        <p class="hours-s rv">Montag bis Samstag von 10 bis 21 Uhr. Sonntag ist zu. Die U11 hält an der Martinstraße, drei Minuten zu Fuß.</p>
+        <a class="tel" href="tel:+492010001440">0201 000 14 40</a>
+        <div class="acts">
+          <a class="btn ghost" href="https://www.openstreetmap.org/search?query=R%C3%BCttenscheider%20Stra%C3%9Fe%20144%2C%2045131%20Essen" target="_blank" rel="noopener">Route planen</a>
+          <button class="lnk" type="button" data-mine>Mein Termin</button>
+        </div>
+      </div>
+      <ul class="hrs rv" id="hrs" aria-label="Öffnungszeiten"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="fragen" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq" class="rv">Kurz gefragt</h2>
+    <details><summary>Kann ich mit Karte zahlen?</summary><p>Ja, EC, Kreditkarte, Apple und Google Pay. Bar natürlich auch.</p></details>
+    <details><summary>Ich bin spät dran. Was jetzt?</summary><p>Ruf kurz durch. Zehn Minuten fangen wir meistens auf. Danach schauen wir, ob der Stuhl noch frei ist, sonst gibt es einen neuen Termin.</p></details>
+    <details><summary>Wie sage ich ab?</summary><p>Über „Mein Termin“ oben auf der Seite oder per Anruf. Bitte ein paar Stunden vorher, dann kann jemand anderes nachrücken.</p></details>
+    <details><summary>Ist Waschen dabei?</summary><p>Ja, bei jedem Schnitt. Styling auch.</p></details>
+    <details><summary>Schneidet ihr auch Kinder?</summary><p>Ja, mit dem Kids Fade. Yusuf und Dragan haben die meiste Geduld dafür. Ein Elternteil bleibt bitte im Laden.</p></details>
+    <details><summary>Wo parke ich?</summary><p>Abends findest du in den Seitenstraßen meistens einen Platz. Mit der U11 bist du schneller.</p></details>
+    <details><summary>Ist der Laden barrierefrei?</summary><p>Sag uns beim Buchen kurz, was du brauchst. Wir helfen am Eingang und richten dir den Stuhl ein.</p></details>
+  </div>
+</section>
+
+<section class="gift" id="gutschein" aria-labelledby="h-gift">
+  <div class="wrap">
+    <div>
+      <h2 id="h-gift" class="rv">Einen Schnitt verschenken</h2>
+      <p class="rv">Betrag oder Leistung aussuchen, ein paar Worte dazu. Wir legen den Gutschein gedruckt an die Kasse.</p>
+      <form id="gs" novalidate>
+        <fieldset>
+          <legend>Betrag</legend>
+          <div class="amt">
+            <label><input type="radio" name="amt" value="30"><span>30 €</span></label>
+            <label><input type="radio" name="amt" value="50" checked><span>50 €</span></label>
+            <label><input type="radio" name="amt" value="80"><span>80 €</span></label>
+          </div>
+        </fieldset>
+        <div class="fld"><label for="g-svc">oder eine Leistung</label><select id="g-svc"><option value="">Lieber einen Betrag</option></select></div>
+        <div class="two">
+          <div class="fld"><label for="g-to">Für</label><input id="g-to" maxlength="40" autocomplete="off"></div>
+          <div class="fld"><label for="g-from">Von <small>(optional)</small></label><input id="g-from" maxlength="40" autocomplete="name"></div>
+        </div>
+        <div class="fld"><label for="g-msg">Ein paar Worte <small>(optional)</small></label><textarea id="g-msg" rows="2" maxlength="120"></textarea></div>
+        <button class="btn" type="submit">Gutschein reservieren</button>
+        <p class="err" id="gs-err" role="alert"></p>
+        <p class="gift-ok" id="gs-ok" role="status"></p>
+      </form>
+    </div>
+    <div class="voucher" aria-label="Vorschau des Gutscheins">
+      <img src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+      <span class="vt">NEON FADE · Gutschein</span>
+      <span class="tube" aria-hidden="true"></span>
+      <span class="va" id="v-amt">50 €</span>
+      <p class="vf" id="v-to">für dich</p>
+      <p class="vw" id="v-msg"></p>
+      <p class="vx">Rüttenscheider Straße 144 · Essen · Mo–Sa bis 21 Uhr</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap row">
+    <p>NEON FADE · Barbershop · Rüttenscheider Straße 144 · 45131 Essen · <a href="tel:+492010001440">0201 000 14 40</a></p>
+    <p>Demo-Konzept – Salon, Personen und Adresse sind frei erfunden.</p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn" href="#buchen">Termin buchen</a>
+  <a class="btn ghost" href="tel:+492010001440">Anrufen</a>
+</div>
+
+<dialog class="dlg" id="mine" aria-labelledby="mine-h">
+  <div class="dlg-in">
+    <div class="dlg-h"><h2 id="mine-h" tabindex="-1">Deine Termine</h2><button class="x" type="button" data-close aria-label="Schließen">×</button></div>
+    <p class="mine-msg" id="mine-msg" role="status"></p>
+    <div id="mine-list"></div>
+  </div>
+</dialog>
+
+<dialog class="lb" id="lb" aria-label="Galerie">
+  <div class="lb-frame" id="lb-frame"><img id="lb-img" alt=""></div>
+  <button class="lb-p" type="button" aria-label="Vorheriges Foto">‹</button>
+  <button class="lb-n" type="button" aria-label="Nächstes Foto">›</button>
+  <button class="lb-x" type="button" data-close aria-label="Galerie schließen">×</button>
+</dialog>
+
 <script src="booking.js"></script>
 <script>
 (() => {
-const B = window.Booking, C = B.cfg;
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const RM = matchMedia('(prefers-reduced-motion: reduce)');
-const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-const WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-const COL = { dragan: 'var(--cy)', yusuf: 'var(--mg)', nico: 'var(--ac)' };
-const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
-const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const behav = () => (RM.matches ? 'auto' : 'smooth');
-// sanftes Scrollen für Anker per JS statt CSS scroll-behavior (das bremst sonst auch programmatisches scrollTo)
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]'), t = a && a.hash.length > 1 && document.querySelector(a.hash);
-  if (!t) return;
-  e.preventDefault();
-  t.scrollIntoView({ behavior: behav() });
-  history.replaceState(null, '', a.hash);
-});
-const tel = 'tel:' + C.phone.replace(/[^\d+]/g, '');
-
-// relative Tagesangabe: heute / morgen / Di 9.12.
-function rel(date) {
-  const t = new Date(); t.setHours(0, 0, 0, 0);
-  const d = new Date(date + 'T00:00'), n = Math.round((d - t) / 864e5);
-  return n === 0 ? 'heute' : n === 1 ? 'morgen' : `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
-}
-// früheste freie Zeit über mehrere Barber
-function soonest(svc, ms) {
-  let best = null;
-  for (const m of ms) {
-    const n = B.nextFree(m.id, svc);
-    if (n && (!best || n.date + n.time < best.date + best.time)) best = { ...n, m };
-  }
-  return best;
-}
-
-/* ---------- Öffnungszeiten, Status, Kontakt ---------- */
-const ORDER = [1, 2, 3, 4, 5, 6, 0];
-const groups = [];
-for (const d of ORDER) {
-  const h = C.hours[d], k = h ? h.join('–') : '';
-  const g = groups[groups.length - 1];
-  if (g && g.k === k) g.to = d; else groups.push({ k, h, from: d, to: d });
-}
-const span = (g) => (g.from === g.to ? WD[g.from] : WD[g.from] + '–' + WD[g.to]);
-const uhr = (t) => (t.endsWith(':00') ? String(+t.slice(0, 2)) : t) + ' Uhr';
-const short = groups.filter((g) => g.h).map((g) => `${span(g)} bis ${uhr(g.h[1])}`).join(', ');
-$$('[data-short]').forEach((e) => (e.textContent = short));
-
-function status() {
-  const o = B.openNow();
-  if (o) return { open: true, t: `Offen bis ${o[1]}` };
-  const now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
-  for (let i = 0; i < 8; i++) {
-    const d = new Date(now); d.setDate(d.getDate() + i);
-    const h = C.hours[d.getDay()];
-    if (!h || (i === 0 && nm >= toMin(h[0]))) continue;
-    return { open: false, t: `Zu · ${i === 0 ? 'heute' : i === 1 ? 'morgen' : WD[d.getDay()]} ab ${h[0]}` };
-  }
-  return { open: false, t: 'Gerade zu' };
-}
-const st = status();
-$('#status').classList.toggle('open', st.open);
-$('#status span').textContent = st.t;
-
-const [street, city] = C.address.split(', ');
-$('#kt-h').innerHTML = `${esc(street)}<span>${esc(city)}</span>`;
-$('#fAdr').textContent = C.address;
-$('#pAdr').textContent = street.replace('Rüttenscheider Straße', 'Rü') + ' · ' + city.replace(/^\d+\s/, '');
-$('#tel').href = tel; $('#tel').textContent = C.phone;
-$('#route').href = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(C.address);
-const today = new Date().getDay();
-$('#hrs').innerHTML = ORDER.map((d) => {
-  const h = C.hours[d];
-  return `<div class="${d === today ? 'now' : ''}${h ? '' : ' off'}"><dt>${WDL[d]}</dt><dd>${h ? h.join(' – ') : 'Ruhetag'}</dd></div>`;
-}).join('');
-
-/* ---------- Ticker ---------- */
-const items = [...C.services.map((s) => `${s.name} ${B.price(s)}`), short, 'Rüttenscheid'];
-const once = items.map((t) => `<span>${esc(t)}</span>`).join('');
-$('#tk').innerHTML = once + once;
-
-/* ---------- Nächster freier Fade (Hero) ---------- */
-const nf = soonest('fade', B.mastersFor('fade'));
-if (nf) {
-  const el = $('#nf');
-  el.innerHTML = `<i class="dot ok"></i><span>Nächster freier Fade: <b>${rel(nf.date)} · ${nf.time}</b> bei ${esc(nf.m.name)}</span><button type="button" class="lnk">Nehm ich</button>`;
-  el.hidden = false;
-  $('button', el).onclick = () => {
-    Object.assign(S, { svc: 'fade', m: nf.m.id, d: nf.date, t: nf.time });
-    render(); go(5);
+  const B = window.Booking, cfg = B.cfg, R = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const smooth = () => (RM.matches ? 'auto' : 'smooth');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+  // shortcut: rundet auf halbe Stunden – reicht für die Dauern in salon-data
+  const dur = (m) => (m < 60 ? m + ' Min.' : (m % 60 ? (Math.floor(m / 60) || '') + '½' : m / 60) + ' Std.');
+  const desc = (s) => s.note || s.desc || '';
+  const dShort = (d) => B.formatDate(d, { weekday: 'short', day: 'numeric', month: 'short' });
+  const DAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  const PLACE = 'an der Kasse';
+  const relDay = (date) => {
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    const diff = Math.round((new Date(date + 'T00:00') - t) / 864e5);
+    return diff === 0 ? 'heute' : diff === 1 ? 'morgen' : B.formatDate(date, { weekday: 'long' }) + ', ' + B.formatDate(date, { day: 'numeric', month: 'numeric' }).replace(/\.$/, '') + '.';
   };
-}
 
-/* ---------- Fade-Regler ---------- */
-const G = [
-  { v: '0', mm: 'ohne Aufsatz · ~0,5 mm', n: 'Skin Fade', t: 'Unten bis auf die Haut, oben volle Länge. Härter wird der Kontrast nicht – und jede rasierte Linie sieht man sofort.', s: 'fade', x: 'design', a: 0.34, w: 0.2, f: 0.02 },
-  { v: '0,5', mm: '1,5 mm', n: 'Bald Fade, soft', t: 'Fast Haut, aber mit einem Hauch Schatten. Die sichere Wahl für deinen ersten Fade.', s: 'fade', a: 0.26, w: 0.26, f: 0.08 },
-  { v: '1', mm: '3 mm', n: 'Low Fade', t: 'Der Übergang startet tief überm Ohr. Unauffällig im Büro, auffällig sauber im Spiegel.', s: 'fade', a: 0.14, w: 0.32, f: 0.16 },
-  { v: '2', mm: '6 mm', n: 'Taper', t: 'Nur Nacken und Koteletten laufen aus, der Rest bleibt. Leiser als ein Fade, genauso ordentlich.', s: 'taper', a: 0.02, w: 0.24, f: 0.3 },
-  { v: '3', mm: '10 mm', n: 'Soft Taper', t: 'Kaum Kontrast, nur saubere Ränder. Gut, wenn das Grau mitspielen soll statt aufzufallen.', s: 'taper', x: 'grey', a: -0.08, w: 0.22, f: 0.45 },
-  { v: '4', mm: '13 mm', n: 'Kurzhaarschnitt', t: 'Eigentlich kein Fade mehr, eher ein kurzer Schnitt mit Kante. Den Bart nehmen wir dann gleich mit.', s: 'combo', a: -0.2, w: 0.2, f: 0.6 },
-];
-const N = 26, bars = $('#bars'), range = $('#guard');
-const c1 = [255, 43, 214], c2 = [0, 240, 255];
-bars.innerHTML = Array.from({ length: N }, (_, i) => {
-  const t = i / (N - 1), c = c1.map((v, j) => Math.round(v + (c2[j] - v) * t));
-  return `<i class="bar" style="--c:rgb(${c})"></i>`;
-}).join('');
-$('#ticks').innerHTML = G.map((g, i) => `<span data-i="${i}">${g.v}</span>`).join('');
-const barEls = $$('.bar', bars);
-function guard(k, anim) {
-  const g = G[k], svc = B.service(g.s);
-  barEls.forEach((b, i) => {
-    let o = Math.min(1, Math.max(0, (i / (N - 1) - g.a) / g.w));
-    o = g.f + (1 - g.f) * o * o * (3 - 2 * o);
-    b.style.opacity = (0.14 + 0.86 * o).toFixed(3);
-    b.style.transform = `scaleX(${(0.06 + 0.94 * o).toFixed(3)})`;
-    b.style.transitionDelay = i * 14 + 'ms';
+  /* ---------- Status & Öffnungszeiten ---------- */
+  (function status() {
+    const o = B.openNow(), el = $('#status');
+    if (o) { el.textContent = 'Heute geöffnet bis ' + o[1] + ' Uhr'; el.classList.add('open'); return; }
+    const now = new Date(), m = now.getHours() * 60 + now.getMinutes();
+    for (let i = 0; i < 8; i++) {
+      const d = (now.getDay() + i) % 7, h = cfg.hours[d];
+      if (h && (i || m < toMin(h[0]))) { el.textContent = `Gerade geschlossen, ${i === 0 ? 'heute' : i === 1 ? 'morgen' : DAYS[d]} ab ${h[0]} Uhr`; return; }
+    }
+  })();
+  const today = new Date().getDay();
+  $('#hrs').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => {
+    const h = cfg.hours[d];
+    return `<li class="${d === today ? 'today' : ''}${h ? '' : ' shut'}"><span>${DAYS[d]}${d === today ? '<span class="sr"> (heute)</span>' : ''}</span><span>${h ? h[0] + ' – ' + h[1] : 'geschlossen'}</span></li>`;
+  }).join('');
+
+  /* ---------- Preise & Team ---------- */
+  $('#plist').innerHTML = cfg.services.map((s) => `<li class="rv"><div class="prow"><h3>${s.name}${s.tag ? `<span class="tag-s">${s.tag}</span>` : ''}</h3><span class="pr">${s.from ? '<small>ab</small>' : ''}${s.price} €</span></div><p>${desc(s)}</p><div class="pmeta"><span>ca. ${dur(s.min)}</span><a class="lnk" href="#buchen" data-service="${s.id}" aria-label="${s.name} buchen">Buchen</a></div></li>`).join('');
+
+  function renderTeam() {
+    $('#crew').innerHTML = cfg.masters.map((m) => {
+      const n = B.nextFree(m.id, m.services[0]);
+      return `<li class="mate"><h3 class="giant">${m.name}</h3><div class="info"><p class="role">${m.role}</p><p>${m.bio || ''}</p><p class="nx">Nächster freier Termin: <b>${n ? relDay(n.date) + ', ' + n.time + ' Uhr' : 'gerade ausgebucht'}</b></p><a class="lnk" href="#buchen" data-master="${m.id}">Bei ${m.name} buchen</a></div></li>`;
+    }).join('');
+  }
+  function renderSoon() {
+    $('#soon').innerHTML = cfg.masters.map((m) => {
+      const sv = m.services[0], n = B.nextFree(m.id, sv);
+      if (!n) return `<li><span class="n">${m.name}</span> <span class="w"><small>gerade ausgebucht</small></span></li>`;
+      return `<li><button type="button" data-soon="${m.id}|${sv}|${n.date}|${n.time}"><span class="n">${m.name}</span><span class="w">${relDay(n.date)}, ${n.time} Uhr</span><span class="go">Buchen</span></button></li>`;
+    }).join('');
+  }
+
+  /* ---------- Buchung ---------- */
+  const ORDER = ['service', 'master', 'day', 'time', 'you'];
+  const S = { service: null, master: null, date: null, time: null };
+  let step = 'service', busy = false;
+  const err = (t) => ($('#bk-err').textContent = t);
+  const pressed = (on) => `aria-pressed="${on}"`;
+
+  function render(id) {
+    if (id === 'service') {
+      const list = S.master ? cfg.services.filter((s) => B.master(S.master).services.includes(s.id)) : cfg.services;
+      $('#c-service').innerHTML = list.map((s) => `<button class="ch-i" type="button" data-pick="service" data-v="${s.id}" ${pressed(s.id === S.service)}><b>${s.name}</b><span class="r">${B.price(s)}<br><small>${dur(s.min)}</small></span></button>`).join('');
+    }
+    if (id === 'master') {
+      $('#c-master').innerHTML = B.mastersFor(S.service).map((m) => {
+        const n = B.nextFree(m.id, S.service);
+        return `<button class="ch-i m-i" type="button" data-pick="master" data-v="${m.id}" ${pressed(m.id === S.master)}${n ? '' : ' disabled'}><b>${m.name}</b><span class="who"><small>${m.role}</small><small>${n ? 'frei ab ' + relDay(n.date) + ', ' + n.time : 'gerade ausgebucht'}</small></span></button>`;
+      }).join('');
+    }
+    if (id === 'day') {
+      const days = B.days(), mon = (d) => d.day.toLocaleDateString('de-DE', { month: 'long' });
+      let h = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((d) => `<span class="wd" aria-hidden="true">${d}</span>`).join('') + '<span aria-hidden="true"></span>'.repeat((days[0].day.getDay() + 6) % 7);
+      for (const d of days) {
+        const n = d.open ? B.slots(S.master, S.service, d.date).length : 0;
+        const lab = B.formatDate(d.date) + (d.open ? (n ? `, ${n} ${n > 1 ? 'Zeiten' : 'Zeit'} frei` : ', ausgebucht') : ', geschlossen');
+        h += `<button class="ch-i" type="button" data-pick="date" data-v="${d.date}" aria-label="${lab}" ${pressed(d.date === S.date)}${n ? '' : ' disabled'}><b>${d.day.getDate()}</b><small>${d.open ? (n ? n + ' frei' : 'voll') : 'zu'}</small></button>`;
+      }
+      const m1 = mon(days[0]), m2 = mon(days[days.length - 1]);
+      $('#c-day').innerHTML = `<div class="cal-h"><span>${m1 === m2 ? m1 : m1 + ' – ' + m2}</span><span>${DAYS.filter((_, i) => !cfg.hours[i]).sort((a, b) => (a === 'Sonntag') - (b === 'Sonntag')).join(' und ')} geschlossen</span></div><div class="cal ch">${h}</div>`;
+    }
+    if (id === 'time') {
+      const sl = B.slots(S.master, S.service, S.date);
+      $('#say').textContent = `${B.formatDate(S.date)}, ${sl.length ? sl.length + (sl.length > 1 ? ' Zeiten' : ' Zeit') + ' frei' : 'nichts mehr frei'}`;
+      $('#c-time').innerHTML = sl.length ? '<div class="times">' + sl.map((t) => `<button class="ch-i" type="button" data-pick="time" data-v="${t}" ${pressed(t === S.time)}>${t}</button>`).join('') + '</div>' : '<p class="hint">Such dir bitte einen anderen Tag aus.</p>';
+    }
+    $$(`[data-step="${id}"] .ch-i`).forEach((b, k) => b.style.setProperty('--k', k));
+  }
+  function summary() {
+    const s = S.service && B.service(S.service), m = S.master && B.master(S.master);
+    const parts = [];
+    if (s) parts.push(`<button type="button" data-edit="service" aria-label="Leistung ändern: ${s.name}">${s.name}</button>`);
+    if (m) parts.push(`<button type="button" data-edit="master" aria-label="Person ändern: ${m.name}">bei ${m.name}</button>`);
+    if (S.date) parts.push(`<button type="button" data-edit="day" aria-label="Tag ändern">${dShort(S.date)}</button>`);
+    if (S.time) parts.push(`<button type="button" data-edit="time" aria-label="Uhrzeit ändern">${S.time} Uhr</button>`);
+    $('#sum').innerHTML = parts.length ? '<span>Dein Termin:</span> ' + parts.join(' ') : 'Fünf kurze Schritte, keine Anmeldung.';
+  }
+  function go(id, focus = true) {
+    if (id === 'master' && !S.service) id = 'service';
+    step = id;
+    if (id !== 'you' && id !== 'done') render(id);
+    $$('.st').forEach((el) => {
+      const on = el.dataset.step === id;
+      el.hidden = !on;
+      el.classList.toggle('enter', on && !RM.matches);
+    });
+    $('#bk-back').hidden = id === 'service' || id === 'done';
+    $('#sum').hidden = id === 'done';
+    summary();
+    if (focus) {
+      const h = id === 'done' ? $('[data-step="done"]') : $(`#q-${id}`);
+      h.focus({ preventScroll: true });
+      const top = $('#bk').getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight * 0.5) $('#bk').scrollIntoView({ behavior: smooth(), block: 'start' });
+    }
+  }
+  function pick(kind, v) {
+    err('');
+    if (kind === 'service') {
+      S.service = v; S.date = S.time = null;
+      if (S.master && !B.mastersFor(v).some((m) => m.id === S.master)) S.master = null;
+      return go(S.master ? 'day' : 'master');
+    }
+    if (kind === 'master') { S.master = v; S.date = S.time = null; return go('day'); }
+    if (kind === 'date') { S.date = v; S.time = null; return go('time'); }
+    if (kind === 'time') { S.time = v; return go('you'); }
+  }
+  $('#bk').addEventListener('click', (e) => {
+    const p = e.target.closest('[data-pick]');
+    if (p && !p.disabled) return pick(p.dataset.pick, p.dataset.v);
+    const ed = e.target.closest('[data-edit]');
+    if (ed && step !== 'done') go(ed.dataset.edit);
   });
-  const mid = Math.min(0.97, Math.max(0.03, g.a + g.w / 2));
-  $('#mLine').style.transform = `translateY(${(-mid * 100).toFixed(1)}%)`;
-  $('#mNum').textContent = g.v;
-  $('#mMm').textContent = g.mm;
-  if (anim && !RM.matches) $('#mNum').animate([{ transform: 'translateX(-6px)', opacity: 0.5 }, { transform: 'translateX(4px)' }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'steps(3)' });
-  $('#sgN').textContent = g.n;
-  $('#sgT').textContent = g.t;
-  const b = $('#sgB');
-  b.textContent = `${svc.name} buchen · ${B.price(svc)}`;
-  b.dataset.svc = svc.id;
-  const x = $('#sgX'), xs = g.x && B.service(g.x);
-  x.hidden = !xs;
-  if (xs) { x.textContent = `+ ${xs.name} · ${B.price(xs)}`; x.dataset.svc = xs.id; }
-  range.setAttribute('aria-valuetext', `Aufsatz ${g.v}, ${g.mm} – ${g.n}`);
-  $$('#ticks span').forEach((s, i) => s.classList.toggle('on', i === +k));
-}
-range.addEventListener('input', () => guard(+range.value, true));
-$('#ticks').addEventListener('click', (e) => {
-  const s = e.target.closest('[data-i]');
-  if (s) { range.value = s.dataset.i; guard(+s.dataset.i, true); }
-});
-guard(+range.value, false);
-$('#sgB').onclick = $('#sgX').onclick = (e) => bookSvc(e.currentTarget.dataset.svc);
+  $('#bk-back').addEventListener('click', () => {
+    let i = ORDER.indexOf(step) - 1;
+    if (ORDER[i] === 'master' && S.master && B.mastersFor(S.service).length === 1) i--;
+    go(ORDER[Math.max(0, i)]);
+  });
+  $('#bk-form').addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
 
-/* ---------- Preise ---------- */
-$('#plist').innerHTML = C.services.map((s, i) => `
-  <li class="prow hv rv" style="--d:${i * 50}ms">
-    <span class="pn">${String(i + 1).padStart(2, '0')}</span>
-    <div class="pm"><h3 class="gl" data-t="${esc(s.name)}">${esc(s.name)}</h3><p>${esc(s.desc || '')}</p></div>
-    <div class="pmeta"><span class="pmin">${s.min} Min</span><span class="pp">${B.price(s)}</span><button type="button" class="pb" data-svc="${s.id}" aria-label="${esc(s.name)} buchen">Buchen <span aria-hidden="true">→</span></button></div>
-  </li>`).join('');
-$('#plist').addEventListener('click', (e) => { const b = e.target.closest('[data-svc]'); if (b) bookSvc(b.dataset.svc); });
-
-/* ---------- Crew ---------- */
-$('#clist').innerHTML = C.masters.map((m) => {
-  const svc = m.services.includes('fade') ? 'fade' : m.services[0], n = B.nextFree(m.id, svc);
-  return `<li class="crow hv rv" style="--c:${COL[m.id] || 'var(--cy)'}">
-    <h3 class="cname gl" data-t="${esc(m.name)}">${esc(m.name)}</h3>
-    <div class="cinfo">
-      <p class="crole">${esc(m.role)}</p>
-      <p class="cbio">${esc(m.bio || '')}</p>
-      <ul class="csk" aria-label="Leistungen">${m.services.map((id) => `<li>${esc(B.service(id).name)}</li>`).join('')}</ul>
-      ${n ? `<p class="cnext"><i class="dot ok"></i>Frei: <b>${rel(n.date)} · ${n.time}</b></p>` : ''}
-      <button type="button" class="btn btn-o" data-m="${m.id}">Bei ${esc(m.name)} buchen</button>
-    </div></li>`;
-}).join('');
-$('#clist').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-m]');
-  if (!b) return;
-  const id = b.dataset.m;
-  S.want = id;
-  if (S.svc && B.master(id).services.includes(S.svc)) { pick('m', id); go(3); }
-  else { pick('svc', null); go(1); }
-});
-
-/* ---------- Buchung ---------- */
-const S = { svc: null, m: null, d: null, t: null, want: null };
-const KEYS = ['svc', 'm', 'd', 't'];
-const bk = $('#buchen'), pass = $('#pass'), form = $('#form'), err = $('#err');
-
-const nextStep = () => (!S.svc ? 1 : !S.m ? 2 : !S.d ? 3 : !S.t ? 4 : 5);
-function pick(k, v) {
-  S[k] = v;
-  err.hidden = true;
-  for (const x of KEYS.slice(KEYS.indexOf(k) + 1)) S[x] = null; // spätere Schritte zurücksetzen
-  if (k === 'svc' && v && S.want && B.master(S.want).services.includes(v)) S.m = S.want;
-  render();
-}
-function bookSvc(id) { pick('svc', id); go(nextStep()); }
-function go(n) {
-  const el = $('#s' + n);
-  el.scrollIntoView({ behavior: behav(), block: 'start' });
-  $('h3', el).focus({ preventScroll: true });
-}
-function lock(n, txt) {
-  const el = $('#s' + n);
-  el.classList.add('lock'); el.classList.remove('ok');
-  $('em', el).textContent = '';
-  const o = $('.opts', el);
-  if (o) o.innerHTML = `<p class="lk">${txt}</p>`;
-}
-function open(n, pickTxt, html) {
-  const el = $('#s' + n);
-  el.classList.remove('lock');
-  el.classList.toggle('ok', !!pickTxt);
-  $('em', el).textContent = pickTxt || '';
-  if (html != null) $('.opts', el).innerHTML = html;
-}
-
-// Schritte gleiten in ihre neue Lage (FLIP); der jetzt aktuelle Schritt baut seine Optionen gestaffelt auf
-const stepEls = $$('.step');
-function render() {
-  const y0 = stepEls.map((x) => x.getBoundingClientRect().top);
-  paint();
-  if (RM.matches) return;
-  const ez = 'cubic-bezier(.23,1,.32,1)';
-  stepEls.forEach((x, i) => { const d = y0[i] - x.getBoundingClientRect().top; if (d && Math.abs(d) < innerHeight * 2) x.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 380, easing: ez }); });
-  $$('.opt, .day', $('#s' + nextStep())).forEach((o, i) => o.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: i * (o.classList.contains('day') ? 12 : 26), easing: ez, fill: 'backwards' }));
-}
-function paint() {
-  const s = S.svc && B.service(S.svc), m = S.m && B.master(S.m), want = S.want && B.master(S.want);
-  // 01 Leistung
-  open(1, s && `${s.name} · ${B.price(s)}`,
-    (want ? `<p class="hint">Wunsch-Barber: <b>${esc(want.name)}</b>. Wähl, was gemacht werden soll.</p>` : '') +
-    `<div class="grid svc">${C.services.map((x) => `<button type="button" class="opt" data-k="svc" data-v="${x.id}" aria-pressed="${S.svc === x.id}"><b>${esc(x.name)}</b><small>${x.min} Min · ${B.price(x)}${want && !want.services.includes(x.id) ? ` · nicht bei ${esc(want.name)}` : ''}</small></button>`).join('')}</div>`);
-  // 02 Barber
-  if (!s) lock(2, 'Erst eine Leistung wählen.');
-  else open(2, m && m.name, `<div class="grid mst">${B.mastersFor(s.id).map((x) => {
-    const n = B.nextFree(x.id, s.id);
-    return `<button type="button" class="opt" data-k="m" data-v="${x.id}" aria-pressed="${S.m === x.id}" style="--c:${COL[x.id] || 'var(--cy)'}"><span class="mono" aria-hidden="true">${esc(x.name[0])}</span><b>${esc(x.name)}</b><small>${esc(x.role)}</small><small>${n ? `frei ab <i>${rel(n.date)} ${n.time}</i>` : 'gerade ausgebucht'}</small></button>`;
-  }).join('')}</div>`);
-  // 03 Tag
-  if (!m) lock(3, 'Erst einen Barber wählen.');
-  else {
-    const days = B.days(), pad = (days[0].day.getDay() + 6) % 7;
-    open(3, S.d && B.formatDate(S.d, { weekday: 'short', day: 'numeric', month: 'short' }),
-      `<div class="calh" aria-hidden="true">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((d) => `<span>${d}</span>`).join('')}</div><div class="cal">${'<span></span>'.repeat(pad)}${days.map((d, i) => {
-        const n = d.open ? B.slots(m.id, s.id, d.date).length : 0;
-        const lab = B.formatDate(d.date) + (!d.open ? ', Ruhetag' : n ? `, ${n} Zeiten frei` : ', ausgebucht');
-        const top = i === 0 ? 'heute' : d.day.getDate() === 1 || i === 1 ? d.day.toLocaleDateString('de-DE', { month: 'short' }) : '';
-        return `<button type="button" class="day" data-k="d" data-v="${d.date}" aria-pressed="${S.d === d.date}" aria-label="${lab}"${n ? '' : ' disabled'}>${top ? `<i>${top}</i>` : ''}<b>${d.day.getDate()}</b><small>${!d.open ? 'zu' : n ? '' : 'voll'}</small></button>`;
-      }).join('')}</div>`);
+  function reset() {
+    Object.assign(S, { service: null, master: null, date: null, time: null });
+    $('#f-consent').checked = false; err('');
   }
-  // 04 Uhrzeit
-  const cnt = $('#cnt');
-  if (!S.d) { lock(4, 'Erst einen Tag wählen.'); if (cnt.textContent) cnt.textContent = ''; }
-  else {
-    const sl = B.slots(m.id, s.id, S.d);
-    if (S.t && !sl.includes(S.t)) S.t = null;
-    const gr = [['Vormittag', (t) => t < '12:00'], ['Nachmittag', (t) => t >= '12:00' && t < '17:00'], ['Nach Feierabend', (t) => t >= '17:00']];
-    open(4, S.t && S.t + ' Uhr', gr.map(([n, f]) => {
-      const l = sl.filter(f);
-      return l.length ? `<div class="tg"><p>${n}</p><div class="times">${l.map((t) => `<button type="button" class="opt t" data-k="t" data-v="${t}" aria-pressed="${S.t === t}">${t}</button>`).join('')}</div></div>` : '';
-    }).join(''));
-    const msg = sl.length ? `${sl.length} freie Zeiten am ${B.formatDate(S.d)}.` : 'An dem Tag ist alles weg – nimm einen anderen.';
-    if (cnt.textContent !== msg) cnt.textContent = msg;
+  // Einstiege von außen: Preisliste, Team, "Als Nächstes frei"
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-service],[data-master],[data-soon]');
+    if (!a) return;
+    if (step === 'done') reset();
+    if (a.dataset.soon) {
+      const [m, s, d, t] = a.dataset.soon.split('|');
+      Object.assign(S, { master: m, service: s, date: d, time: t });
+      e.preventDefault();
+      go('you', false);
+      $('#bk').scrollIntoView({ behavior: smooth(), block: 'start' });
+      setTimeout(() => $('#f-name').focus({ preventScroll: true }), RM.matches ? 0 : 500);
+      return;
+    }
+    if (a.dataset.master) { Object.assign(S, { master: a.dataset.master, service: null, date: null, time: null }); go('service', false); }
+    if (a.dataset.service) { S.service = a.dataset.service; S.date = S.time = null; if (S.master && !B.mastersFor(S.service).some((m) => m.id === S.master)) S.master = null; go(S.master ? 'day' : 'master', false); }
+  });
+
+  $('#bk-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (busy || step !== 'you') return;
+    busy = true;
+    const btn = $('#bk-submit');
+    btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Wird gebucht …'; err('');
+    const r = await B.book({ master: S.master, service: S.service, date: S.date, time: S.time, name: $('#f-name').value, phone: $('#f-phone').value, email: $('#f-email').value, consent: $('#f-consent').checked });
+    busy = false; btn.disabled = false; btn.textContent = 'Termin verbindlich buchen';
+    if (!r.ok) {
+      if (r.taken) { S.time = null; go('time'); $('#say').textContent = r.error; return; }
+      err(r.error);
+      const f = /Namen/.test(r.error) ? 'name' : /Telefon/.test(r.error) ? 'phone' : /E-Mail/.test(r.error) ? 'email' : /Datenverarbeitung/.test(r.error) ? 'consent' : '';
+      if (f) { const el = $('#f-' + f); el.setAttribute('aria-invalid', 'true'); el.focus(); }
+      return;
+    }
+    const b = r.booking, s = B.service(b.service), m = B.master(b.master);
+    $('#dn-name').textContent = b.name.split(/\s+/)[0];
+    $('#dn-when').textContent = `${B.formatDate(b.date)}, ${b.time} Uhr`;
+    $('#dn-text').textContent = `${s.name} bei ${m.name}, plan etwa ${dur(s.min)} ein. Falls etwas dazwischenkommt: „Mein Termin“ oben auf der Seite oder kurz anrufen.`;
+    $('#dn-ics').href = B.icsUrl(b);
+    go('done');
+    refresh();
+  });
+  $('#dn-again').addEventListener('click', () => { reset(); go('service'); });
+
+  /* ---------- Mein Termin ---------- */
+  const dlg = $('#mine');
+  let opener = null;
+  function renderMine() {
+    const list = B.mine();
+    $$('[data-mine]').forEach((b) => b.classList.toggle('has', list.length > 0));
+    $('#mine-list').innerHTML = list.length
+      ? '<ul class="mine-l">' + list.map((b) => {
+        const s = B.service(b.service), m = B.master(b.master);
+        return `<li data-id="${esc(b.id)}"><p class="when">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="what">${s ? s.name : ''} bei ${m ? m.name : ''}</p><div class="acts"><a class="lnk" download="termin.ics" href="${B.icsUrl(b)}">In Kalender</a><button class="lnk" type="button" data-ask>Absagen</button></div><div class="ask" hidden><p>Diesen Termin wirklich absagen?</p><div class="acts"><button class="btn" type="button" data-yes>Ja, absagen</button><button class="lnk" type="button" data-no>Behalten</button></div></div></li>`;
+      }).join('') + '</ul>'
+      : '<p>Hier ist noch nichts. Termine, die du in diesem Browser buchst, findest du an dieser Stelle wieder.</p><a class="btn" href="#buchen" data-close>Termin buchen</a>';
   }
-  // 05 Daten
-  $('#fs').disabled = !S.t;
-  $('#lk5').hidden = !!S.t;
-  $('#s5').classList.toggle('lock', !S.t);
-  // Pass-Vorschau
-  $('#pSvc').textContent = s ? s.name : '—';
-  $('#pM').textContent = m ? m.name : '—';
-  $('#pMin').textContent = s ? s.min + ' Min' : '—';
-  $('#pPr').textContent = s ? B.price(s) : '—';
-  $('#pDate').textContent = S.d ? B.formatDate(S.d) : 'Noch kein Tag gewählt';
-  $('#pTime').textContent = S.t || '--:--';
-}
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-mine]');
+    if (!o) return;
+    opener = o; $('#mine-msg').textContent = ''; renderMine(); dlg.showModal();
+  });
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || e.target.closest('[data-close]')) return dlg.close();
+    const li = e.target.closest('li[data-id]');
+    if (!li) return;
+    const ask = $('.ask', li);
+    if (e.target.closest('[data-ask]')) { ask.hidden = false; $('[data-yes]', li).focus(); }
+    if (e.target.closest('[data-no]')) { ask.hidden = true; $('[data-ask]', li).focus(); }
+    if (e.target.closest('[data-yes]')) {
+      B.cancel(li.dataset.id);
+      renderMine(); refresh();
+      $('#mine-msg').textContent = 'Abgesagt. Der Platz ist wieder frei.';
+      $('#mine-h').focus();
+    }
+  });
+  dlg.addEventListener('close', () => opener && opener.focus());
 
-$('#steps').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-k]');
-  if (!b || b.disabled) return;
-  const k = b.dataset.k;
-  pick(k, b.dataset.v);
-  // Auswahl rastet mit kurzem Neon-Flackern ein
-  const nb = $(`[data-k="${k}"][aria-pressed=true]`);
-  if (nb && !RM.matches) nb.animate([{ transform: 'scale(.95)', opacity: 0.5 }, { opacity: 1, offset: 0.3 }, { opacity: 0.6, offset: 0.5 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.23,1,.32,1)' });
-  const el = $('#s' + nextStep());
-  $('h3', el).focus({ preventScroll: true });
-  const r = el.getBoundingClientRect();
-  if (r.top > innerHeight - 200 || r.top < 60) el.scrollIntoView({ behavior: behav(), block: 'start' });
-});
-
-// Deko-Code auf dem Pass, aus der Buchungs-ID abgeleitet (gespiegelt wie ein Identicon)
-function code(id) {
-  let h = 2166136261, out = '';
-  for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  for (let y = 0; y < 9; y++) for (let x = 0; x < 5; x++) {
-    h = Math.imul(h ^ (x * 31 + y * 7 + 1), 16777619);
-    if ((h >>> 0) % 100 < 50) out += `<rect x="${x}" y="${y}" width="1" height="1"/>` + (x < 4 ? `<rect x="${8 - x}" y="${y}" width="1" height="1"/>` : '');
+  /* ---------- Galerie & Lightbox ---------- */
+  const lb = $('#lb'), frame = $('#lb-frame'), lbImg = $('#lb-img'), G = $$('#gal button');
+  let gi = 0, gOpener = null;
+  function show(i, dir = 0) {
+    gi = (i + G.length) % G.length;
+    const b = G[gi], img = $('img', b);
+    frame.style.cssText = `--r:${b.dataset.r};${b.getAttribute('style') || ''};--dir:${dir}`;
+    lbImg.src = img.getAttribute('src'); lbImg.alt = img.alt;
+    if (dir && !RM.matches) { frame.classList.remove('swap'); void frame.offsetWidth; frame.classList.add('swap'); }
   }
-  return out;
-}
-$('#pCode').innerHTML = code('neon-fade');
+  G.forEach((b, i) => b.addEventListener('click', () => { gOpener = b; show(i); lb.showModal(); }));
+  $('.lb-p', lb).addEventListener('click', () => show(gi - 1, -1));
+  $('.lb-n', lb).addEventListener('click', () => show(gi + 1, 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('[data-close]')) lb.close(); });
+  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(gi - 1, -1); if (e.key === 'ArrowRight') show(gi + 1, 1); });
+  lb.addEventListener('close', () => gOpener && gOpener.focus());
+  let x0 = null;
+  frame.addEventListener('pointerdown', (e) => (x0 = e.clientX));
+  frame.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(gi + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!S.t) return;
-  const sub = $('#sub');
-  err.hidden = true;
-  sub.disabled = true; sub.classList.add('busy'); sub.textContent = 'Wird eingetragen …';
-  form.setAttribute('aria-busy', 'true');
-  const r = await B.book({ master: S.m, service: S.svc, date: S.d, time: S.t, name: $('#fn').value, phone: $('#fp').value, email: $('#fe').value, consent: $('#fc').checked });
-  sub.disabled = false; sub.classList.remove('busy'); sub.textContent = 'Termin fixieren';
-  form.removeAttribute('aria-busy');
-  if (!r.ok) {
-    err.textContent = r.error; err.hidden = false;
-    if (r.taken) { S.t = null; render(); $('#cnt').textContent = r.error + ' ' + $('#cnt').textContent; go(4); return; }
-    const f = /Namen/.test(r.error) ? '#fn' : /Telefon/.test(r.error) ? '#fp' : /E-Mail/.test(r.error) ? '#fe' : '#fc';
-    $(f).focus();
-    return;
+  /* ---------- Gutschein ---------- */
+  const gs = $('#gs'), gsKey = 'gutschein:' + location.pathname;
+  $('#g-svc').insertAdjacentHTML('beforeend', cfg.services.map((s) => `<option value="${s.id}">${s.name} (${B.price(s)})</option>`).join(''));
+  function voucher() {
+    const svc = $('#g-svc').value, amt = ($('input[name=amt]:checked', gs) || {}).value;
+    const va = $('#v-amt');
+    va.textContent = svc ? B.service(svc).name : (amt || 50) + ' €';
+    va.classList.toggle('svc', !!svc);
+    const to = $('#g-to').value.trim(), from = $('#g-from').value.trim();
+    $('#v-to').textContent = (to ? 'für ' + to : 'für dich') + (from ? ', von ' + from : '');
+    $('#v-msg').textContent = $('#g-msg').value.trim();
   }
-  done(r.booking);
-});
+  gs.addEventListener('input', (e) => {
+    if (e.target.name === 'amt') $('#g-svc').value = '';
+    if (e.target.id === 'g-svc' && e.target.value) $$('input[name=amt]', gs).forEach((r) => (r.checked = false));
+    if (e.target.id === 'g-to') { e.target.removeAttribute('aria-invalid'); $('#gs-err').textContent = ''; }
+    $('#gs-ok').textContent = '';
+    voucher();
+  });
+  gs.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const to = $('#g-to');
+    if (!to.value.trim()) { $('#gs-err').textContent = 'Für wen ist der Gutschein? Ein Vorname reicht.'; to.setAttribute('aria-invalid', 'true'); return to.focus(); }
+    if (!$('#g-svc').value && !$('input[name=amt]:checked', gs)) $('input[name=amt][value="50"]', gs).checked = true;
+    voucher();
+    try { localStorage.setItem(gsKey, JSON.stringify({ wert: $('#v-amt').textContent, fuer: to.value.trim(), am: new Date().toISOString() })); } catch {}
+    $('#gs-ok').textContent = `Reserviert: ${$('#v-amt').textContent} für ${to.value.trim()}. Liegt ab morgen ${PLACE} zum Abholen & Bezahlen bereit.`;
+  });
+  voucher();
 
-function done(b) {
-  const s = B.service(b.service), m = B.master(b.master);
-  $('#dT').innerHTML = `${esc(s.name)} bei ${esc(m.name)}, ${esc(B.formatDate(b.date))} um ${b.time} Uhr. Kommt was dazwischen? Ruf kurz an: <a href="${tel}">${esc(C.phone)}</a>.`;
-  $('#ics').href = B.icsUrl(b);
-  $('#pName').textContent = b.name;
-  $('#pSt').textContent = 'Bestätigt';
-  $('#pCode').innerHTML = code(b.id);
-  bk.classList.add('done');
-  $('#done').hidden = false;
-  pass.classList.remove('on'); void pass.offsetWidth; pass.classList.add('on');
-  bk.scrollIntoView({ behavior: behav(), block: 'start' });
-  $('#dH').focus({ preventScroll: true });
-}
-$('#again').onclick = () => {
-  bk.classList.remove('done');
-  $('#done').hidden = true;
-  pass.classList.remove('on');
-  $('#pSt').textContent = 'Entwurf'; $('#pName').textContent = '—';
-  $('#fc').checked = false;
-  Object.assign(S, { svc: null, m: null, d: null, t: null, want: null });
-  render(); go(1);
-};
-render();
+  /* ---------- Mobile Leiste ---------- */
+  const bar = $('#mbar');
+  let bookVis = false, kbd = false, heroVis = true;
+  const upd = () => bar.classList.toggle('off', bookVis || kbd || heroVis);
+  new IntersectionObserver(([en]) => { heroVis = en.isIntersecting; upd(); }).observe($('.hero-cta'));
+  new IntersectionObserver(([en]) => { bookVis = en.isIntersecting; upd(); }, { threshold: 0.12 }).observe($('#buchen'));
+  addEventListener('focusin', (e) => { if (e.target.matches('input,textarea,select')) { kbd = true; upd(); } });
+  addEventListener('focusout', () => { kbd = false; upd(); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { kbd = visualViewport.height < innerHeight * 0.75; upd(); });
 
-/* ---------- Kamera-Uhren, Reveal, Cursor-Glow ---------- */
-const clocks = $$('.clk');
-const tick = () => { const t = new Date().toLocaleTimeString('de-DE'); clocks.forEach((c) => (c.textContent = t)); };
-tick(); setInterval(tick, 1000);
+  /* ---------- Kopf, Menü, Anker, Einblenden ---------- */
+  const top = $('#top');
+  addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  $$('.menu a').forEach((a) => a.addEventListener('click', () => ($('.menu').open = false)));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'), t = a && a.hash.length > 1 && $(a.hash);
+    if (!t) return;
+    if (a.closest('dialog')) a.closest('dialog').close();
+    e.preventDefault();
+    t.scrollIntoView({ behavior: smooth(), block: 'start' });
+    history.replaceState(null, '', a.hash);
+  });
+  function refresh() { renderSoon(); renderTeam(); renderMine(); }
+  refresh();
+  go('service', false);
 
-$$('section h2:not(.adr)').forEach((h) => { h.classList.add('gl'); h.dataset.t = h.textContent; });
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
-$$('.rv').forEach((el) => (RM.matches ? el.classList.add('in') : io.observe(el)));
-
-if (matchMedia('(hover: hover) and (pointer: fine)').matches && !RM.matches) {
-  const g = $('.cg');
-  let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, raf = 0;
-  const loop = () => {
-    x += (tx - x) * 0.14; y += (ty - y) * 0.14;
-    g.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0;
+  let pend = $$('.rv, .rp'), tick = 0;
+  const check = () => {
+    tick = 0; let n = 0;
+    pend = pend.filter((el) => (el.getBoundingClientRect().top < innerHeight * 0.92 ? (el.style.setProperty('--d', Math.min(n++, 6) * 70 + 'ms'), el.classList.add('in'), false) : true));
+    if (!pend.length) removeEventListener('scroll', onScroll);
   };
-  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; g.style.opacity = 1; if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
-  document.addEventListener('pointerleave', () => (g.style.opacity = 0));
-}
+  const onScroll = () => { if (!tick) tick = requestAnimationFrame(check); };
+  if (RM.matches) pend.forEach((el) => el.classList.add('in'));
+  else { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); check(); }
 })();
 </script>
 </body>

@@ -2,942 +2,723 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schnittmuster – Fashion-Salon am Weinmarkt, Nürnberg</title>
-<meta name="description" content="Schnittmuster ist ein Friseursalon wie ein Modemagazin: Signature-Schnitt, Colour &amp; Glossing, Hochsteckfrisuren und Herrenschnitte am Weinmarkt in Nürnberg. Termin online buchen.">
-<meta name="theme-color" content="#f5f2ec">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f3cff'/%3E%3Ctext x='32' y='50' font-family='Didot,Georgia,serif' font-size='50' font-weight='700' text-anchor='middle' fill='%23f5f2ec'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schnittmuster – Friseur für Schnitt und Farbe am Weinmarkt, Nürnberg</title>
+<meta name="description" content="Schnittmuster ist ein kleiner Fashion-Salon am Weinmarkt in Nürnberg: Signature-Schnitt, Colour &amp; Glossing, Hochsteckfrisuren und Herrenschnitte. Termin online buchen.">
+<meta name="theme-color" content="#f3f4f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161514'/%3E%3Ctext x='32' y='47' font-family='Helvetica,sans-serif' font-size='40' text-anchor='middle' fill='%23f3f4f4'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=bodoni-moda:400,400i,600,900|libre-franklin:400,500,600&display=swap">
-<script>document.documentElement.className = 'js'</script>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=tenor-sans:400|hanken-grotesk:400,500,600&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{
-  --paper:#f5f2ec;--paper-2:#ebe6dc;--card:#fcfaf6;--ink:#121212;--ink-2:#4b4842;--blue:#1f3cff;
-  --rule:rgba(18,18,18,.16);--bg:var(--paper);
-  --serif:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif;--sans:'Libre Franklin','Helvetica Neue',Helvetica,sans-serif;
-  --pad:clamp(20px,4vw,56px);--bar:56px;
-  --ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
+@view-transition { navigation: auto; }
+img[src="img/hero.webp"] { view-transition-name: hero; }
+::view-transition-group(hero) { animation-duration: .65s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+:root {
+  --paper: #f3f4f4;
+  --stone: #e2e5e6;
+  --ink: #141617;
+  --ink-2: #2a2e30;
+  --muted: #565c60;
+  --rust: #7a3b2e;
+  --line: rgba(20, 22, 23, .14);
+  --serif: 'Tenor Sans', 'Gill Sans', sans-serif;
+  --sans: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, sans-serif;
+  --pad: clamp(20px, 5vw, 80px);
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  --ease-io: cubic-bezier(.77, 0, .175, 1);
+  --nav: 72px;
 }
-@media(min-width:1024px){:root{--bar:64px}}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 8px);-webkit-text-size-adjust:100%}
-html:has(dialog[open]){overflow:hidden}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-img{display:block;max-width:100%;height:auto}
-img.miss{visibility:hidden}
-a{color:inherit}
-h1,h2,h3,p,figure,blockquote{margin:0}
-h1,h2,h3{font-weight:400}
-button,input{font:inherit;color:inherit}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--ink);color:var(--paper);padding:12px 16px}
-.skip:focus{top:8px}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -.025em; margin: 0; }
+h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
+p { margin: 0 0 1em; }
+.muted { color: var(--muted); }
+.wrap { padding-inline: var(--pad); max-width: 1600px; margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--ink); color: var(--paper); padding: 12px 18px; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:44px;padding:0 20px;border:0;background:var(--blue);color:#fff;font:600 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .16s var(--ease),background-color .2s ease,color .2s ease}
-.btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.white{background:#fff;color:var(--blue)}
-@media(hover:hover) and (pointer:fine){
-  .btn:hover{background:var(--ink)}
-  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
-  .btn.white:hover{background:var(--ink);color:#fff}
+/* Buttons & links */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 52px; padding: 0 28px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 500; font-size: 1rem; text-decoration: none; cursor: pointer; border-radius: 2px; transition: transform 160ms var(--ease), background-color 200ms ease, color 200ms ease; }
+.btn:active { transform: scale(.97); }
+.btn.ghost { background: transparent; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--ink-2); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
 }
-.kick{font:600 .72rem/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
-.h2{font:400 clamp(2.5rem,6vw,5.3rem)/.98 var(--serif);letter-spacing:-.028em;text-wrap:balance}
-.h2 em{font-style:italic}
-.h2.long{font-size:clamp(2.4rem,4.6vw,4.3rem)}
-.lede{font-size:1.12rem;line-height:1.55;max-width:34em;margin-top:26px}
+.lnk { background: none; border: 0; padding: 0; min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 500; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 calc(50% + .75em); transition: background-size 300ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .lnk:hover { background-size: 0 1px; background-position: 100% calc(50% + .75em); } }
 
-/* Kopfleiste */
-.bar{position:sticky;top:0;z-index:50;height:var(--bar);display:flex;align-items:center;gap:10px;padding:0 var(--pad);background:rgba(245,242,236,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-.mark{display:none;font:900 1.12rem/1 var(--serif);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:14px 0;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
-html.js .bar:not(.on) .mark{opacity:0;transform:translateY(8px);visibility:hidden}
-.run{flex:1;min-width:0;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:italic 400 1rem/1 var(--serif);color:var(--ink-2)}
-.run b{font-weight:400;color:var(--blue);margin-right:.35em}
-.tocb{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:transparent;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .16s var(--ease)}
-.tocb:active{transform:scale(.97)}
-@media(max-width:379px){.bar{gap:8px}.bar .btn,.tocb{padding:0 12px}}
-@media(min-width:900px){.mark{display:block;margin-right:auto}.run{position:absolute;left:50%;transform:translateX(-50%);flex:none;margin:0}}
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 30; background: var(--paper); height: var(--nav); }
+.nav .wrap { height: 100%; display: flex; align-items: center; gap: 32px; }
+.logo { font-family: var(--serif); font-size: 1.45rem; text-decoration: none; margin-right: auto; letter-spacing: -.01em; }
+.nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { text-decoration: none; font-size: .98rem; padding: 12px 0; }
+@media (hover: hover) and (pointer: fine) { .nav-links a:hover { text-decoration: underline; text-underline-offset: 5px; } }
+.mine-btn { background: none; border: 0; cursor: pointer; font-size: .98rem; min-height: 44px; padding: 0 4px; color: var(--muted); }
+.mine-btn:hover { color: var(--ink); }
+.nav .btn { min-height: 44px; padding: 0 20px; }
+@media (max-width: 900px) { .nav-links { display: none; } .nav .wrap { gap: 14px; } }
+.mine-btn { white-space: nowrap; }
+@media (max-width: 767px) { .nav .btn { display: none; } }
 
-/* Titelseite */
-.opening{max-width:1360px;margin:0 auto}
-.cover{position:relative;container-type:inline-size;aspect-ratio:2/3;overflow:hidden;background:linear-gradient(180deg,#dcd8d1,#c3beb6);color:var(--ink);transform-origin:0 50%;animation:coverIn 1.1s cubic-bezier(.2,.8,.2,1) both}
-.cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,18,18,.38),rgba(18,18,18,.05) 75%);animation:shade 1s var(--ease) .05s both}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover>:not(img){animation:fadeUp .65s var(--ease) both;animation-delay:calc(var(--d,0) * 60ms + 260ms)}
-.cover>.masthead{animation-name:mast}
-@keyframes coverIn{from{transform:perspective(1800px) rotateY(62deg)}}
-@keyframes shade{to{opacity:0}}
-@keyframes mast{from{clip-path:inset(0 0 100% 0);transform:translateY(.3em)}to{clip-path:inset(-10%)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
-.cv-top{position:absolute;top:3.4cqi;left:5cqi;right:5cqi;display:flex;justify-content:space-between;font:600 max(9px,2.1cqi)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
-.masthead{position:absolute;top:6.8cqi;left:0;right:0;text-align:center;font:900 9.9cqi/1 var(--serif);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;scale:1 1.32;transform-origin:50% 0}
-.tagline{position:absolute;top:22cqi;left:0;right:0;text-align:center;font:italic 400 max(12px,3.3cqi)/1 var(--serif)}
-.cl{display:block;text-decoration:none;color:var(--ink)}
-.cv-l,.cv-r{position:absolute;bottom:5cqi;display:flex;flex-direction:column;justify-content:space-between;gap:3cqi}
-.cv-l{left:4.5cqi;top:30cqi;width:50cqi}
-.cv-r{right:4.5cqi;top:31cqi;width:38cqi;align-items:flex-end;text-align:right;justify-content:flex-start}
-.cl-r{margin-top:auto}
-.cl strong,.cl .sub,.cl .k{-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.cl strong{background:var(--paper);font:italic 400 6.6cqi/1.18 var(--serif);letter-spacing:-.01em;padding:0 .22em;transition:color .2s ease}
-.cl .sub{background:var(--paper);font:500 max(12px,2.55cqi)/1.62 var(--sans);padding:.12em .45em}
-.cl .k{display:inline-block;margin-bottom:1.2cqi;background:var(--blue);color:#fff;font:600 max(10px,2cqi)/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:.3em .55em}
-.cl-main strong{font-size:8.6cqi;line-height:1.12}
-.cl-r strong{font-size:5.8cqi;white-space:nowrap}
-.cl b{white-space:nowrap}
-.cl-bl{display:grid;gap:3cqi}
-@media(hover:hover) and (pointer:fine){.cl:hover strong{color:var(--blue)}}
-.sticker{width:22cqi;aspect-ratio:1;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;text-decoration:none;transform:rotate(12deg);transition:transform .35s var(--ease);animation:stick .6s cubic-bezier(.34,1.5,.64,1) .6s both}
-.sticker em{font:italic 400 5.4cqi/1 var(--serif)}
-.sticker span{font:600 max(9px,1.9cqi)/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:1cqi}
-@keyframes stick{from{opacity:0;transform:rotate(-30deg) scale(.86)}}
-@media(hover:hover) and (pointer:fine){.sticker:hover{transform:rotate(0deg) scale(1.05)}}
-.barcode{width:25cqi;text-align:left;background:#fff;padding:1.7cqi 1.9cqi 1.3cqi;font:600 max(8px,1.55cqi)/1.2 var(--sans);letter-spacing:.05em}
-.barcode svg{display:block;width:100%;height:9cqi;margin:1cqi 0 .8cqi;fill:var(--ink)}
-.barcode .digits{display:block;letter-spacing:.1em;font-weight:500}
-@media(min-width:600px){
-  .opening{padding:28px var(--pad) 0}
-  .cover{width:clamp(340px,calc((100svh - var(--bar) - 84px) * 2 / 3),620px);margin:0 auto;transform:rotate(-1deg);box-shadow:0 2px 4px rgba(18,18,18,.08),0 44px 80px -34px rgba(18,18,18,.5)}
+/* Hero: hochkantes Foto groß, die Headline läuft darüber */
+.hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: 24px; padding-inline: var(--pad); min-height: calc(100svh - var(--nav)); }
+.hero-img { grid-column: 6 / -1; grid-row: 1 / -1; margin-right: calc(var(--pad) * -1); position: relative; overflow: hidden; background: #c9cacb; min-height: 560px; }
+.hero-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+.hero h1 { grid-column: 1 / 11; grid-row: 1; position: relative; z-index: 2; margin-top: clamp(40px, 9vh, 104px); font-size: clamp(3rem, 7vw, 7.2rem); line-height: .98; letter-spacing: -.035em; }
+.hero h1 .l { display: block; overflow: hidden; padding-bottom: .06em; white-space: nowrap; }
+.hero h1 .l > span { display: block; }
+.hero-foot { grid-column: 1 / 5; grid-row: 3; padding: 32px 0 56px; }
+.hero-lead { font-size: 1.1rem; max-width: 34ch; margin: 0 0 28px; color: var(--ink-2); }
+.hero-acts { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; }
+  .hero h1 { grid-column: 1; margin-top: 28px; font-size: clamp(2.6rem, 11.5vw, 4.6rem); }
+  .hero h1 .l { white-space: normal; }
+  .hero-img { grid-column: 1; grid-row: 2; margin: -.9em calc(var(--pad) * -1) 0; height: min(66svh, 112vw); min-height: 0; }
+  .hero-img img { object-position: 50% 72%; }
+  .hero-foot { grid-column: 1; grid-row: 3; padding: 28px 0 40px; }
 }
 
-/* Inhalt */
-.toc-page{position:relative;padding:56px var(--pad) 0}
-@media(min-width:600px){.toc-page{max-width:680px;margin:0 auto;padding:72px 0 0}}
-.toc-h{font:italic 400 clamp(4.4rem,9vw,8.2rem)/.8 var(--serif);letter-spacing:-.045em;margin-bottom:30px}
-.toc{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink)}
-.toc a{display:grid;grid-template-columns:3.4rem 1fr;column-gap:14px;padding:14px 0 15px;border-top:1px solid var(--ink);text-decoration:none}
-html.js .toc-page>:not(.toc),html.js .opening .toc li{animation:fadeUp .7s var(--ease) both;animation-delay:calc(var(--i,0) * 50ms + 300ms)}
-.toc li:nth-child(1){--i:2}.toc li:nth-child(2){--i:3}.toc li:nth-child(3){--i:4}.toc li:nth-child(4){--i:5}.toc li:nth-child(5){--i:6}.toc li:nth-child(6){--i:7}.toc-h{--i:1}
-.toc .pg{grid-row:span 2;font:400 2.1rem/.95 var(--serif);color:var(--blue)}
-.toc .t{font:600 1.32rem/1.15 var(--serif);transition:transform .25s var(--ease),color .2s ease}
-.toc .d{font-size:.9rem;line-height:1.45;color:var(--ink-2);margin-top:3px}
-.toc a.cur .t{color:var(--blue)}
-@media(hover:hover) and (pointer:fine){.toc a:hover .t{transform:translateX(8px);color:var(--blue)}}
-.today{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:.92rem;font-weight:500}
-.dot{flex:none;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
-.is-open .dot{background:var(--blue);border-color:var(--blue)}
-.folio-num{position:absolute;right:var(--pad);top:22px;font:400 1rem/1 var(--serif)}
-@media(min-width:600px){.folio-num{right:0;top:40px}}
-@media(min-width:1024px){
-  .opening{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(56px,7vw,120px);align-items:center;min-height:calc(100svh - var(--bar));padding:28px var(--pad) 32px}
-  .cover{margin:0}
-  .toc-page{max-width:none;margin:0;padding:0}
-  .folio-num{top:6px}
-  .toc .pg{font-size:2.5rem}
+/* Als Nächstes frei: eine ruhige Zeile unter dem Hero */
+.soon { border-block: 1px solid var(--line); }
+.soon-in { display: flex; align-items: center; gap: 12px 48px; flex-wrap: wrap; padding-block: 14px; }
+.soon-h { font-family: var(--sans); font-size: .98rem; font-weight: 500; color: var(--muted); margin: 0; }
+.soon ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 40px; }
+.soon button { display: flex; align-items: baseline; gap: 12px; background: none; border: 0; padding: 0; min-height: 48px; cursor: pointer; }
+.soon .n { font-family: var(--serif); font-size: 1.3rem; }
+.soon .w { font-size: .98rem; color: var(--ink-2); white-space: nowrap; }
+.soon .w::after { content: '→'; display: inline-block; margin-left: .5em; transition: transform 200ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .soon button:hover .w::after { transform: translateX(4px); } .soon button:hover .n { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; } }
+@media (max-width: 760px) { .soon ul { flex-direction: column; width: 100%; } .soon button { width: 100%; justify-content: space-between; } }
+
+/* Lookbook: großformatige Bildfolge */
+.seq { padding-block: clamp(96px, 16vh, 180px); }
+.seq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 28px); row-gap: clamp(88px, 16vh, 180px); align-items: start; }
+.tile { all: unset; display: block; cursor: zoom-in; position: relative; }
+.tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.s1 { grid-column: 1 / 8; }
+.s1-txt { grid-column: 9 / 13; align-self: end; }
+.s1-txt h2 { margin-bottom: 28px; }
+.s1-txt p { color: var(--ink-2); max-width: 36ch; }
+.s2 { grid-column: 1 / -1; margin-inline: calc(var(--pad) * -1); }
+.s3 { grid-column: 2 / 7; align-self: center; }
+.s4 { grid-column: 8 / 13; }
+.s5 { grid-column: 1 / 9; }
+.s6 { grid-column: 10 / 13; align-self: end; }
+@media (max-width: 860px) {
+  .seq-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 56px; }
+  .s1 { grid-column: 1 / -1; margin-inline: calc(var(--pad) * -1); }
+  .s1-txt { grid-column: 1 / -1; }
+  .s3 { grid-column: 1 / 6; }
+  .s4 { grid-column: 2 / -1; }
+  .s5 { grid-column: 1 / -1; margin-inline: calc(var(--pad) * -1); }
+  .s6 { grid-column: 3 / -1; }
 }
 
-/* Doppelseiten */
-.spread{background:var(--bg)}
-.sheet{position:relative;max-width:1360px;margin:0 auto;padding:clamp(72px,10vw,136px) var(--pad) 26px}
-.folio{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;margin-top:clamp(56px,7vw,104px);padding-top:14px;border-top:1px solid var(--rule);font:500 .68rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-.folio b{font:400 1.05rem/1 var(--serif);letter-spacing:0;color:var(--ink);margin:0 .55em}
-.folio>span:first-child b{margin-left:0}.folio>span:last-child b{margin-right:0}
-@media(max-width:599px){.folio .hs{display:none}}
-@media(min-width:1024px){
-  .sheet{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(72px,8.5vw,136px)}
-  .fold .sheet::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:140px;margin-left:-70px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(18,18,18,.03) 38%,rgba(18,18,18,.085) 50%,rgba(18,18,18,.03) 62%,transparent)}
-}
-html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-html.js .rv.in{opacity:1;transform:none}
-.ln{display:block;overflow:clip;padding:0 .12em .14em;margin:0 -.12em -.14em}
-.ln>span{display:block}
-html.js .rv .ln>span{transform:translateY(105%);transition:transform 1s var(--ease) calc(var(--i,0) * 90ms + 120ms)}
-html.js .rv.in .ln>span{transform:none}
-.look:nth-child(3n+2),.ed:nth-child(2){transition-delay:.07s}.look:nth-child(3n),.ed:nth-child(3){transition-delay:.14s}
-html.js .ed.rv:not(.in) .mono span{transform:translateY(75%)}
+/* Crops: ein Foto, enger Ausschnitt (per JS aus data-crop) */
+.crop { display: block; position: relative; overflow: hidden; aspect-ratio: 2 / 3; background: #2a2725; }
+.crop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; transition: transform 700ms var(--ease); }
+.crop.cropped img { inset: auto; object-fit: fill; }
+@media (hover: hover) and (pointer: fine) { .tile:hover .crop > span { transform: scale(1.03); } }
+.crop > span { position: absolute; inset: 0; transition: transform 700ms var(--ease); }
 
-/* Abbildungen */
-.ph{position:relative;overflow:hidden;background:#d3cdc2}
-.ph img{width:100%}
-html.js .wipe .ph::after{content:"";position:absolute;inset:0;background:var(--bg);transform-origin:50% 0;transition:transform 1.1s var(--ease-io)}
-html.js .wipe.in .ph::after{transform:scaleY(0)}
-figcaption{font-size:.84rem;line-height:1.5;color:var(--ink-2);margin-top:12px;max-width:42em}
-figcaption b{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-right:.7em}
+/* Team: nur Typografie */
+.team { padding-block: 0 clamp(96px, 16vh, 180px); }
+.team h2 { margin-bottom: 48px; }
+.mem { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px clamp(32px, 6vw, 96px); padding: 40px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.mem:last-child { border-bottom: 1px solid var(--line); }
+.mem h3 { font-size: clamp(2.6rem, 5.6vw, 5.2rem); letter-spacing: -.04em; line-height: 1; }
+.mem .role { font-weight: 500; margin: 0 0 10px; }
+.mem p { max-width: 48ch; }
+.mem-foot { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; }
+.mem-next { margin: 0 !important; font-size: .98rem; color: var(--muted); }
+@media (max-width: 760px) { .mem { grid-template-columns: 1fr; } }
 
-/* Editorial */
-.body{margin-top:40px;hyphens:auto;-webkit-hyphens:auto}
-.body p+p{text-indent:1.4em}
-.dropcap::first-letter{float:left;font:900 5.6em/.74 var(--serif);color:var(--blue);margin:.07em .09em 0 -.02em}
-@media(min-width:1200px){.cols{columns:2;column-gap:38px;column-rule:1px solid var(--rule);font-size:1rem}}
-#editorial .page+.page{margin-top:56px}
-.pull{margin-top:52px;padding-top:30px;border-top:3px solid var(--ink);font:italic 400 clamp(1.9rem,3.3vw,2.9rem)/1.12 var(--serif);letter-spacing:-.01em;text-wrap:balance}
-.pull p::before{content:"„";color:var(--blue)}.pull p::after{content:"“";color:var(--blue)}
-.sign{margin-top:30px;font:600 .7rem/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
-.sign span{display:block;font:italic 400 2.6rem/1 var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--ink);margin-bottom:8px}
-@media(min-width:1024px){#editorial .page+.page{margin-top:0;padding-top:12px}}
-
-/* Kollektion */
-.looks{list-style:none;margin:48px 0 0;padding:0;border-bottom:1px solid var(--ink)}
-.look{display:grid;grid-template-columns:2.6rem 1fr auto;grid-template-areas:"no h pr" ". ds ds" ". cr cr" ". bk bk";column-gap:14px;row-gap:8px;padding:24px 0 20px;border-top:1px solid var(--ink)}
-.look:first-child{border-top-width:3px}
-.no{grid-area:no;font:italic 400 1.7rem/1 var(--serif);color:var(--blue);padding-top:.1em}
-.look h3{grid-area:h;font:600 clamp(1.4rem,2.1vw,1.85rem)/1.1 var(--serif);letter-spacing:-.01em}
-.pr{grid-area:pr;font:400 clamp(1.35rem,2vw,1.75rem)/1.1 var(--serif);white-space:nowrap;text-align:right}
-.ds{grid-area:ds;color:var(--ink-2);max-width:34em}
-.cr{grid-area:cr;font:500 .7rem/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.bk{grid-area:bk;justify-self:start;display:inline-flex;align-items:center;gap:.5em;min-height:44px;font:600 .76rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);text-decoration:none}
-.bk span[aria-hidden]{transition:transform .25s var(--ease)}
-@media(hover:hover) and (pointer:fine){.bk:hover span[aria-hidden]{transform:translateX(5px)}.bk:hover{text-decoration:underline;text-underline-offset:4px}}
-@media(min-width:600px){.look{grid-template-columns:3.4rem 1fr auto;grid-template-areas:"no h pr" ". ds ds" ". cr bk"}.bk{justify-self:end}.cr{align-self:center}.no{font-size:2rem}}
-.pattern{margin:64px auto 0;max-width:440px}
-.pattern svg{display:block;width:100%;height:auto;overflow:visible}
-.pattern .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.pattern .seam{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:6 5}
-.pattern .pony{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-dasharray:3 4}
-.pattern text{font:600 9.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;fill:var(--ink)}
-.pattern text.blue{fill:var(--blue)}
-.pattern text.face{font:italic 400 40px var(--serif);letter-spacing:0;text-transform:none;fill:var(--ink-2)}
-.pattern text.big{font-size:11px}
-.pattern use{color:var(--ink)}
-html.js .pattern .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s var(--ease-io)}
-html.js .pattern.in .draw{stroke-dashoffset:0}
-html.js .pattern .lab{opacity:0;transition:opacity .8s ease 1.1s}
-html.js .pattern.in .lab{opacity:1}
-@media(min-width:1024px){
-  #kollektion .sheet{grid-template-areas:"head list" "pat list" "folio folio";grid-template-rows:auto 1fr auto}
-  #kollektion header{grid-area:head}.looks{grid-area:list;margin-top:8px}
-  .pattern{grid-area:pat;align-self:start;position:sticky;top:calc(var(--bar) + 40px);margin:72px 0 0}
+/* Preise: eine schmale Spalte in der Mitte */
+.svc { background: var(--stone); padding-block: clamp(96px, 16vh, 180px); }
+.svc-in { max-width: 880px; margin-inline: auto; }
+.svc-in > p { color: var(--ink-2); max-width: 52ch; margin: 20px 0 56px; }
+.svc-list { list-style: none; margin: 0; padding: 0; }
+.svc-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; padding: 28px 0; border-top: 1px solid rgba(20, 22, 23, .18); }
+.svc-list h3 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.15; }
+.svc-list p { color: var(--muted); margin: 8px 0 0; max-width: 50ch; }
+.svc-meta { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.svc-meta .pr { font-family: var(--serif); font-size: 1.6rem; line-height: 1; white-space: nowrap; }
+.svc-meta .min { font-size: .95rem; color: var(--muted); }
+.svc-meta .lnk { font-size: .95rem; }
+@media (max-width: 640px) {
+  .svc-list li { grid-template-columns: 1fr; }
+  .svc-meta { flex-direction: row; align-items: baseline; gap: 16px; text-align: left; flex-wrap: wrap; }
+  .svc-meta .lnk { margin-left: auto; }
 }
 
-/* Redaktion */
-.alt{--bg:var(--paper-2)}
-.spread-head{grid-column:1/-1}
-.eds{grid-column:1/-1;display:grid;gap:56px;margin-top:56px}
-.mono{position:relative;aspect-ratio:5/3;overflow:hidden;display:grid;place-items:end center;margin-bottom:24px;background:var(--ink);color:var(--paper)}
-.mono span{font:900 clamp(13rem,40vw,24rem)/.72 var(--serif);transform:translateY(16%);transition:transform .6s var(--ease)}
-.ed:nth-child(2) .mono{background:var(--blue);color:#fff}
-.ed:nth-child(3) .mono{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.mono i{position:absolute;top:14px;left:16px;font:600 .66rem/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase}
-@media(hover:hover) and (pointer:fine){.ed:hover .mono span{transform:translateY(9%)}}
-.ed h3{font:400 2.6rem/1 var(--serif);letter-spacing:-.02em}
-.role{font:600 .7rem/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-top:10px}
-.bio{margin-top:16px;max-width:30em}
-.meta{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:.95rem}
-.meta span{display:block;font:600 .66rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:3px}
-.meta b{font:600 1.15rem/1.3 var(--serif)}
-.lnk{display:inline-flex;align-items:center;gap:.5em;min-height:44px;margin-top:10px;font:600 .76rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);text-decoration:none;border-bottom:1.5px solid currentColor}
-@media(min-width:768px){
-  .eds{--g:clamp(32px,5vw,80px);grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
-  .ed{position:relative}
-  .ed+.ed::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--g) / -2);border-left:1px solid var(--rule)}
-  .mono{aspect-ratio:1}
-  .mono span{font-size:clamp(10rem,19vw,19rem)}
-}
-@media(min-width:1024px){.spread-head{display:grid;grid-template-columns:1fr 1fr;column-gap:inherit;align-items:end}.spread-head .lede{margin:0 0 6px}.spread-head .kick{grid-column:1/-1}}
-
-/* Bildstrecke */
-.dark{--bg:var(--ink);--rule:rgba(245,242,236,.22);color:var(--paper)}
-.dark .kick{color:#9aa8ff}
-.dark figcaption{color:rgba(245,242,236,.78)}
-.dark figcaption b,.dark .folio b{color:var(--paper)}
-.dark .folio{color:rgba(245,242,236,.7)}
-.dark .ph{background:#2a2826}
-.f1{margin-top:48px}
-.f2{width:80%;margin:56px 0 0 auto}
-@media(min-width:1024px){
-  #bildstrecke .sheet{grid-template-rows:auto 1fr auto}
-  .strip-head{grid-column:1;grid-row:1}
-  .f1{grid-column:1;grid-row:2;width:80%;justify-self:end;margin-top:56px}
-  .f2{grid-column:2;grid-row:1/3;width:80%;margin:0}
-  .dark.fold .sheet::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.025) 40%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.025) 60%,transparent)}
-}
-
-/* Abo-Karte */
-.fine{list-style:none;margin:32px 0 0;padding:20px 0 0;border-top:1px solid var(--rule);font-size:.9rem;color:var(--ink-2);display:grid;gap:8px;max-width:34em}
-.fine a{color:var(--ink)}
-.sum-big{display:none}
-.card{position:relative;display:grid;grid-template-rows:42px auto;margin:48px calc(8px - var(--pad)) 0;scroll-margin-top:16px}
-.stub{display:flex;justify-content:space-between;align-items:center;padding:0 16px 0 48px;background:var(--paper-2);border:1px solid rgba(18,18,18,.14);border-bottom:0;font:600 .64rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
-.stub .thx{display:none;color:var(--blue)}
-.torn .stub .t{display:none}.torn .stub .thx{display:inline}
-.perf{position:absolute;left:0;right:0;top:42px;height:0;border-top:2px dashed rgba(18,18,18,.5);z-index:2;pointer-events:none}
-.perf .cut{position:absolute;left:0;top:-4px;width:100%;height:6px;background:var(--bg);transform:scaleX(0);transform-origin:0 50%}
-.perf .sc{position:absolute;left:10px;top:-15px;width:28px;height:28px;color:var(--ink);background:var(--paper-2);transition:opacity .3s ease}
-.torn .perf .sc{opacity:0}
-.card-main{position:relative;padding:24px 14px 26px;background:var(--card);border:1px solid rgba(18,18,18,.14);border-top:0;box-shadow:0 30px 60px -36px rgba(18,18,18,.45);transition:transform .8s var(--ease)}
-.torn .card-main{transform:translateY(12px) rotate(-.8deg)}
-.card-head{display:flex;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:3px double var(--ink)}
-.card-k{font:italic 400 2.1rem/1 var(--serif);letter-spacing:-.01em}
-.card-to{font:500 .74rem/1.55 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-top:12px}
-.stamp{flex:none;width:72px;height:86px;border:1.5px dashed var(--ink);display:grid;place-items:center;align-content:center;gap:4px;text-align:center;padding:6px;transform:rotate(3deg)}
-.stamp b{font:900 2.3rem/.9 var(--serif);color:var(--blue)}
-.stamp span{font:600 .56rem/1.25 var(--sans);letter-spacing:.08em;text-transform:uppercase}
-.q{border:0;margin:0;padding:22px 0;border-bottom:1px solid var(--rule);min-width:0}
-.q legend{float:left;width:100%;display:flex;align-items:center;gap:12px;padding:0;margin-bottom:14px;font:400 1.4rem/1.2 var(--serif)}
-.q legend i{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font:600 .72rem/1 var(--sans);font-style:normal}
-.q>:not(legend){clear:both}
-.q:disabled legend{color:var(--ink-2)}
-.q:disabled legend i{background:var(--ink-2)}
-.q:disabled>:not(legend){opacity:.45}
-.hint{font-size:.9rem;color:var(--ink-2)}
-.opt,.tick,.day,.slot{position:relative}
-.opt input,.tick input,.day input,.slot input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;margin:0}
-.opt{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:14px;min-height:50px;padding:6px 0;border-top:1px dotted rgba(18,18,18,.3);cursor:pointer}
-.opt:first-child{border-top:0}
-.bx{width:22px;height:22px;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center}
-.bx svg{width:28px;height:28px;overflow:visible}
-.bx path{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .16s var(--ease),opacity 0s .16s}
-input:checked+.bx path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .22s var(--ease),opacity 0s}
-input:checked+.bx path+path{transition-delay:.14s}
-input:focus-visible+.bx,.day input:focus-visible+span,.slot input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
-.o-name{font:600 1.1rem/1.25 var(--serif)}
-.o-meta{font:500 .8rem/1.3 var(--sans);color:var(--ink-2);text-align:right}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.days .hint{grid-column:1/-1}
-.day span{display:grid;justify-items:center;align-content:center;gap:1px;min-height:60px;border:1px solid rgba(18,18,18,.24);font:600 .58rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
-.day b{font:400 1.3rem/1.05 var(--serif);letter-spacing:0}
-.day input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
-.day input:disabled+span{cursor:not-allowed;color:rgba(18,18,18,.42);border-color:rgba(18,18,18,.12);background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(18,18,18,.07) 5px 6px)}
-.day input:disabled+span b{text-decoration:line-through;text-decoration-thickness:1px}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;margin-top:12px}
-.slot span{display:grid;place-items:center;min-height:46px;border:1px solid rgba(18,18,18,.24);font:500 .95rem/1 var(--sans);font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
-.slot input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
-@media(hover:hover) and (pointer:fine){.day input:enabled:not(:checked)+span:hover,.slot input:not(:checked)+span:hover{border-color:var(--ink)}}
-.q>:not(legend){transition:opacity .3s ease}
-html.js #o-master .opt,html.js #o-day .day,html.js #o-time .slot{animation:fadeUp .4s var(--ease) backwards}
-.day span,.slot span,.bx{transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s var(--ease)}
-.day:active input:enabled+span,.slot:active span{transform:scale(.95)}
-.opt:active .bx,.tick:active .bx{transform:scale(.88)}
-form[aria-busy] .send{animation:breathe 1s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.72}}
-.done>*{animation:fadeUp .6s var(--ease) backwards}
-.done>:nth-child(2){animation-delay:.08s}.done>:nth-child(3){animation-delay:.16s}.done>:nth-child(n+4){animation-delay:.24s}
-.line{display:block;margin-top:14px}
-.line span{display:block;font:600 .66rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-.line small{font-size:inherit;font-weight:500;letter-spacing:.08em;text-transform:none}
-.line input{display:block;width:100%;min-height:44px;padding:6px 0;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;font:400 1.15rem/1.2 var(--serif)}
-.line input:focus{outline:none;border-bottom-color:var(--blue);box-shadow:0 1.5px 0 var(--blue)}
-.tick{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start;margin-top:22px;font-size:.86rem;line-height:1.5;cursor:pointer}
-.card-foot{padding-top:22px}
-.sum{font:400 1.05rem/1.45 var(--serif)}
-.sum span{display:block;font:600 .66rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
-.sum b{font-weight:600;white-space:nowrap}
-.err:not(:empty){margin-top:16px;padding:12px 14px;border-left:3px solid #b00020;background:rgba(176,0,32,.06);color:#8f001a;font-size:.92rem}
-.send{width:100%;min-height:56px;margin-top:18px;font-size:.82rem}
-.send:disabled{cursor:progress;opacity:.75}
-.done{animation:fadeUp .6s var(--ease) both}
-.done h3{font:400 clamp(2rem,3.2vw,2.6rem)/1.06 var(--serif);letter-spacing:-.02em;margin:6px 0 26px;outline:none}
-.done h3 span{font-style:italic;color:var(--blue);white-space:nowrap}
-.d-list{margin:0;border-top:3px double var(--ink)}
-.d-list div{display:grid;grid-template-columns:6.5rem 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
-.d-list dt{font:600 .66rem/1.9 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-.d-list dd{margin:0;font:400 1.08rem/1.4 var(--serif)}
-.d-note{margin-top:20px;font-size:.95rem}
-.d-note a,.fine a{white-space:nowrap}
-.d-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.d-act .btn{flex:1 1 220px}
-@media(min-width:600px){
-  .card{grid-template-columns:56px 1fr;grid-template-rows:none;margin:48px 0 0}
-  .stub{writing-mode:vertical-rl;transform:rotate(180deg);padding:28px 0 52px;border:1px solid rgba(18,18,18,.14);border-left:0}
-  .perf{left:56px;right:auto;top:0;bottom:0;height:auto;width:0;border-top:0;border-left:2px dashed rgba(18,18,18,.5)}
-  .perf .cut{left:-4px;top:0;width:6px;height:100%;transform:scaleY(0);transform-origin:50% 0}
-  .perf .sc{left:-15px;top:10px;transform:rotate(90deg)}
-  .card-main{padding:30px clamp(20px,3.2vw,44px) 34px;border-top:1px solid rgba(18,18,18,.14);border-left:0}
-  .torn .card-main{transform:translate(14px,8px) rotate(1.2deg)}
-}
-@media(min-width:1024px){
-  .card{margin-top:0}
-  .sum-big{display:block;position:sticky;top:calc(var(--bar) + 32px);margin-top:48px;padding:22px 24px;background:var(--card);border:1px solid rgba(18,18,18,.14)}
-  .sum-big .d-list div{grid-template-columns:7rem 1fr}
-  .sum-big dd.empty{color:rgba(18,18,18,.35)}
-  .card-foot .sum{display:none}
+/* Buchung */
+.book { padding-block: clamp(96px, 16vh, 180px); }
+.book-grid { max-width: 960px; margin-inline: auto; }
+.book-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px 40px; margin-bottom: 36px; }
+.book-intro p { margin: 0; max-width: 38ch; color: var(--ink-2); }
+.book-intro a { font-weight: 500; }
+.panel { background: #fff; box-shadow: 0 1px 0 var(--line), 0 30px 80px -40px rgba(20, 22, 23, .25); padding: clamp(24px, 4vw, 56px); min-height: 520px; position: relative; }
+.prog { height: 2px; background: var(--line); margin-bottom: 32px; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; transition: transform 500ms var(--ease); }
+.step { animation: stepIn 420ms var(--ease) both; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(14px); } }
+.step h3 { font-size: clamp(1.9rem, 3vw, 2.6rem); margin-bottom: 8px; outline: none; }
+.step-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; min-height: 44px; }
+.back { background: none; border: 0; padding: 0 8px 0 0; min-height: 44px; cursor: pointer; color: var(--muted); font-size: .98rem; }
+.back:hover { color: var(--ink); }
+.sum { font-size: .98rem; color: var(--ink-2); margin: 0 0 20px; }
+.opts { display: grid; gap: 8px; margin-top: 20px; }
+.opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; text-align: left; width: 100%; min-height: 64px; padding: 16px 20px; background: transparent; border: 1px solid var(--line); border-radius: 2px; cursor: pointer; transition: transform 160ms var(--ease), border-color 200ms ease, background-color 200ms ease; }
+.opt:active { transform: scale(.985); }
+.opt .on { font-weight: 500; font-size: 1.05rem; }
+.opt .om { font-size: .95rem; color: var(--muted); white-space: nowrap; }
+.opt .os { grid-column: 1 / -1; font-size: .95rem; color: var(--muted); }
+.opt[aria-pressed="true"] { border-color: var(--ink); background: var(--paper); }
+@media (hover: hover) and (pointer: fine) { .opt:hover { border-color: var(--ink); } }
+.opt:disabled { opacity: .5; cursor: not-allowed; }
+.days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin: 20px -2px 0; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.day { flex: 0 0 auto; width: 68px; min-height: 80px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: transparent; border: 1px solid var(--line); border-radius: 2px; cursor: pointer; transition: transform 160ms var(--ease), background-color 200ms ease, color 200ms ease; }
+.day:active { transform: scale(.96); }
+.day span { font-size: .85rem; color: var(--muted); }
+.day b { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1; }
+.day[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.day[aria-pressed="true"] span { color: #d6d0c8; }
+.day:disabled { opacity: .38; cursor: not-allowed; }
+.times-h { margin: 24px 0 12px; font-weight: 500; }
+.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+.time { min-height: 48px; background: transparent; border: 1px solid var(--line); border-radius: 2px; cursor: pointer; font-variant-numeric: tabular-nums; animation: stepIn 360ms var(--ease) both; animation-delay: calc(var(--i) * 22ms); transition: transform 160ms var(--ease), background-color 200ms ease, color 200ms ease; }
+.time:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .time:hover, .day:not(:disabled):hover { border-color: var(--ink); } }
+.none { color: var(--muted); margin-top: 20px; }
+.form { display: grid; gap: 18px; margin-top: 24px; max-width: 560px; }
+.field label { display: block; font-weight: 500; margin-bottom: 6px; }
+.field label span { font-weight: 400; color: var(--muted); }
+.field input, .gs textarea, .gs input[type=text], .gs select { width: 100%; min-height: 52px; padding: 12px 14px; background: #fff; border: 1px solid rgba(22, 21, 20, .28); border-radius: 2px; font-size: 1rem; }
+.field input:focus, .gs textarea:focus, .gs input[type=text]:focus, .gs select:focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
+.field input[aria-invalid="true"] { border-color: #a1271b; }
+.check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-size: .98rem; color: var(--ink-2); cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ink); }
+.err { color: #a1271b; font-weight: 500; margin: 0; min-height: 1.4em; }
+.btn.busy { pointer-events: none; }
+.btn.busy::after { content: ''; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 700ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.done { padding-top: 8px; }
+.done .when { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.02; margin: 20px 0 0; }
+.done .cut { height: 1px; background: var(--ink); margin: 28px 0; transform-origin: 0 50%; animation: cut 1100ms var(--ease-io) 200ms both; }
+@keyframes cut { from { transform: scaleX(0); } }
+.done .what { font-size: 1.08rem; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+@media (max-width: 860px) {
+  .panel { margin-inline: calc(var(--pad) * -1); min-height: 0; }
 }
 
-/* Rückseite */
-.back{--bg:var(--blue);--rule:rgba(255,255,255,.32);color:#fff}
-.back .kick{color:#fff}
-.back .folio{color:rgba(255,255,255,.85)}.back .folio b{color:#fff}
-.addr-h{font:400 clamp(3rem,6.2vw,5.8rem)/.92 var(--serif);letter-spacing:-.035em}
-.addr-h span,.addr-h em{display:block}
-.addr-h span{white-space:nowrap}
-.back-txt{max-width:30em;margin-top:30px;font-size:1.06rem}
-.tel{display:inline-block;margin-top:26px;font:400 clamp(1.8rem,3.4vw,2.6rem)/1.15 var(--serif);text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.6);padding:4px 0}
-.back .btn{margin-top:28px}
-.back .page+.page{margin-top:64px}
-.back h3.kick{margin-bottom:6px}
-.hours{width:100%;border-collapse:collapse}
-.hours th,.hours td{padding:13px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}
-.hours th{font:400 1.25rem/1.2 var(--serif)}
-.hours td{text-align:right;font-variant-numeric:tabular-nums}
-.hours .is-today th,.hours .is-today td{font-weight:600}
-.hours .is-today th::after{content:"heute";margin-left:12px;padding:3px 7px;background:#fff;color:var(--blue);font:600 .6rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;vertical-align:middle}
-.now-line{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:500}
-.back .dot{border-color:#fff}.back.is-open .dot,.is-open .back .dot{background:#fff}
-.preview{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-top:clamp(72px,9vw,128px);padding-top:30px;border-top:3px double rgba(255,255,255,.75)}
-.pv{font:400 clamp(2.1rem,5vw,4.4rem)/1 var(--serif);letter-spacing:-.025em;max-width:13em;text-wrap:balance}
-.pv em{font-style:italic}
-.preview .btn{margin:0}
-@media(min-width:1024px){.back .page+.page{margin-top:0;padding-top:8px}}
+/* Gutschein */
+.gs-sec { padding-block: clamp(96px, 16vh, 180px); }
+.gs-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: 'stage head' 'stage form'; gap: 0 clamp(40px, 7vw, 120px); align-items: center; }
+.gs-head { grid-area: head; align-self: end; } .gs { grid-area: form; align-self: start; } .gs-stage { grid-area: stage; align-self: start; position: sticky; top: calc(var(--nav) + 32px); }
+@media (max-width: 860px) { .gs-stage { position: static; } }
+.gs-stage { background: var(--stone); display: grid; place-items: center; padding: clamp(40px, 6vw, 96px) clamp(24px, 4vw, 64px); min-height: 640px; }
+.tag-wrap { filter: drop-shadow(0 30px 40px rgba(22, 21, 20, .14)); width: min(100%, 380px); transform: rotate(-2deg); }
+.tag { background: #fbfaf7; padding: 84px 36px 32px; clip-path: polygon(18% 0, 82% 0, 100% 10%, 100% 100%, 0 100%, 0 10%); position: relative; min-height: 500px; display: flex; flex-direction: column; }
+.tag::before { content: ''; position: absolute; top: 30px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--stone); box-shadow: inset 0 0 0 3px #d2cbc0; }
+.tag .brand { font-family: var(--serif); font-size: 1.35rem; text-align: center; margin: 0 0 28px; }
+.tag .amt { font-family: var(--serif); font-size: clamp(3rem, 6vw, 4.4rem); line-height: 1; text-align: center; margin: 0; overflow-wrap: anywhere; }
+.tag .amt.sm { font-size: clamp(2rem, 3.4vw, 2.6rem); }
+.tag .sub { text-align: center; color: var(--muted); font-size: .95rem; margin: 10px 0 28px; }
+.tag .for { font-family: var(--serif); font-size: 1.6rem; margin: 0; }
+.tag .msg { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; color: var(--ink-2); margin: 8px 0 0; overflow-wrap: anywhere; }
+.tag .from { margin: 12px 0 0; color: var(--muted); font-size: .95rem; }
+.tag .tfoot { margin-top: auto; padding-top: 24px; font-size: .85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+.gs { display: grid; gap: 22px; max-width: 540px; }
+.gs fieldset { border: 0; margin: 0; padding: 0; }
+.gs legend { font-weight: 500; margin-bottom: 10px; padding: 0; }
+.amts { display: flex; gap: 8px; flex-wrap: wrap; }
+.amts label { position: relative; }
+.amts input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.amts span { display: grid; place-items: center; min-width: 84px; min-height: 52px; padding: 0 16px; border: 1px solid rgba(22, 21, 20, .28); border-radius: 2px; font-family: var(--serif); font-size: 1.45rem; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease); }
+.amts input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.amts input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+.amts label:active span { transform: scale(.96); }
+.gs .lbl { display: block; font-weight: 500; margin-bottom: 6px; }
+.gs textarea { min-height: 96px; resize: vertical; }
+.gs-ok { background: var(--ink); color: var(--paper); padding: 20px 22px; margin: 0; animation: stepIn 420ms var(--ease) both; }
+@media (max-width: 860px) {
+  .gs-grid { grid-template-columns: 1fr; grid-template-areas: 'head' 'stage' 'form'; }
+  .gs-stage { min-height: 0; margin: 0 calc(var(--pad) * -1) 36px; }
+}
 
-.foot{background:var(--ink);color:var(--paper);padding:36px var(--pad) 44px}
-.foot-in{max-width:1360px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px;font-size:.84rem}
-.foot .mark{display:block;margin:0;padding:0}
-.foot a:not(.mark){display:inline-flex;align-items:center;min-height:44px}
+/* Fragen & Anfahrt */
+.close { padding-block: clamp(96px, 16vh, 180px); border-top: 1px solid var(--line); }
+.close-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px clamp(40px, 7vw, 120px); align-items: start; }
+.faq h2, .visit h2 { margin-bottom: 32px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 20px 0; min-height: 64px; font-family: var(--serif); font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.25; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: 0 0 14px; height: 14px; background: linear-gradient(var(--ink), var(--ink)) center / 14px 1.5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1.5px 14px no-repeat; transition: transform 300ms var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0; padding: 0 48px 24px 0; color: var(--ink-2); max-width: 60ch; }
+.faq details[open] p { animation: stepIn 360ms var(--ease) both; }
+.visit { position: sticky; top: calc(var(--nav) + 32px); }
+.visit .addr { font-family: var(--serif); font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.2; margin: 0 0 28px; }
+.visit h3 { font-family: var(--sans); font-weight: 600; font-size: 1rem; margin: 24px 0 6px; }
+.hours { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 24px; }
+.hours dt { color: var(--muted); }
+.hours dd { margin: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .close-grid { grid-template-columns: 1fr; } .visit { position: static; } }
+.foot { padding-block: 28px calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
 
-/* Inhalt-Dialog */
-.dlg{margin:0 0 0 auto;padding:0;border:0;width:min(100%,620px);max-width:none;height:100%;max-height:none;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
-.dlg::backdrop{background:rgba(18,18,18,.5)}
-.dlg[open]{animation:dlgIn .32s var(--ease)}
-.dlg[open]::backdrop{animation:fade .32s ease}
-@keyframes dlgIn{from{opacity:0;transform:translateX(28px)}}
-@keyframes fade{from{opacity:0}}
-.dlg-in{min-height:100%;display:flex;flex-direction:column;padding:12px var(--pad) 32px}
-.dlg-top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;margin-bottom:28px}
-.dlg-top .kick{margin:0}
-.x{flex:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:transparent;font:600 .74rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.dlg .btn{margin-top:28px;align-self:flex-start}
+/* Dialoge */
+dialog { border: 0; padding: 0; background: var(--paper); color: var(--ink); max-width: min(560px, calc(100vw - 24px)); width: 100%; max-height: calc(100dvh - 48px); }
+dialog::backdrop { background: rgba(22, 21, 20, .55); }
+dialog[open] { animation: dlgIn 320ms var(--ease) both; }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.dlg { padding: clamp(24px, 4vw, 40px); }
+.dlg-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.dlg-top h2 { font-size: 2.2rem; }
+.x { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 1.6rem; line-height: 1; border-radius: 50%; }
+.x:hover { background: var(--stone); }
+.mine-ul { list-style: none; margin: 0; padding: 0; }
+.mine-ul li { padding: 20px 0; border-top: 1px solid var(--line); }
+.mi-d { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; margin: 0 0 4px; }
+.mi-a, .mi-c { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-top: 10px; }
+.mi-c p { margin: 0; width: 100%; font-weight: 500; }
+.mi-c .btn { min-height: 44px; padding: 0 18px; }
+.mine-msg { background: var(--stone); padding: 12px 16px; }
+.lb { max-width: 100vw; max-height: 100dvh; width: 100vw; height: 100dvh; background: #100f0e; color: #ece8e1; }
+.lb[open] { display: grid; place-items: center; }
+.lb-box { width: min(88vw, calc(80dvh * var(--ar, .667))); }
+.lb-box img { user-select: none; -webkit-user-drag: none; }
+.lb-ctl { position: absolute; display: flex; gap: 8px; }
+.lb .x { color: #ece8e1; top: 16px; right: 16px; position: absolute; }
+.lb .x:hover, .lb-nav:hover { background: rgba(255, 255, 255, .1); }
+.lb-nav { position: absolute; top: 50%; translate: 0 -50%; width: 56px; height: 56px; border: 0; border-radius: 50%; background: none; color: #ece8e1; font-size: 1.6rem; cursor: pointer; }
+.lb-prev { left: 12px; } .lb-next { right: 12px; }
+.lb-count { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; font-size: .9rem; color: #b3aca4; margin: 0; }
+@media (max-width: 600px) { .lb-nav { top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); translate: none; } }
 
-@view-transition{navigation:auto}
-img[src="img/hero.webp"]{view-transition-name:hero}
-::view-transition-group(hero){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  html.js .rv,html.js .rv .ln>span{opacity:1;transform:none}
-  .cover::after{display:none}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+/* Mobile Leiste */
+.mbar { display: none; }
+@media (max-width: 767px) {
+  .mbar { display: grid; grid-template-columns: 1fr auto; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); box-shadow: 0 -1px 0 var(--line); transition: transform 320ms var(--ease); }
+  .mbar.off { transform: translateY(110%); }
+  .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* Auftritt & Reveals */
+@keyframes up { from { transform: translateY(105%); } }
+@keyframes fade { from { opacity: 0; transform: translateY(12px); } }
+@keyframes settle { from { transform: scale(1.06); } }
+html.js .hero h1 .l > span { animation: up 1000ms var(--ease) both; }
+html.js .hero h1 .l:nth-child(2) > span { animation-delay: 90ms; }
+html.js .hero h1 .l:nth-child(3) > span { animation-delay: 180ms; }
+html.js .hero-lead, html.js .hero-acts, html.js .soon-in { animation: fade 800ms var(--ease) both; }
+html.js .hero-lead { animation-delay: 380ms; }
+html.js .hero-acts { animation-delay: 480ms; }
+html.js .soon-in { animation-delay: 620ms; }
+html.js .hero-img img { animation: settle 1600ms var(--ease) both; }
+html.js .rv { opacity: 0; transform: translateY(28px); transition: opacity 900ms var(--ease), transform 900ms var(--ease); transition-delay: var(--d, 0ms); }
+html.js .rv.in { opacity: 1; transform: none; }
+html.js .ph { clip-path: inset(12% 0 0 0); transition: clip-path 1200ms var(--ease-io); }
+html.js .ph img { transform: scale(1.12); transition: transform 1600ms var(--ease); }
+html.js .ph.in { clip-path: inset(0); }
+html.js .ph.in img { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  html.js .rv, html.js .ph, html.js .ph img { opacity: 1; transform: none; clip-path: none; }
 }
 </style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Schnittmuster – zum Seitenanfang">Schnittmuster</a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="nav-links">
+        <li><a href="#lookbook">Lookbook</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#leistungen">Preise</a></li>
+        <li><a href="#besuch">Anfahrt</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="mine-btn" id="mineBtn" aria-haspopup="dialog">Mein Termin<span id="mineN"></span></button>
+    <a class="btn" href="#buchen">Termin</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <h1 id="h1"><span class="l"><span>Ein guter Schnitt</span></span><span class="l"><span>sitzt auch am</span></span><span class="l"><span>dritten Tag.</span></span></h1>
+    <div class="hero-img">
+      <img src="img/hero.webp" alt="Frau mit dunklem, kinnlangem Bob und weichem Pony im schwarzen Rollkragenpullover" width="1024" height="1536" fetchpriority="high">
+    </div>
+    <div class="hero-foot">
+      <p class="hero-lead">Schnittmuster ist ein kleiner Salon am Weinmarkt in Nürnberg. Wir schneiden, färben und stecken hoch – mit Zeit für die Beratung und einem Blick dafür, wie Sie Ihr Haar im Alltag tragen.</p>
+      <div class="hero-acts">
+        <a class="btn" href="#buchen">Termin buchen</a>
+        <a class="lnk" href="#leistungen">Preise ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="soon" id="soonBox" aria-labelledby="soonH" hidden>
+    <div class="wrap soon-in">
+      <h2 class="soon-h" id="soonH">Als Nächstes frei</h2>
+      <ul id="soon"></ul>
+    </div>
+  </section>
+
+  <section class="seq" id="lookbook" aria-labelledby="h-seq">
+    <div class="wrap seq-grid">
+      <button type="button" class="tile s1 rv ph" data-lb><span class="crop" data-crop="0 4 100 80 p"><span><img src="img/work-1.webp" alt="Schwarz-Weiß-Porträt im Profil: kurzes, glatt nach hinten gestyltes Haar im Wet Look" width="1024" height="1536" loading="lazy"></span></span></button>
+      <div class="s1-txt">
+        <h2 id="h-seq" class="rv">Erst Maß nehmen, dann schneiden.</h2>
+        <p class="rv" style="--d:80ms">Unser Name ist unser Arbeitsprinzip. Bevor die Schere ansetzt, schauen wir, wie Ihr Haar wächst, wie es fällt und wie viel Zeit Sie morgens dafür haben wollen.</p>
+        <p class="rv" style="--d:140ms">Daraus entsteht ein Schnitt, der zu Ihnen passt – nicht zu einem Foto aus dem Internet.</p>
+      </div>
+      <button type="button" class="tile s2 rv ph" data-lb><span class="crop" data-crop="0 0 100 100 l"><span><img src="img/interior.webp" alt="Das helle Studio mit Bogenfenstern, schwarzen Stühlen vor hohen Spiegeln und einer Kleiderstange" width="1536" height="1024" loading="lazy"></span></span></button>
+      <button type="button" class="tile s3 rv ph" data-lb><span class="crop" data-crop="20 37 60 32 p"><span><img src="./img/hero.webp" alt="Nahaufnahme: weicher Pony und Bob, der knapp über dem Kinn endet" width="1024" height="1536" loading="lazy"></span></span></button>
+      <button type="button" class="tile s4 rv ph" data-lb style="--d:80ms"><span class="crop" data-crop="0 0 100 86 p"><span><img src="img/work-2.webp" alt="Hände schneiden mit langer Schere die Spitzen eines glatten Bobs" width="1024" height="1536" loading="lazy"></span></span></button>
+      <button type="button" class="tile s5 rv ph" data-lb><span class="crop" data-crop="0 33 72 34 p"><span><img src="img/work-2.webp" alt="Detail: Kamm und Schere an der geraden Kante eines Bobs" width="1024" height="1536" loading="lazy"></span></span></button>
+      <button type="button" class="tile s6 rv ph" data-lb style="--d:80ms"><span class="crop" data-crop="61 6 21 44 l"><span><img src="img/interior.webp" alt="Bogenfenster des Studios mit Blick auf die Altstadt" width="1536" height="1024" loading="lazy"></span></span></button>
+    </div>
+  </section>
+
+  <section class="team" id="team" aria-labelledby="h-team">
+    <div class="wrap">
+      <h2 id="h-team" class="rv">Drei Plätze, drei Handschriften</h2>
+      <div id="teamList"></div>
+    </div>
+  </section>
+
+  <section class="svc" id="leistungen" aria-labelledby="h-svc">
+    <div class="wrap">
+      <div class="svc-in">
+        <h2 id="h-svc" class="rv">Preise</h2>
+        <p class="rv" style="--d:80ms">Waschen und Föhnen sind bei jedem Schnitt dabei. Bei Farbe und Hochsteckfrisuren hängt der Preis von Länge und Aufwand ab – wir nennen ihn vorher.</p>
+        <ul class="svc-list" id="svcList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="buchen" aria-labelledby="h-book">
+    <div class="wrap">
+      <div class="book-grid">
+        <div class="book-intro">
+          <h2 id="h-book">Termin buchen</h2>
+          <p>In einer Minute erledigt. Lieber persönlich? <a href="tel:+499110009890">0911 000 98 90</a></p>
+        </div>
+        <div class="panel" id="bk" aria-live="polite">
+          <noscript><p>Die Online-Buchung braucht JavaScript. Rufen Sie uns gern an: 0911 000 98 90.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-sec" id="gutschein" aria-labelledby="h-gs">
+    <div class="wrap gs-grid">
+      <div class="gs-stage" aria-hidden="true">
+        <div class="tag-wrap">
+          <div class="tag">
+            <p class="brand">Schnittmuster</p>
+            <p class="amt" id="vAmt">50 €</p>
+            <p class="sub" id="vSub">Gutschein</p>
+            <p class="for" id="vFor">Für jemanden Besonderen</p>
+            <p class="msg" id="vMsg">Ein paar Worte von Ihnen.</p>
+            <p class="from" id="vFrom"></p>
+            <p class="tfoot"><span>Weinmarkt 6, Nürnberg</span><span>3 Jahre gültig</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="gs-head">
+        <h2 id="h-gs" class="rv">Einen Termin verschenken</h2>
+        <p class="rv" style="--d:80ms;margin:24px 0 36px;max-width:44ch;color:var(--ink-2)">Betrag oder Leistung wählen, ein paar Worte dazu – wir legen den Gutschein zurück. Abholen und bezahlen Sie ihn im Salon.</p>
+      </div>
+        <form class="gs" id="gs" novalidate>
+          <fieldset>
+            <legend>Betrag</legend>
+            <div class="amts">
+              <label><input type="radio" name="amt" value="30"><span>30 €</span></label>
+              <label><input type="radio" name="amt" value="50" checked><span>50 €</span></label>
+              <label><input type="radio" name="amt" value="80"><span>80 €</span></label>
+            </div>
+          </fieldset>
+          <div><label class="lbl" for="gsSvc">Oder eine Leistung</label><select id="gsSvc" name="svc"><option value="">Keine – Betrag gilt</option></select></div>
+          <div><label class="lbl" for="gsFor">Für</label><input type="text" id="gsFor" name="for" maxlength="40" autocomplete="off" aria-describedby="gsErr"></div>
+          <div><label class="lbl" for="gsFrom">Von</label><input type="text" id="gsFrom" name="from" maxlength="40" autocomplete="name"></div>
+          <div><label class="lbl" for="gsMsg">Widmung <span class="muted">(kurz)</span></label><textarea id="gsMsg" name="msg" maxlength="120"></textarea></div>
+          <p class="err" id="gsErr" role="alert"></p>
+          <div><button class="btn" type="submit">Gutschein reservieren</button></div>
+          <div id="gsOk" aria-live="polite"></div>
+        </form>
+    </div>
+  </section>
+
+
+  <section class="close" aria-label="Fragen und Anfahrt">
+    <div class="wrap close-grid">
+      <div class="faq" id="fragen">
+        <h2 class="rv">Gut zu wissen</h2>
+        <details><summary>Kann ich mit Karte zahlen?</summary><p>Ja, mit EC-Karte, Kreditkarte, Apple Pay und Google Pay. Bar geht natürlich auch.</p></details>
+        <details><summary>Was ist, wenn ich mich verspäte?</summary><p>Rufen Sie kurz an. Bis zehn Minuten fangen wir ganz normal an. Wird es später, suchen wir lieber gemeinsam einen neuen Termin, statt Ihren Schnitt abzukürzen.</p></details>
+        <details><summary>Wie sage ich einen Termin ab?</summary><p>Über „Mein Termin“ oben auf dieser Seite oder per Telefon. Bitte möglichst bis 24 Stunden vorher, damit jemand anderes den Platz bekommt.</p></details>
+        <details><summary>Schneiden Sie auch Kinder?</summary><p>Gern. Buchen Sie einfach einen Herren- oder Damenschnitt; den Preis passen wir im Salon an Länge und Aufwand an.</p></details>
+        <details><summary>Wie komme ich hin, wo kann ich parken?</summary><p>Der Weinmarkt liegt in der Sebalder Altstadt. Mit der U1 bis Lorenzkirche, von dort sind es rund acht Minuten zu Fuß über die Pegnitz. Parkhäuser gibt es in der Altstadt mehrere, entspannter ist es mit Bahn oder Rad.</p></details>
+        <details><summary>Ist der Salon barrierefrei?</summary><p>Der Eingang ist ebenerdig und breit genug für einen Rollstuhl, das Waschbecken lässt sich in der Höhe verstellen. Sagen Sie uns bei der Buchung gern Bescheid, dann richten wir den Platz vorher ein.</p></details>
+        <details><summary>Ist Waschen im Preis enthalten?</summary><p>Ja. Waschen und Föhnen gehören zu jedem Schnitt, zur Farbe und zur Hochsteckfrisur. Nur beim Pony nachschneiden lassen wir das Waschen weg, damit es schnell geht.</p></details>
+      </div>
+      <div class="visit" id="besuch">
+        <h2 class="rv">Anfahrt</h2>
+        <p class="addr">Weinmarkt 6<br>90403 Nürnberg</p>
+        <p style="margin:0">U1 bis Lorenzkirche, dann acht Minuten zu Fuß über die Pegnitz.<br><a class="lnk" href="https://www.openstreetmap.org/search?query=Weinmarkt%206%2C%20N%C3%BCrnberg" target="_blank" rel="noopener">Route planen</a></p>
+        <h3>Öffnungszeiten</h3>
+        <dl class="hours"><dt>Di – Fr</dt><dd>9:30 – 19:00 Uhr</dd><dt>Samstag</dt><dd>9:00 – 15:00 Uhr</dd><dt>So, Mo</dt><dd>geschlossen</dd></dl>
+        <h3>Telefon</h3>
+        <p><a class="lnk" href="tel:+499110009890">0911 000 98 90</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Schnittmuster · Weinmarkt 6, 90403 Nürnberg</span>
+    <span>Demo-Konzept – Salon, Personen und Adresse sind frei erfunden.</span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn" href="#buchen">Termin buchen</a>
+  <a class="btn ghost" href="tel:+499110009890">Anrufen</a>
+</div>
+
+<dialog id="mine" aria-labelledby="mineH">
+  <div class="dlg">
+    <div class="dlg-top"><h2 id="mineH">Ihre Termine</h2><button type="button" class="x" data-close aria-label="Schließen">×</button></div>
+    <div id="mineList"></div>
+  </div>
+</dialog>
+
+<dialog id="lb" class="lb" aria-label="Fotos ansehen">
+  <div class="lb-box"><span class="crop" id="lbBox"><span><img src="img/work-1.webp" alt=""></span></span></div>
+  <button type="button" class="lb-nav lb-prev" data-step="-1" aria-label="Vorheriges Foto">←</button>
+  <button type="button" class="lb-nav lb-next" data-step="1" aria-label="Nächstes Foto">→</button>
+  <button type="button" class="x" data-close aria-label="Schließen">×</button>
+  <p class="lb-count" id="lbN"></p>
+</dialog>
 
 <script id="salon-data" type="application/json">
 { "name": "Schnittmuster", "address": "Weinmarkt 6, 90403 Nürnberg", "phone": "0911 000 98 90", "du": false,
   "hours": [null, null, ["09:30","19:00"], ["09:30","19:00"], ["09:30","19:00"], ["09:30","19:00"], ["09:00","15:00"]],
   "step": 30, "daysAhead": 21,
   "services": [
-    { "id": "signature", "name": "Signature-Schnitt (Beratung, Schnitt, Styling)", "min": 60, "price": 72,
-      "desc": "Beratung, Schnitt, Styling – das ganze Programm. Erst reden wir, dann schneiden wir, und zum Schluss zeigen wir Ihnen, wie Sie es zu Hause nachstylen." },
+    { "id": "signature", "name": "Signature-Schnitt", "min": 60, "price": 72,
+      "desc": "Unser ausführlichster Termin: Beratung, Schnitt und Styling. Zum Schluss zeigen wir Ihnen, wie Sie es zu Hause selbst hinbekommen." },
     { "id": "damen", "name": "Damen Schnitt & Föhnen", "min": 60, "price": 58,
-      "desc": "Schnitt und Föhnen für alle, die schon wissen, was sie wollen – oder es mit uns zusammen herausfinden." },
+      "desc": "Für alle, die schon wissen, was sie wollen – oder es gemeinsam mit uns herausfinden." },
     { "id": "herren", "name": "Herrenschnitt", "min": 30, "price": 36,
-      "desc": "Kurz, präzise, ohne Umwege. Saubere Konturen, frischer Nacken, nach einer halben Stunde wieder draußen." },
+      "desc": "Klare Konturen, sauberer Nacken. Nach einer halben Stunde sind Sie wieder draußen." },
     { "id": "pony", "name": "Pony nachschneiden", "min": 30, "price": 15,
-      "desc": "Der Pony wächst schneller als die Geduld. Kurz vorbeikommen, nachschneiden lassen, wieder freie Sicht." },
+      "desc": "Zwischen zwei Terminen kurz vorbeikommen, nachschneiden lassen, wieder freie Sicht." },
     { "id": "hoch", "name": "Hochsteckfrisur", "min": 60, "price": 69, "from": true,
-      "desc": "Für Hochzeit, Premiere oder Abiball. Wir stecken so, dass es den ganzen Abend hält. Der Preis richtet sich nach Länge und Aufwand." },
+      "desc": "Für Hochzeit, Premiere oder Abiball. Wir stecken so, dass es bis nach Mitternacht hält." },
     { "id": "colour", "name": "Colour & Glossing", "min": 90, "price": 85, "from": true,
-      "desc": "Farbe mit Tiefe, dazu ein Glossing, das glänzt wie frisch lackiert. Der Preis richtet sich nach Länge und Aufwand." }
+      "desc": "Farbe mit Tiefe und ein Glossing für Glanz. Ton und Pflege besprechen wir vorher in Ruhe." }
   ],
   "masters": [
     { "id": "katharina", "name": "Katharina", "role": "Creative Director", "services": ["signature", "damen", "hoch", "colour", "pony"],
-      "bio": "Führt im Studio Regie. Vom ersten Beratungsgespräch bis zum Glossing landen die meisten Ressorts bei ihr." },
+      "bio": "Leitet das Studio. Ihre Stärke ist das erste Gespräch: Sie hört zu, bevor sie einen Vorschlag macht – und färbt am liebsten selbst." },
     { "id": "paula", "name": "Paula", "role": "Stylistin", "services": ["damen", "hoch", "pony", "herren"],
       "bio": "Föhnen, Hochstecken, Herrenschnitt: Paula macht Alltägliches festlich und Festliches alltagstauglich." },
     { "id": "noah", "name": "Noah", "role": "Stylist", "services": ["signature", "herren", "colour", "pony"],
       "bio": "Signature, Colour und präzise Herrenschnitte. Noah denkt in Linien und erklärt Ihnen, warum die Kante genau dort sitzt." }
   ] }
 </script>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></g></symbol></svg>
-
-<header class="bar">
-  <a class="skip" href="#editorial">Zum Inhalt springen</a>
-  <a class="mark" href="#top">Schnittmuster</a>
-  <p class="run" aria-hidden="true"><b id="folio">S. 01</b><span id="run">Titelseite</span></p>
-  <button class="tocb" type="button" aria-haspopup="dialog" aria-controls="dlg">Inhalt</button>
-  <a class="btn" href="#buchen">Termin<span class="sr"> buchen</span></a>
-</header>
-
-<main id="top">
-<section class="opening" data-page="01" aria-label="Titelseite und Inhalt">
-  <div class="cover">
-    <img src="img/hero.webp" width="1024" height="1536" fetchpriority="high" alt="Porträt einer Frau mit scharf geschnittenem Bob und Curtain Bangs im schwarzen Rollkragenpullover vor hellgrauem Studiohintergrund">
-    <p class="cv-top" style="--d:0"><span>Ausgabe 12 · Winter 2026</span><span>Weinmarkt 6 · Nürnberg</span></p>
-    <h1 class="masthead" style="--d:1">Schnittmuster<span class="sr"> – Fashion-Salon in Nürnberg</span></h1>
-    <p class="tagline" style="--d:2">Das Magazin für Schnitt, Farbe &amp; Haltung</p>
-    <div class="cv-l" style="--d:3">
-    <a class="cl cl-main" href="#kollektion"><span class="k">Titelthema</span><br><strong>Schnitt mit Haltung</strong><br><span class="sub">Beratung, Schnitt, Styling – <b data-price="signature"></b></span></a>
-    <div class="cl-bl">
-      <a class="cl" href="#kollektion"><strong>Glanz wie frisch lackiert</strong><br><span class="sub">Colour &amp; Glossing <b data-price="colour"></b></span></a>
-      <a class="cl" href="#kollektion"><strong>Hochgesteckt</strong><br><span class="sub">Für Hochzeit, Premiere, Abiball</span></a>
-    </div>
-    </div>
-    <div class="cv-r" style="--d:4">
-      <a class="sticker" href="#buchen"><em>Termin?</em><span>Seite 20 →</span></a>
-      <a class="cl cl-r" href="#kollektion"><strong>Pony-Notfall?</strong><br><span class="sub">In <b data-min="pony"></b> Minuten wieder freie Sicht: <b data-price="pony"></b></span></a>
-      <div class="barcode" aria-hidden="true"><span>Preis <b id="minprice"></b></span><svg id="bars" preserveAspectRatio="none"></svg><span class="digits">4 190312 012009</span></div>
-    </div>
-  </div>
-
-  <nav class="toc-page" aria-labelledby="toc-h">
-    <p class="kick">In dieser Ausgabe</p>
-    <h2 class="toc-h" id="toc-h">Inhalt</h2>
-    <ol class="toc" id="toc-list">
-      <li><a href="#editorial"><span class="pg">04</span><span class="t">Editorial</span><span class="d">Lieber eine Frage zu viel als einen Zentimeter zu viel.</span></a></li>
-      <li><a href="#kollektion"><span class="pg">08</span><span class="t">Die Kollektion</span><span class="d">Sechs Leistungen, feste Preise, nichts Kleingedrucktes.</span></a></li>
-      <li><a href="#redaktion"><span class="pg">12</span><span class="t">Die Redaktion</span><span class="d">Katharina, Paula, Noah – drei Handschriften.</span></a></li>
-      <li><a href="#bildstrecke"><span class="pg">16</span><span class="t">Bildstrecke</span><span class="d">Nass gekämmt, spitz geschnitten.</span></a></li>
-      <li><a href="#buchen"><span class="pg">20</span><span class="t">Die Abo-Karte</span><span class="d">Termin buchen, ganz ohne Briefmarke.</span></a></li>
-      <li><a href="#anfahrt"><span class="pg">24</span><span class="t">Rückseite</span><span class="d">Anfahrt, Öffnungszeiten, Telefon.</span></a></li>
-    </ol>
-    <p class="today"><span class="dot" aria-hidden="true"></span><span data-now></span></p>
-    <p class="folio-num" aria-hidden="true">03</p>
-  </nav>
-</section>
-
-<section class="spread fold" id="editorial" data-page="04" aria-labelledby="ed-h">
-  <div class="sheet">
-    <div class="page rv">
-      <p class="kick">Editorial</p>
-      <h2 class="h2 long" id="ed-h">Ein guter Schnitt sieht auch am <em>vierten Tag</em> noch nach Absicht aus.</h2>
-      <div class="body cols">
-        <p class="dropcap">Wir lesen Haare wie Stoff. Bevor die Schere ansetzt, schauen wir, wie sie fallen, wohin der Wirbel will und wie viel Zeit Sie morgens wirklich vor dem Spiegel haben – nicht die, die Sie gern hätten. Daraus entsteht ein Schnittmuster: ein Plan, der zu Ihrem Gesicht, Ihrem Alltag und Ihrer Garderobe passt.</p>
-        <p>Das klingt nach Haute Couture, ist aber Maßarbeit für jeden Tag. Am Weinmarkt arbeiten wir zu dritt, und wir stellen lieber eine Frage zu viel, als einen Zentimeter zu viel abzuschneiden. Das Studio ist bewusst schlicht: Spiegel, Licht, eine Kleiderstange. Mehr braucht ein Raum nicht, in dem es um Sie gehen soll.</p>
-        <p>Trends lesen wir trotzdem, jede Saison. Den Bob mit Curtain Bangs, den Wet-Look, das Glossing, nach dem Farbe aussieht wie frisch lackiert. Wir übernehmen davon, was Ihnen steht. Den Rest lassen wir im Heft.</p>
-      </div>
-    </div>
-    <div class="page">
-      <figure class="wipe">
-        <div class="ph"><img src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Der Salon: weißes Loft mit schwarzen Stahlspiegeln, Kleiderstange, angelehnten Modefotografien und Softbox-Licht"></div>
-        <figcaption><b>Abb. 1</b>Das Studio am Weinmarkt. Die Kleiderstange ist für Ihren Mantel, nicht für die Kollektion.</figcaption>
-      </figure>
-      <blockquote class="pull rv"><p>Lieber eine Frage zu viel als einen Zentimeter zu viel.</p></blockquote>
-      <p class="sign rv"><span>Katharina</span>Creative Director</p>
-    </div>
-    <div class="folio" aria-hidden="true"><span><b>04</b>Schnittmuster<span class="hs"> · Editorial</span></span><span>Ausgabe 12<span class="hs"> · Winter 2026</span><b>05</b></span></div>
-  </div>
-</section>
-
-<section class="spread fold" id="kollektion" data-page="08" aria-labelledby="ko-h">
-  <div class="sheet">
-    <header class="rv">
-      <p class="kick">Die Kollektion · Winter 2026</p>
-      <h2 class="h2" id="ko-h">Sechs Looks.<br><em>Feste Preise.</em></h2>
-      <p class="lede">Was drinsteckt, wie lange es dauert, was es kostet und wer es macht. Steht ein „ab“ davor, hängt der Preis von Länge und Aufwand ab – das sagen wir Ihnen, bevor wir anfangen.</p>
-    </header>
-    <ol class="looks" id="looks"></ol>
-    <figure class="pattern">
-      <svg viewBox="0 0 420 470" role="img" aria-label="Zeichnung: ein Bob mit Pony als Nähschnittmuster, mit Schnittkante, Nahtlinie, Fadenlauf und Ponylinie">
-        <text class="lab big" x="210" y="22" text-anchor="middle">Teil 1 · Bob mit Pony</text>
-        <path class="ln draw" pathLength="1" d="M78 412V214C78 120 140 58 210 58S342 120 342 214V412H272V254C272 216 246 192 210 178C174 192 148 216 148 254V412Z"/>
-        <path class="seam lab" vector-effect="non-scaling-stroke" transform="translate(210 240) scale(.93) translate(-210 -240)" d="M78 412V214C78 120 140 58 210 58S342 120 342 214V412H272V254C272 216 246 192 210 178C174 192 148 216 148 254V412Z"/>
-        <path class="ln draw" pathLength="1" d="M113 268V384M106 278l7-10 7 10M106 374l7 10 7-10"/>
-        <text class="lab" transform="translate(131 326) rotate(-90)" text-anchor="middle">Fadenlauf</text>
-        <path class="ln lab" d="M66 300h18M336 300h18M210 46v18"/>
-        <path class="pony lab" d="M152 236H268"/>
-        <text class="lab blue" x="210" y="226" text-anchor="middle">Ponylinie</text>
-        <text class="lab face" x="210" y="330" text-anchor="middle">Sie</text>
-        <text class="lab" transform="translate(362 312) rotate(90)" text-anchor="middle">Schnittkante</text>
-        <use class="lab" href="#sc" x="64" y="398" width="28" height="28"/>
-        <text class="lab" x="210" y="452" text-anchor="middle">1× zuschneiden · Größe: Ihre</text>
-      </svg>
-      <figcaption><b>Abb. 2</b>Der Name ist Programm: Jeder Schnitt beginnt bei uns als Muster – angepasst an Gesicht, Wirbel und Alltag.</figcaption>
-    </figure>
-    <div class="folio" aria-hidden="true"><span><b>08</b>Schnittmuster<span class="hs"> · Die Kollektion</span></span><span>Ausgabe 12<span class="hs"> · Winter 2026</span><b>09</b></span></div>
-  </div>
-</section>
-
-<section class="spread alt" id="redaktion" data-page="12" aria-labelledby="re-h">
-  <div class="sheet">
-    <header class="spread-head rv">
-      <p class="kick">Die Redaktion</p>
-      <h2 class="h2" id="re-h">Drei Leute.<br><em>Drei Handschriften.</em></h2>
-      <p class="lede">Hier wird keine Nummer aufgerufen. Sie buchen eine Person, und die nimmt sich Zeit für Sie. Wer was macht – und wann die früheste Lücke frei ist:</p>
-    </header>
-    <div class="eds" id="eds"></div>
-    <div class="folio" aria-hidden="true"><span><b>12</b>Schnittmuster<span class="hs"> · Die Redaktion</span></span><span>Ausgabe 12<span class="hs"> · Winter 2026</span><b>13</b></span></div>
-  </div>
-</section>
-
-<section class="spread dark fold" id="bildstrecke" data-page="16" aria-labelledby="bi-h">
-  <div class="sheet">
-    <header class="strip-head rv">
-      <p class="kick">Bildstrecke</p>
-      <h2 class="h2" id="bi-h">Nass gekämmt.<br><em>Spitz geschnitten.</em></h2>
-    </header>
-    <figure class="f1 wipe" data-depth="1">
-      <div class="ph"><img src="img/work-1.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Schwarz-Weiß-Profil einer Frau mit glatt nach hinten gestyltem Wet-Look"></div>
-      <figcaption><b>Links</b>Wet-Look, streng nach hinten. Ein Abendlook, der ohne Spange auskommt und die Haltung gleich mitbringt.</figcaption>
-    </figure>
-    <figure class="f2 wipe" data-depth="-1">
-      <div class="ph"><img src="img/work-2.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Hände einer Stylistin schneiden mit einer langen Schere die Spitzen eines Bobs ein"></div>
-      <figcaption><b>Rechts</b>Point-Cutting an der Bob-Kante: Die Schere schneidet in die Spitzen statt quer. So fällt die Linie weich, statt wie mit dem Lineal gezogen.</figcaption>
-    </figure>
-    <div class="folio" aria-hidden="true"><span><b>16</b>Schnittmuster<span class="hs"> · Bildstrecke</span></span><span>Ausgabe 12<span class="hs"> · Winter 2026</span><b>17</b></span></div>
-  </div>
-</section>
-
-<section class="spread fold" id="buchen" data-page="20" aria-labelledby="ab-h">
-  <div class="sheet">
-    <div class="page abo-intro">
-      <p class="kick">Die Abo-Karte*</p>
-      <h2 class="h2 long" id="ab-h">Zum Heraus&shy;trennen.<br><em>Oder einfach ankreuzen.</em></h2>
-      <p class="lede">Früher hätten Sie diese Karte ausgeschnitten, frankiert und eingeworfen. Heute kreuzen Sie an, schicken ab – und wir halten Ihnen den Stuhl frei.</p>
-      <ul class="fine">
-        <li>* Kein Abo, keine Laufzeit, keine Kündigungsfrist. Nur ein Termin.</li>
-        <li>Bezahlt wird nicht online, sondern im Salon – nach dem Blick in den Spiegel.</li>
-        <li>Etwas dazwischengekommen? Rufen Sie kurz an: <a data-tel></a></li>
-      </ul>
-      <div class="sum-big" aria-hidden="true">
-        <p class="kick">Ihre Auswahl</p>
-        <dl class="d-list" id="sum-big"></dl>
-      </div>
-    </div>
-    <div class="page">
-      <div class="card" id="card">
-        <div class="stub" aria-hidden="true"><span class="t">Hier abtrennen</span><span class="thx">Danke!</span><span>Nr. 12/26</span></div>
-        <div class="perf" aria-hidden="true"><i class="cut"></i><svg class="sc"><use href="#sc"/></svg></div>
-        <div class="card-main">
-          <form id="form" novalidate aria-label="Termin buchen">
-            <div class="card-head">
-              <div><p class="card-k">Antwortkarte</p><p class="card-to">An Schnittmuster<br><span data-bind="address"></span></p></div>
-              <div class="stamp" aria-hidden="true"><b>S</b><span>Porto zahlt der Salon</span></div>
-            </div>
-            <fieldset class="q"><legend><i>1</i>Was darf es sein?</legend><div id="o-service"></div></fieldset>
-            <fieldset class="q"><legend><i>2</i>Bei wem?</legend><div id="o-master"></div></fieldset>
-            <fieldset class="q"><legend><i>3</i>An welchem Tag?</legend><div class="days" id="o-day"></div></fieldset>
-            <fieldset class="q"><legend><i>4</i>Um wie viel Uhr?</legend><p class="hint" id="t-status" aria-live="polite"></p><div class="times" id="o-time"></div></fieldset>
-            <fieldset class="q"><legend><i>5</i>Absender</legend>
-              <label class="line"><span>Name</span><input name="name" autocomplete="name" maxlength="80"></label>
-              <label class="line"><span>Telefon</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></label>
-              <label class="line"><span>E-Mail <small>(optional)</small></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
-              <label class="tick"><input type="checkbox" name="consent"><span class="bx"></span><span>Ich bin einverstanden, dass Schnittmuster meine Angaben speichert, um den Termin zu verwalten und mich bei Rückfragen zu erreichen.</span></label>
-            </fieldset>
-            <div class="card-foot">
-              <p class="sum" id="sum"></p>
-              <p class="err" id="err" role="alert"></p>
-              <button class="btn send" id="send" type="submit">Karte abschicken</button>
-            </div>
-          </form>
-          <div class="done" id="done" hidden>
-            <p class="kick">Bestätigt · Karten-Nr. <span id="d-no"></span></p>
-            <h3 id="d-h" tabindex="-1">Wir sehen uns am <span id="d-date"></span>.</h3>
-            <dl class="d-list">
-              <div><dt>Uhrzeit</dt><dd id="d-time"></dd></div>
-              <div><dt>Leistung</dt><dd id="d-svc"></dd></div>
-              <div><dt>Bei</dt><dd id="d-who"></dd></div>
-              <div><dt>Preis</dt><dd id="d-price"></dd></div>
-              <div><dt>Wo</dt><dd data-bind="address"></dd></div>
-            </dl>
-            <p class="d-note">Danke, <span id="d-name"></span>. Falls etwas dazwischenkommt, rufen Sie kurz an: <a data-tel></a>.</p>
-            <div class="d-act"><a class="btn" id="d-ics" href="#" download="termin.ics">In Kalender eintragen</a><button class="btn ghost" id="again" type="button">Noch einen Termin buchen</button></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="folio" aria-hidden="true"><span><b>20</b>Schnittmuster<span class="hs"> · Die Abo-Karte</span></span><span>Ausgabe 12<span class="hs"> · Winter 2026</span><b>21</b></span></div>
-  </div>
-</section>
-
-<section class="spread back" id="anfahrt" data-page="24" aria-labelledby="an-h">
-  <div class="sheet">
-    <div class="page rv">
-      <p class="kick">Rückseite · Anfahrt</p>
-      <h2 class="addr-h" id="an-h"><span data-bind="street"></span><em data-bind="city"></em></h2>
-      <p class="back-txt">Mitten in der Altstadt, ein paar Schritte vom Hauptmarkt. Kommen Sie am besten zu Fuß – Parkplätze sind hier seltener als gute Haartage.</p>
-      <a class="tel" data-tel></a><br>
-      <a class="btn white" data-route target="_blank" rel="noopener">Route planen <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="page rv">
-      <h3 class="kick">Öffnungszeiten</h3>
-      <table class="hours"><caption class="sr">Öffnungszeiten</caption><tbody id="hours"></tbody></table>
-      <p class="now-line"><span class="dot" aria-hidden="true"></span><span data-now></span></p>
-    </div>
-    <div class="preview rv">
-      <div><p class="kick">Vorschau · Ausgabe 13</p><p class="pv">In der nächsten Ausgabe: <em>Sie.</em> Mit neuem Schnitt.</p></div>
-      <a class="btn white" href="#buchen">Termin buchen</a>
-    </div>
-    <div class="folio" aria-hidden="true"><span><b>24</b>Schnittmuster<span class="hs"> · Rückseite</span></span><span>Ausgabe 12<span class="hs"> · Winter 2026</span></span></div>
-  </div>
-</section>
-</main>
-
-<footer class="foot">
-  <div class="foot-in">
-    <a class="mark" href="#top">Schnittmuster</a>
-    <p>Demo-Konzept – Salon, Personen und Adresse sind frei erfunden.</p>
-    <a href="#top">Nach oben ↑</a>
-  </div>
-</footer>
-
-<dialog class="dlg" id="dlg" aria-labelledby="dlg-h">
-  <div class="dlg-in">
-    <div class="dlg-top"><p class="kick">Ausgabe 12</p><button class="x" id="dlg-x" type="button">Schließen <span aria-hidden="true">✕</span></button></div>
-    <h2 class="toc-h" id="dlg-h">Inhalt</h2>
-    <div id="dlg-slot"></div>
-    <a class="btn" href="#buchen">Termin buchen</a>
-  </div>
-</dialog>
-
 <script src="booking.js"></script>
 <script>
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const T = {
+  svcItem: (s, i) => `<li class="rv" style="--d:${i * 50}ms"><div><h3>${esc(s.name)}</h3><p>${esc(s.desc || '')}</p></div><div class="svc-meta"><span class="pr">${Booking.price(s)}</span><span class="min">${s.min} Min.</span><button type="button" class="lnk" data-book-s="${s.id}" aria-label="${esc(s.name)} buchen">Buchen</button></div></li>`,
+  memItem: (m, next) => `<article class="mem rv"><h3>${esc(m.name)}</h3><div><p class="role">${esc(m.role)}</p><p>${esc(m.bio || '')}</p><div class="mem-foot"><p class="mem-next">${next}</p><button type="button" class="lnk" data-book-m="${m.id}">Termin bei ${esc(m.name)}</button></div></div></article>`,
+  qService: 'Was dürfen wir für Sie tun?', qMaster: 'Bei wem möchten Sie sitzen?', qWhen: 'Wann passt es Ihnen?', qData: 'Fast geschafft.',
+  dataNote: 'Wir brauchen nur Ihren Namen und eine Telefonnummer, falls sich etwas ändert.',
+  next: 'Nächster freier Termin:', booked: 'ausgebucht', none: (m) => `An diesem Tag ist bei ${m} nichts mehr frei. Versuchen Sie einen anderen Tag.`,
+  name: 'Ihr Name', phone: 'Telefon', email: 'E-Mail', emailOpt: '(optional)', consent: 'Ich bin einverstanden, dass meine Angaben zur Terminvergabe gespeichert werden.',
+  submit: 'Termin verbindlich buchen', busy: 'Einen Moment', doneH: (n) => `Danke, ${n}. Wir freuen uns auf Sie.`,
+  doneNote: 'Eine Erinnerung legen Sie am besten direkt in Ihren Kalender. Absagen können Sie jederzeit über „Mein Termin“.',
+  again: 'Noch einen Termin buchen', cal: 'In Kalender eintragen', at: 'bei',
+  mineEmpty: 'Hier erscheinen die Termine, die Sie auf diesem Gerät gebucht haben. Im Moment ist keiner geplant.',
+  ask: 'Diesen Termin wirklich absagen?', yes: 'Ja, absagen', no: 'Behalten', cancelled: 'Der Termin ist abgesagt. Schade – bis bald.',
+  vFor: 'Für jemanden Besonderen', vMsg: 'Ein paar Worte von Ihnen.', gErr: 'Bitte sagen Sie uns, für wen der Gutschein ist.',
+  gOk: (a, f) => `Reserviert: ${a} für ${f}. Liegt ab morgen im Salon zum Abholen & Bezahlen bereit.`,
+};
+</script>
+<script>
 (() => {
-  const B = window.Booking, cfg = B.cfg, D = document;
-  const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
-  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const short = (n) => n.replace(/\s*\(.*\)/, '');
-  const and = (a) => new Intl.ListFormat('de', { type: 'conjunction' }).format(a);
-  const hm = (t) => t.replace(/^0/, '');
-  const two = (n) => String(n).padStart(2, '0');
-  const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
-  const WD = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  const B = window.Booking; if (!B) return;
+  const C = B.cfg, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const DAYS = B.days();
+  const rel = (d) => { const i = DAYS.findIndex((x) => x.date === d); return i === 0 ? 'heute' : i === 1 ? 'morgen' : i < 7 ? B.formatDate(d, { weekday: 'long' }) : B.formatDate(d, { weekday: 'short', day: 'numeric', month: 'short' }); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // fehlende Fotos ausblenden, die Hintergrundfläche bleibt stehen
-  $$('img').forEach((i) => { const f = () => i.classList.add('miss'); if (i.complete && !i.naturalWidth) f(); else i.addEventListener('error', f); });
-
-  // Salon-Daten in die Seite
-  const [street, city] = cfg.address.split(', ');
-  const bind = { address: cfg.address, street, city };
-  const tel = 'tel:' + cfg.phone.replace(/[^\d+]/g, '').replace(/^0/, '+49');
-  $$('[data-bind]').forEach((e) => (e.textContent = bind[e.dataset.bind]));
-  $$('[data-tel]').forEach((e) => { e.href = tel; e.textContent = cfg.phone; });
-  $$('[data-route]').forEach((e) => (e.href = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(cfg.address)));
-  $$('[data-price]').forEach((e) => (e.textContent = B.price(B.service(e.dataset.price))));
-  $$('[data-min]').forEach((e) => (e.textContent = B.service(e.dataset.min).min));
-  $('#minprice').textContent = 'ab ' + B.euro(Math.min(...cfg.services.map((s) => s.price)));
-
-  // Strichcode (Deko), deterministisch
-  {
-    let x = 0, h = 7, r = '';
-    for (let i = 0; i < 47; i++) {
-      h = (h * 31 + 11) % 97;
-      const w = 1 + (h % 3);
-      if (!(i % 2)) r += `<rect x="${x}" width="${w}" height="${i < 3 || i > 43 || (i > 21 && i < 25) ? 40 : 35}"/>`;
-      x += w;
-    }
-    const svg = $('#bars');
-    svg.setAttribute('viewBox', `0 0 ${x} 40`);
-    svg.innerHTML = r;
-  }
-
-  // geöffnet / geschlossen
-  const nowText = () => {
-    const o = B.openNow();
-    if (o) return `Jetzt geöffnet – heute bis ${hm(o[1])} Uhr.`;
-    const now = new Date(), m = now.getHours() * 60 + now.getMinutes();
-    for (let i = 0; i < 8; i++) {
-      const d = new Date(now);
-      d.setDate(now.getDate() + i);
-      const h = cfg.hours[d.getDay()];
-      if (h && (i || m < toMin(h[0]))) return `Gerade geschlossen – ${i === 0 ? 'heute' : i === 1 ? 'morgen' : 'am ' + WD[d.getDay()]} ab ${hm(h[0])} Uhr wieder da.`;
-    }
-    return '';
+  /* Crops: data-crop="links oben breite höhe p|l" in Prozent des Fotos */
+  const crop = (box) => {
+    const [l, t, w, h, o] = box.dataset.crop.split(' '); const [iw, ih] = o === 'l' ? [1536, 1024] : [1024, 1536];
+    const ar = (w * iw) / (h * ih), img = box.querySelector('img');
+    box.style.aspectRatio = ar; box.parentNode.style.setProperty('--ar', ar);
+    box.classList.toggle('cropped', +w !== 100 || +h !== 100);
+    Object.assign(img.style, +w === 100 && +h === 100 ? { width: '', height: '', left: '', top: '' } : { width: 1e4 / w + '%', height: 1e4 / h + '%', left: (-l * 100) / w + '%', top: (-t * 100) / h + '%' });
   };
-  $$('[data-now]').forEach((e) => (e.textContent = nowText()));
-  D.documentElement.classList.toggle('is-open', !!B.openNow());
-  const today = new Date().getDay();
-  $('#hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i) => {
-    const h = cfg.hours[i];
-    return `<tr${i === today ? ' class="is-today"' : ''}><th scope="row">${WD[i]}</th><td>${h ? hm(h[0]) + ' – ' + hm(h[1]) + ' Uhr' : 'Ruhetag'}</td></tr>`;
-  }).join('');
+  $$('[data-crop]').forEach(crop);
 
-  // Überschriften in Zeilen für den Masken-Reveal (Zeilen an <br>)
-  $$('.rv .h2').forEach((h) => (h.innerHTML = h.innerHTML.split(/<br\s*\/?>/).map((l, i) => `<span class="ln" style="--i:${i}"><span>${l}</span></span>`).join('')));
-  const stagger = (box, sel, step) => $$(sel, box).forEach((l, i) => (l.style.animationDelay = Math.min(i, 21) * step + 'ms'));
+  /* Leistungen & Team */
+  $('#svcList').innerHTML = C.services.map(T.svcItem).join('');
+  const nextTxt = (m) => { const n = B.nextFree(m.id, m.services[0]); return n ? `${T.next} ${rel(n.date)}, ${n.time} Uhr` : ''; };
+  $('#teamList').innerHTML = C.masters.map((m) => T.memItem(m, nextTxt(m))).join('');
+  const svcSel = $('#gsSvc'); if (svcSel) svcSel.insertAdjacentHTML('beforeend', C.services.map((s) => `<option value="${s.id}">${esc(s.name)} – ${B.price(s)}</option>`).join(''));
 
-  // Kollektion (Preisliste)
-  $('#looks').innerHTML = cfg.services.map((s, i) => `<li class="look rv">
-    <span class="no" aria-hidden="true">${two(i + 1)}</span><h3>${short(s.name)}</h3><p class="pr">${B.price(s)}</p>
-    <p class="ds">${s.desc}</p>
-    <p class="cr">${s.min} Min. · mit ${and(B.mastersFor(s.id).map((m) => m.name))}</p>
-    <a class="bk" href="#buchen" data-service="${s.id}">Diesen Look buchen<span class="sr"> – ${short(s.name)}</span> <span aria-hidden="true">→</span></a></li>`).join('');
+  /* Bald frei */
+  const soon = C.masters.map((m) => { const s = m.services[0], n = B.nextFree(m.id, s); return n && `<li><button type="button" data-pre="${m.id}|${s}|${n.date}|${n.time}" aria-label="${esc(m.name)}, ${rel(n.date)} um ${n.time} Uhr, ${esc(B.service(s).name)} buchen"><span class="n">${esc(m.name)}</span><span class="w">${rel(n.date)}, ${n.time}</span></button></li>`; }).filter(Boolean);
+  if (soon.length) { $('#soon').innerHTML = soon.join(''); $('#soonBox').hidden = false; }
 
-  // Redaktion (Team)
-  $('#eds').innerHTML = cfg.masters.map((m, i) => {
-    const quick = m.services.map((id) => B.service(id)).sort((a, b) => a.min - b.min)[0];
-    const n = B.nextFree(m.id, quick.id);
-    return `<article class="ed rv">
-      <div class="mono" aria-hidden="true"><span>${m.name[0]}</span><i>No. ${two(i + 1)}</i></div>
-      <h3>${m.name}</h3><p class="role">${m.role}</p><p class="bio">${m.bio}</p>
-      <p class="meta"><span>Ressorts</span>${m.services.map((id) => short(B.service(id).name)).join(' · ')}</p>
-      <p class="meta"><span>Früheste Lücke</span><b>${n ? B.formatDate(n.date, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + hm(n.time) + ' Uhr' : 'gerade alles belegt'}</b></p>
-      <a class="lnk" href="#buchen" data-master="${m.id}">Termin bei ${m.name} <span aria-hidden="true">→</span></a></article>`;
-  }).join('');
-
-  // ---------- Abo-Karte (Buchung) ----------
-  const form = $('#form'), card = $('#card'), done = $('#done'), send = $('#send');
-  const qs = $$('.q', form);
-  const st = { service: null, master: null, date: null, time: null, prefer: null };
-  const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 5C9.5 9.5 14 14 19.5 19.5"/><path pathLength="1" d="M19 4.5C14 9.5 10 14 5 19.5"/></svg>';
-  const opt = (name, value, label, meta) => `<label class="opt"><input type="radio" name="${name}" value="${value}"><span class="bx">${X}</span><span class="o-name">${label}</span><span class="o-meta">${meta}</span></label>`;
-  const hint = (t) => `<p class="hint">${t}</p>`;
-  const status = (t) => ($('#t-status').textContent = t);
-  const err = (t) => ($('#err').textContent = t);
-  const enable = (n) => qs.forEach((f, i) => (f.disabled = i >= n));
-  const check = (name, v) => { const r = $(`input[name=${name}][value="${v}"]`, form); if (r) r.checked = true; };
-  $('.tick .bx').innerHTML = X;
-  $('#o-service').innerHTML = cfg.services.map((s) => opt('service', s.id, short(s.name), `${s.min} Min. · ${B.price(s)}`)).join('');
-
-  function pickService(id) {
-    Object.assign(st, { service: id, master: null, date: null, time: null });
-    const ms = B.mastersFor(id);
-    $('#o-master').innerHTML = ms.map((m) => opt('master', m.id, m.name, m.role)).join('');
-    stagger($('#o-master'), '.opt', 60);
-    $('#o-day').innerHTML = hint('Erst eine Person ankreuzen.');
-    $('#o-time').innerHTML = '';
-    status('Erst einen Tag ankreuzen.');
-    enable(2);
-    if (ms.some((m) => m.id === st.prefer)) { check('master', st.prefer); pickMaster(st.prefer); }
-    st.prefer = null; // Wunsch aus der Redaktion gilt nur einmal
+  /* Buchung */
+  const panel = $('#bk'), st = { s: null, m: null, d: null, t: null, last: null };
+  const ORDER = ['service', 'master', 'when', 'data', 'done'], PREV = { master: 'service', when: 'master', data: 'when' };
+  const sum = () => { const p = []; if (st.s) p.push(esc(B.service(st.s).name)); if (st.m && st.step !== 'master') p.push(T.at + ' ' + esc(B.master(st.m).name)); if (st.t && st.step === 'data') p.push(B.formatDate(st.d) + ', ' + st.t + ' Uhr'); return p.length && st.step !== 'service' && st.step !== 'done' ? `<p class="sum">${p.join(' · ')}</p>` : ''; };
+  function render(step, focus = true) {
+    st.step = step; let h = '';
+    if (step === 'service') h = `<h3 tabindex="-1">${T.qService}</h3><div class="opts">` + C.services.map((s) => `<button type="button" class="opt" data-s="${s.id}" aria-pressed="${st.s === s.id}"><span class="on">${esc(s.name)}</span><span class="om">${s.min} Min. · ${B.price(s)}</span></button>`).join('') + '</div>';
+    if (step === 'master') h = `<h3 tabindex="-1">${T.qMaster}</h3><div class="opts">` + B.mastersFor(st.s).map((m) => { const n = B.nextFree(m.id, st.s); return `<button type="button" class="opt" data-m="${m.id}" aria-pressed="${st.m === m.id}" ${n ? '' : 'disabled'}><span class="on">${esc(m.name)}</span><span class="om">${esc(m.role)}</span><span class="os">${n ? 'frei ab ' + rel(n.date) + ', ' + n.time + ' Uhr' : T.booked}</span></button>`; }).join('') + '</div>';
+    if (step === 'when') h = `<h3 tabindex="-1">${T.qWhen}</h3><div class="days" role="group" aria-label="Tag wählen">` + DAYS.map((d) => { const ok = d.open && B.slots(st.m, st.s, d.date).length; return `<button type="button" class="day" data-d="${d.date}" aria-pressed="${d.date === st.d}" aria-label="${B.formatDate(d.date)}${ok ? '' : ', nichts frei'}" ${ok ? '' : 'disabled'}><span>${d.day.toLocaleDateString('de-DE', { weekday: 'short' })}</span><b>${d.day.getDate()}</b><span>${d.day.toLocaleDateString('de-DE', { month: 'short' })}</span></button>`; }).join('') + '</div><div id="bkTimes"></div>';
+    if (step === 'data') h = `<h3 tabindex="-1">${T.qData}</h3><p class="muted">${T.dataNote}</p><form class="form" id="bkForm" novalidate>
+      <div class="field"><label for="fName">${T.name}</label><input id="fName" name="name" autocomplete="name" required value="${esc(st.f?.name || '')}"></div>
+      <div class="field"><label for="fPhone">${T.phone}</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required value="${esc(st.f?.phone || '')}"></div>
+      <div class="field"><label for="fMail">${T.email} <span>${T.emailOpt}</span></label><input id="fMail" name="email" type="email" autocomplete="email" value="${esc(st.f?.email || '')}"></div>
+      <label class="check"><input type="checkbox" name="consent" id="fOk"><span>${T.consent}</span></label>
+      <p class="err" id="bkErr" role="alert"></p>
+      <div><button class="btn" type="submit">${T.submit}</button></div></form>`;
+    if (step === 'done') { const b = st.last, s = B.service(b.service), m = B.master(b.master);
+      h = `<div class="done"><h3 tabindex="-1">${T.doneH(esc(b.name.split(' ')[0]))}</h3><p class="when">${B.formatDate(b.date)}<br>${b.time} Uhr</p><div class="cut"></div><p class="what">${esc(s.name)} ${T.at} ${esc(m.name)} · ${s.min} Min. · ${B.price(s)}</p><p class="muted">${T.doneNote}</p><div class="acts"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">${T.cal}</a><button type="button" class="btn ghost" data-again>${T.again}</button></div></div>`; }
+    const k = ORDER.indexOf(step);
+    panel.innerHTML = `<div class="prog" aria-hidden="true"><i style="transform:scaleX(${(k + 1) / ORDER.length})"></i></div><div class="step">${PREV[step] ? `<div class="step-top"><button type="button" class="back" data-back>← Zurück</button></div>` : ''}${sum()}${h}</div>`;
+    if (step === 'when') { times(); const sel = $('.day[aria-pressed="true"]', panel); if (sel) sel.parentNode.scrollLeft = sel.offsetLeft - sel.parentNode.offsetLeft - 8; }
+    if (focus) $('h3', panel)?.focus({ preventScroll: true });
   }
-  function pickMaster(id) {
-    Object.assign(st, { master: id, date: null, time: null });
-    $('#o-day').innerHTML = B.days().map((d, i) => {
-      const free = d.open && B.slots(id, st.service, d.date).length > 0;
-      const wd = i ? B.formatDate(d.date, { weekday: 'short' }).replace('.', '') : 'Heute';
-      const note = d.open ? (free ? B.formatDate(d.date, { month: 'short' }).replace('.', '') : 'voll') : 'Ruhe';
-      const label = B.formatDate(d.date) + (d.open ? (free ? '' : ', ausgebucht') : ', Ruhetag');
-      return `<label class="day"><input type="radio" name="day" value="${d.date}" aria-label="${label}"${free ? '' : ' disabled'}><span aria-hidden="true">${wd}<b>${d.day.getDate()}</b>${note}</span></label>`;
-    }).join('');
-    stagger($('#o-day'), '.day', 14);
-    $('#o-time').innerHTML = '';
-    status('Erst einen Tag ankreuzen.');
-    enable(3);
+  function times() {
+    const box = $('#bkTimes'), sl = B.slots(st.m, st.s, st.d);
+    box.innerHTML = sl.length ? `<p class="times-h">${B.formatDate(st.d)}</p><div class="times">` + sl.map((t, i) => `<button type="button" class="time" data-t="${t}" style="--i:${Math.min(i, 16)}">${t}</button>`).join('') + '</div>' : `<p class="none">${T.none(esc(B.master(st.m).name))}</p>`;
   }
-  function renderTimes() {
-    const s = B.slots(st.master, st.service, st.date);
-    $('#o-time').innerHTML = s.map((t) => `<label class="slot"><input type="radio" name="time" value="${t}"><span>${hm(t)}</span></label>`).join('');
-    stagger($('#o-time'), '.slot', 26);
-    status(s.length ? `${s.length} freie Zeiten am ${B.formatDate(st.date)} bei ${B.master(st.master).name}.` : `Am ${B.formatDate(st.date)} ist leider alles belegt – bitte einen anderen Tag wählen.`);
-  }
-  function summary() {
-    const s = B.service(st.service), m = B.master(st.master);
-    const date = st.date && B.formatDate(st.date, { weekday: 'short', day: 'numeric', month: 'long' });
-    const parts = [s && short(s.name), m && 'bei ' + m.name, date, st.time && hm(st.time) + ' Uhr'].filter(Boolean);
-    const pref = st.prefer && B.master(st.prefer);
-    $('#sum').innerHTML = s ? `<span>Ihre Auswahl</span>${parts.join(' · ')} · <b>${B.price(s)}</b>`
-      : `<span>Ihre Auswahl</span>${pref ? `Wunsch: ${pref.name} – jetzt eine Leistung ankreuzen.` : 'Noch nichts angekreuzt.'}`;
-    const rows = [['Leistung', s && short(s.name)], ['Bei', m ? `${m.name}, ${m.role}` : pref && `Wunsch: ${pref.name}`], ['Tag', date], ['Uhrzeit', st.time && hm(st.time) + ' Uhr'], ['Preis', s && B.price(s)]];
-    $('#sum-big').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd${v ? '' : ' class="empty"'}>${v || '—'}</dd></div>`).join('');
-  }
-  function reset() {
-    Object.assign(st, { service: null, master: null, date: null, time: null });
-    $$('input[name=service]', form).forEach((r) => (r.checked = false));
-    form.elements.consent.checked = false;
-    $('#o-master').innerHTML = hint('Erst eine Leistung ankreuzen.');
-    $('#o-day').innerHTML = hint('Dann sehen Sie hier die nächsten drei Wochen.');
-    $('#o-time').innerHTML = '';
-    status('Erst einen Tag ankreuzen.');
-    enable(1);
-    err('');
-    card.classList.remove('torn');
-    card.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-    form.hidden = false;
-    done.hidden = true;
-    summary();
-  }
-
-  form.addEventListener('change', (e) => {
-    const t = e.target;
-    err('');
-    if (t.name === 'service') pickService(t.value);
-    else if (t.name === 'master') pickMaster(t.value);
-    else if (t.name === 'day') { Object.assign(st, { date: t.value, time: null }); renderTimes(); enable(4); }
-    else if (t.name === 'time') { st.time = t.value; enable(5); }
-    summary();
+  const firstDay = () => { const n = B.nextFree(st.m, st.s); return n ? n.date : DAYS.find((d) => d.open)?.date; };
+  panel.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.hasAttribute('data-back')) return render(PREV[st.step]);
+    if (b.dataset.s) { st.s = b.dataset.s; st.t = null; if (st.m && B.master(st.m).services.includes(st.s)) { st.d = firstDay(); return render('when'); } st.m = null; return render('master'); }
+    if (b.dataset.m) { st.m = b.dataset.m; st.d = firstDay(); st.t = null; return render('when'); }
+    if (b.dataset.d) { st.d = b.dataset.d; st.t = null; $$('.day', panel).forEach((x) => x.setAttribute('aria-pressed', x === b)); return times(); }
+    if (b.dataset.t) { st.t = b.dataset.t; return render('data'); }
+    if (b.hasAttribute('data-again')) { Object.assign(st, { s: null, m: null, d: null, t: null }); return render('service'); }
   });
-
-  // Preisliste & Redaktion → Karte vorausfüllen
-  D.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-service],[data-master]');
-    if (!a) return;
-    if (!done.hidden) reset();
-    if (a.dataset.master) {
-      st.prefer = a.dataset.master;
-      if (st.service && B.mastersFor(st.service).some((m) => m.id === st.prefer)) { check('master', st.prefer); pickMaster(st.prefer); st.prefer = null; }
+  panel.addEventListener('input', (e) => { if (e.target.form?.id === 'bkForm') st.f = Object.fromEntries(new FormData(e.target.form)); });
+  panel.addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target, btn = $('button[type=submit]', f), err = $('#bkErr');
+    const fd = new FormData(f); err.textContent = ''; $$('[aria-invalid]', f).forEach((x) => x.removeAttribute('aria-invalid'));
+    btn.disabled = true; btn.classList.add('busy'); btn.textContent = T.busy;
+    const r = await B.book({ master: st.m, service: st.s, date: st.d, time: st.t, name: fd.get('name'), phone: fd.get('phone'), email: fd.get('email'), consent: f.consent.checked });
+    if (!r.ok) {
+      btn.disabled = false; btn.classList.remove('busy'); btn.textContent = T.submit; err.textContent = r.error;
+      const bad = /Namen/.test(r.error) ? f.name : /Telefon/.test(r.error) ? f.phone : /E-Mail/.test(r.error) ? f.email : /Daten/.test(r.error) ? f.consent : null;
+      if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.setAttribute('aria-describedby', 'bkErr'); bad.focus(); }
+      if (r.taken) { st.t = null; setTimeout(() => render('when'), 1800); }
+      return;
     }
-    if (a.dataset.service) { check('service', a.dataset.service); pickService(a.dataset.service); }
-    summary();
+    st.last = r.booking; st.f = null; render('done'); mineCount(); soonRefresh();
   });
-
-  // Schere fährt die Perforation entlang
-  function cut() {
-    const v = matchMedia('(min-width: 600px)').matches, perf = $('.perf');
-    const len = (v ? perf.offsetHeight : perf.offsetWidth) - 48;
-    const o = { duration: 850, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
-    $('.cut').animate([{ transform: v ? 'scaleY(0)' : 'scaleX(0)' }, { transform: 'none' }], o);
-    return $('.sc').animate(v ? [{ transform: 'translateY(0) rotate(90deg)' }, { transform: `translateY(${len}px) rotate(90deg)` }]
-      : [{ transform: 'translateX(0)' }, { transform: `translateX(${len}px)` }], o).finished;
-  }
-
-  async function finish(b) {
-    const s = B.service(b.service), m = B.master(b.master);
-    $('#d-no').textContent = b.id.slice(0, 8).toUpperCase();
-    $('#d-date').textContent = B.formatDate(b.date);
-    $('#d-time').textContent = hm(b.time) + ' Uhr';
-    $('#d-svc').textContent = `${short(s.name)} · ${s.min} Min.`;
-    $('#d-who').textContent = `${m.name}, ${m.role}`;
-    $('#d-price').textContent = B.price(s);
-    $('#d-name').textContent = b.name;
-    $('#d-ics').href = B.icsUrl(b);
-    form.hidden = true;
-    done.hidden = false;
-    $('#d-h').focus({ preventScroll: true });
-    const top = card.getBoundingClientRect().top;
-    if (top < 0 || top > innerHeight * 0.6) card.scrollIntoView({ block: 'start', behavior: reduce() ? 'auto' : 'smooth' });
-    if (!reduce()) { await new Promise((r) => setTimeout(r, 380)); await cut(); }
-    card.classList.add('torn');
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (send.disabled) return;
-    if (!st.time) { err('Bitte kreuzen Sie zuerst Leistung, Person, Tag und Uhrzeit an.'); return; }
-    const f = form.elements;
-    send.disabled = true;
-    send.textContent = 'Wird zugestellt …';
-    form.setAttribute('aria-busy', 'true');
-    const r = await B.book({ master: st.master, service: st.service, date: st.date, time: st.time, name: f.name.value, phone: f.phone.value, email: f.email.value, consent: f.consent.checked });
-    send.disabled = false;
-    send.textContent = 'Karte abschicken';
-    form.removeAttribute('aria-busy');
-    if (r.ok) return finish(r.booking);
-    err(r.error);
-    if (r.taken) { st.time = null; renderTimes(); enable(4); summary(); return; }
-    const field = { Namen: 'name', Telefon: 'phone', 'E-Mail': 'email', Datenverarbeitung: 'consent' };
-    for (const k in field) if (r.error.includes(k)) { f[field[k]].focus(); break; }
+  const open = (p) => { Object.assign(st, { s: null, m: null, d: null, t: null }, p); render(st.t ? 'data' : st.m && st.s ? 'when' : st.s ? 'master' : 'service'); $('#buchen').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pre],[data-book-s],[data-book-m]'); if (!b) return;
+    if (b.dataset.pre) { const [m, s, d, t] = b.dataset.pre.split('|'); if (B.slots(m, s, d).includes(t)) return open({ m, s, d, t }); return open({ m, s, d }); }
+    if (b.dataset.bookS) return open({ s: b.dataset.bookS });
+    if (b.dataset.bookM) return open({ m: b.dataset.bookM });
   });
+  function soonRefresh() { $$('.mem-next').forEach((p, i) => (p.textContent = nextTxt(C.masters[i]))); }
+  render('service', false);
 
-  $('#again').addEventListener('click', () => {
-    reset();
-    card.scrollIntoView({ block: 'start', behavior: reduce() ? 'auto' : 'smooth' });
-    $('input[name=service]', form).focus({ preventScroll: true });
-  });
-  reset();
-
-  // Inhalt als Dialog
-  const dlg = $('#dlg'), toc = $('#toc-list').cloneNode(true);
-  toc.removeAttribute('id');
-  $('#dlg-slot').append(toc);
-  $('.tocb').addEventListener('click', () => dlg.showModal());
-  $('#dlg-x').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('a')) dlg.close(); });
-
-  // Seitenzahl in der Kopfleiste, Logo erscheint nach dem Cover
-  const folio = $('#folio');
-  const so = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    folio.textContent = 'S. ' + e.target.dataset.page;
-    const l = $(`#toc-list a[href="#${e.target.id}"] .t`);
-    $('#run').textContent = l ? l.textContent : 'Titelseite';
-    $$('.toc a').forEach((a) => a.classList.toggle('cur', a.hash === '#' + e.target.id));
-  }), { rootMargin: '-40% 0px -59% 0px' });
-  $$('[data-page]').forEach((s) => so.observe(s));
-  new IntersectionObserver(([e]) => $('.bar').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 80)).observe($('.masthead'));
-
-  // Scroll-Reveals
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.rv, .wipe, .pattern').forEach((el) => io.observe(el));
-
-  // leichte Parallaxe in der Bildstrecke
-  if (!reduce()) {
-    const figs = $$('[data-depth]');
-    let raf = 0;
-    const par = () => {
-      raf = 0;
-      figs.forEach((f) => {
-        const r = f.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        f.querySelector('img').style.transform = `translateY(${(c * 28 * f.dataset.depth).toFixed(1)}px) scale(1.08)`;
-      });
-    };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(par); }, { passive: true });
-    par();
+  /* Mein Termin */
+  const dlg = $('#mine'), mineBtn = $('#mineBtn');
+  const mineCount = () => { const n = B.mine().length; $('#mineN').textContent = n ? ` (${n})` : ''; };
+  function mine(msg = '') {
+    const list = B.mine();
+    $('#mineList').innerHTML = (msg ? `<p class="mine-msg" role="status">${msg}</p>` : '') + (list.length ? '<ul class="mine-ul">' + list.map((b) => { const s = B.service(b.service), m = B.master(b.master);
+      return `<li data-id="${esc(b.id)}"><p class="mi-d">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="muted" style="margin:0">${esc(s?.name || '')} ${T.at} ${esc(m?.name || '')}</p><div class="mi-a"><a class="lnk" download="termin.ics" href="${B.icsUrl(b)}">In Kalender</a><button type="button" class="lnk" data-ask>Absagen</button></div><div class="mi-c" hidden><p>${T.ask}</p><button type="button" class="btn" data-yes>${T.yes}</button><button type="button" class="btn ghost" data-no>${T.no}</button></div></li>`; }).join('') + '</ul>'
+      : `<p>${T.mineEmpty}</p><p style="margin:24px 0 0"><a class="btn" href="#buchen" data-close>Termin buchen</a></p>`);
   }
+  mineBtn.addEventListener('click', () => { mine(); dlg.showModal(); });
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || e.target.closest('[data-close]')) return dlg.close();
+    const li = e.target.closest('li[data-id]'); if (!li) return;
+    const a = $('.mi-a', li), c = $('.mi-c', li);
+    if (e.target.closest('[data-ask]')) { a.hidden = true; c.hidden = false; $('[data-yes]', c).focus(); }
+    if (e.target.closest('[data-no]')) { c.hidden = true; a.hidden = false; $('[data-ask]', a).focus(); }
+    if (e.target.closest('[data-yes]')) { B.cancel(li.dataset.id); mine(T.cancelled); mineCount(); soonRefresh(); $('.x', dlg).focus(); }
+  });
+  dlg.addEventListener('close', () => mineBtn.focus());
+  mineCount();
+
+  /* Lightbox */
+  const lb = $('#lb'), box = $('#lbBox'), tiles = $$('[data-lb]'); let cur = 0, opener = null, x0 = null;
+  function show(i) {
+    cur = (i + tiles.length) % tiles.length; const src = $('.crop', tiles[cur]), si = $('img', src), img = $('img', box);
+    box.dataset.crop = src.dataset.crop; img.src = si.getAttribute('src'); img.alt = si.alt; crop(box);
+    $('#lbN').textContent = `${cur + 1} / ${tiles.length}`;
+    if (!reduce.matches) box.animate([{ opacity: 0, transform: 'scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
+  }
+  tiles.forEach((t, i) => t.addEventListener('click', () => { opener = t; show(i); lb.showModal(); }));
+  lb.addEventListener('click', (e) => { const s = e.target.closest('[data-step]'); if (s) return show(cur + +s.dataset.step); if (e.target.closest('[data-close]') || e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  lb.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  lb.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) show(cur + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+  lb.addEventListener('close', () => opener?.focus());
+
+  /* Gutschein */
+  const g = $('#gs'), KG = 'gutschein:' + location.pathname;
+  const gVal = () => { const fd = new FormData(g), s = fd.get('svc') && B.service(fd.get('svc')); return { s, amt: s ? s.name : (fd.get('amt') || 50) + ' €', sub: s ? 'Gutschein · ' + B.price(s) : 'Gutschein', for: fd.get('for').trim(), from: fd.get('from').trim(), msg: fd.get('msg').trim() }; };
+  function gUpd() { const v = gVal(); const a = $('#vAmt'); a.textContent = v.amt; a.classList.toggle('sm', !!v.s); $('#vSub').textContent = v.sub; $('#vFor').textContent = v.for ? 'Für ' + v.for : T.vFor; $('#vMsg').textContent = v.msg || T.vMsg; $('#vFrom').textContent = v.from ? 'Von ' + v.from : ''; }
+  g.addEventListener('input', (e) => { if (e.target.name === 'svc') $$('[name=amt]', g).forEach((r) => (r.checked = !e.target.value && r.value === '50')); if (e.target.name === 'amt') g.svc.value = ''; if (e.target.name === 'for') { $('#gsErr').textContent = ''; g.for.removeAttribute('aria-invalid'); } gUpd(); });
+  g.addEventListener('submit', (e) => {
+    e.preventDefault(); const v = gVal();
+    if (!v.for) { $('#gsErr').textContent = T.gErr; g.for.setAttribute('aria-invalid', 'true'); g.for.focus(); return; }
+    try { localStorage.setItem(KG, JSON.stringify({ ...v, s: v.s?.id || null, at: new Date().toISOString() })); } catch {}
+    $('#gsOk').innerHTML = `<p class="gs-ok">${esc(T.gOk(v.amt, v.for))}</p>`;
+  });
+  gUpd();
+
+  /* Mobile Leiste: weg, wenn die Buchung im Bild ist oder getippt wird */
+  const bar = $('#mbar'); let inView = false, typing = false;
+  const barUpd = () => bar.classList.toggle('off', inView || typing);
+  new IntersectionObserver(([en]) => { inView = en.isIntersecting; barUpd(); }, { threshold: 0.08 }).observe($('#buchen'));
+  document.addEventListener('focusin', (e) => { typing = e.target.matches('input:not([type=radio]):not([type=checkbox]),textarea,select'); barUpd(); });
+  document.addEventListener('focusout', () => { typing = false; setTimeout(barUpd, 60); });
+
+  /* Reveals */
+  const rv = $$('.rv');
+  if (reduce.matches || !('IntersectionObserver' in window)) rv.forEach((el) => el.classList.add('in'));
+  else { const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }); rv.forEach((el) => io.observe(el)); }
 })();
 </script>
 </body>

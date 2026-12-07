@@ -165,6 +165,20 @@
         save([...load(), booking]);
         return { ok: true, booking };
       },
+      // "Meine Termine": kommende Buchungen aus diesem Browser, sortiert
+      mine() {
+        const now = new Date();
+        return load()
+          .filter((b) => new Date(b.date + 'T' + b.time) >= now)
+          .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      },
+      // Termin stornieren → true, wenn gefunden
+      cancel(id) {
+        const list = load();
+        const rest = list.filter((b) => b.id !== id);
+        save(rest);
+        return rest.length < list.length;
+      },
       // Link "In Kalender eintragen" (.ics) für eine Buchung: <a href=... download="termin.ics">
       icsUrl(b) {
         const s = this.service(b.service);
