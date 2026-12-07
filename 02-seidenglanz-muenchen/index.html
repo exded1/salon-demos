@@ -60,23 +60,29 @@ em{font-style:italic}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--esp);color:var(--bg);padding:12px 18px;text-decoration:none;font-weight:600}
 .skip:focus{top:12px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 30px;border:0;border-radius:999px;background:var(--esp);color:var(--bg);font-weight:500;font-size:16px;letter-spacing:.01em;text-decoration:none;transition:transform .18s var(--out),background-color .3s}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 30px;border:0;border-radius:999px;background:var(--esp);color:var(--bg);font-weight:500;font-size:16px;letter-spacing:.01em;text-decoration:none;transition:transform .18s var(--out),background-color .3s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#4a3a2f;clip-path:inset(0 100% 0 0);transition:clip-path .55s var(--glide)}
 .btn:active{transform:scale(.97)}
 .btn-q{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:1px solid rgba(43,33,27,.3);border-radius:999px;background:transparent;font-weight:500;font-size:16px;text-decoration:none;transition:transform .18s var(--out),border-color .3s,background-color .3s}
 .btn-q:active{transform:scale(.97)}
-.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:rgba(43,33,27,.35);transition:text-decoration-color .3s}
+.lnk{position:relative;display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+.lnk::before,.lnk::after{content:"";position:absolute;left:0;right:0;top:calc(50% + .8em);height:1px;background:currentColor;opacity:.35;pointer-events:none}
+.lnk::after{opacity:1;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--glide)}
 @media (hover:hover) and (pointer:fine){
-  .btn:hover{background:#4a3a2f}
+  .btn:hover::before{clip-path:inset(0)}
   .btn-q:hover{border-color:var(--tx);background:rgba(43,33,27,.04)}
-  .lnk:hover{text-decoration-color:currentColor}
+  .lnk:hover::after{transform:scaleX(1)}
 }
 
 /* Kopf */
-.hd{position:fixed;inset:0 0 auto;z-index:40;height:var(--hd);display:grid;grid-template-columns:auto 1fr auto;background:var(--bg);align-items:center;gap:24px;padding:0 var(--g);transition:background-color .4s,box-shadow .4s}
+.hd{position:fixed;inset:0 0 auto;z-index:40;height:var(--hd);display:grid;grid-template-columns:auto 1fr auto;background:var(--bg);align-items:center;gap:24px;padding:0 var(--g);transition:background-color .4s,box-shadow .4s,transform .5s var(--glide)}
+.hd.up{transform:translateY(calc(-100% - 2px))}
 .hd.solid{background:rgba(248,247,244,.96);box-shadow:0 1px 0 var(--ln)}
 .logo{font-family:var(--serif);font-size:28px;letter-spacing:-.01em;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .logo i{font-style:italic}
-.nav{display:flex;justify-content:flex-end;gap:clamp(18px,2.2vw,32px)}
+.nav{position:relative;display:flex;justify-content:flex-end;gap:clamp(18px,2.2vw,32px)}
+.nav .ind{position:absolute;left:0;bottom:9px;width:100px;height:1px;background:var(--ac);transform-origin:0 0;opacity:0;pointer-events:none;transition:transform .6s var(--glide),opacity .4s}
+.nav a.on{opacity:1}
 .logo{order:-1}
 .nav a,.mine-btn{font-size:15.5px;font-weight:500;text-decoration:none;color:var(--tx);min-height:44px;display:flex;align-items:center;opacity:.8;transition:opacity .2s}
 .hd-r{display:flex;justify-content:flex-end;align-items:center;gap:clamp(14px,2vw,28px);padding-left:clamp(0px,1.6vw,24px)}
@@ -96,8 +102,8 @@ em{font-style:italic}
 .open{margin-top:22px;font-size:15px;color:var(--mu)}
 .open::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--champ2);margin-right:10px;vertical-align:2px}
 .open.on::before{background:#5f8a5b}
-.hero-ph{margin:clamp(56px,8vh,96px) auto 0;width:min(600px,100%);aspect-ratio:3/4;overflow:hidden}
-.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:57% 50%}
+.hero-ph{position:relative;margin:clamp(56px,8vh,96px) auto 0;width:min(600px,100%);aspect-ratio:3/4;overflow:hidden;overflow:clip}
+.hero-ph img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;object-position:57% 50%}
 .soon{margin:clamp(40px,5vw,64px) auto 0;max-width:900px}
 .soon h2{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--mu);letter-spacing:0;margin-bottom:16px}
 .soon ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -115,8 +121,8 @@ em{font-style:italic}
 .sub{margin-top:22px;max-width:42ch;color:var(--mu);font-size:18px}
 
 /* Salon */
-.room{height:min(86vh,900px);overflow:hidden;margin:0 var(--g)}
-.room img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.room{position:relative;height:min(86vh,900px);overflow:hidden;overflow:clip;margin:0 var(--g)}
+.room img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;object-position:50% 62%}
 .salon{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,4fr);gap:40px;padding-top:clamp(40px,6vw,80px)}
 .salon > div{grid-column:2}
 .salon .big{font-family:var(--serif);font-size:clamp(28px,2.6vw,40px);line-height:1.22;margin-top:32px}
@@ -128,8 +134,8 @@ em{font-style:italic}
 .menu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px clamp(40px,7vw,120px);padding-left:0;margin-top:clamp(96px,13vw,190px);background:var(--esp);color:var(--champ);--tx:var(--champ);--mu:#bfae99;--ln:rgba(233,220,203,.16)}
 .menu :focus-visible{outline-color:var(--champ)}
 .menu .sub{color:var(--mu)}
-.menu-ph{position:relative;align-self:stretch;margin:calc(-1*clamp(96px,13vw,190px)) 0;overflow:hidden}
-.menu-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.menu-ph{position:relative;align-self:stretch;margin:calc(-1*clamp(96px,13vw,190px)) 0;overflow:hidden;overflow:clip}
+.menu-ph img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;object-position:50% 40%}
 .grp + .grp{margin-top:56px}
 .grp h3{font-family:var(--sans);font-size:15px;font-weight:500;color:#d2b48f;letter-spacing:.01em;margin-bottom:6px}
 .plist{list-style:none;margin:0;padding:0}
@@ -219,14 +225,19 @@ em{font-style:italic}
 .err{color:#9e3f26;margin-top:18px}
 .err:empty{display:none}
 .send{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
-.send .btn[aria-busy="true"]{pointer-events:none;opacity:.85}
-.send .btn[aria-busy="true"]::after{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.send .btn[aria-busy="true"]{pointer-events:none}
+.send .btn[aria-busy="true"]::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(233,220,203,.28) 50%,transparent 70%);animation:sheen 1.1s var(--io) both}
+@keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+/* Auswahl: feiner Rahmen blendet weich ein */
+.opt,.day,.time{position:relative}
+.opt::after,.day::after,.time::after{content:"";position:absolute;inset:-1px;border:1px solid var(--ac);border-radius:inherit;opacity:0;transform:scale(.985);transition:opacity .45s var(--glide),transform .45s var(--glide);pointer-events:none}
+.opt[aria-pressed="true"]::after,.day[aria-pressed="true"]::after,.time[aria-pressed="true"]::after{opacity:1;transform:none}
 .send p{font-size:15px;color:var(--mu)}
 .done{outline:none;text-align:center}
 .done p{margin-left:auto;margin-right:auto}
 .done .send{justify-content:center}
-.done-line{display:block;width:120px;height:1px;margin:0 auto 36px;background:var(--ac);transform-origin:left}
+.done-line{display:block;width:120px;height:1px;margin:0 auto 36px;background:var(--ac);transform-origin:center}
+.tick{display:block;width:56px;height:56px;margin:0 auto 22px;fill:none;stroke:var(--ac);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
 .done h3{font-size:clamp(44px,5vw,78px);margin-bottom:24px}
 .done p{max-width:48ch;color:#4e4239}
 .done p + p{margin-top:12px;color:var(--mu)}
@@ -268,12 +279,13 @@ em{font-style:italic}
 .card .cf{margin-top:10px;font-size:16px}
 .card .cw{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.3;color:#4e4239;margin-top:6px;min-height:1.3em;overflow-wrap:anywhere}
 .card .ca{margin-top:16px;font-size:13px;color:var(--mu)}
+.card .stamp{position:absolute;top:calc(44% - 22px);right:clamp(18px,2.6vw,30px);padding:8px 16px;border-radius:999px;background:var(--esp);color:var(--champ);font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.2}
 @media (max-width:860px){.gift{grid-template-columns:1fr}.gift > div:first-child{order:0}.card{max-width:400px}}
 
 /* Besuch */
 .visit{background:var(--bg2);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px clamp(40px,7vw,120px);align-items:center}
-.visit-ph{margin:0;aspect-ratio:4/5;overflow:hidden}
-.visit-ph img{width:100%;height:100%;object-fit:cover;object-position:var(--o);transform:scale(var(--z,1));transform-origin:var(--o)}
+.visit-ph{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;overflow:clip}
+.visit-ph img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;object-position:var(--o);transform:scale(var(--z,1));transform-origin:var(--o)}
 .addr{font-style:normal;font-family:var(--serif);font-size:clamp(28px,2.6vw,40px);line-height:1.2;margin-top:30px}
 .vg{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
 .visit h3{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ac);margin-bottom:10px;letter-spacing:0}
@@ -291,7 +303,8 @@ em{font-style:italic}
 .faq details:first-child{border-top:1px solid var(--ln)}
 .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:70px;padding:16px 0;cursor:pointer;font-family:var(--serif);font-size:clamp(20px,1.7vw,24px)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{position:relative;width:14px;height:14px;flex:none}
+.faq summary i{position:relative;width:14px;height:14px;flex:none;transition:transform .6s var(--glide)}
+.faq details[open] summary i{transform:rotate(180deg)}
 .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1px;background:currentColor;transition:transform .4s var(--out)}
 .faq summary i::after{transform:rotate(90deg)}
 .faq details[open] summary i::after{transform:rotate(0)}
@@ -317,8 +330,16 @@ em{font-style:italic}
 dialog{padding:0;border:0;color:var(--tx);background:var(--bg);max-width:none;max-height:none}
 dialog::backdrop{background:rgba(43,33,27,.5)}
 .mine{width:min(560px,100vw);height:100dvh;margin:0 0 0 auto}
-.mine[open]{animation:slide .5s var(--glide)}
-@keyframes slide{from{transform:translateX(48px);opacity:0}}
+.mine{transform-origin:100% 50%}
+.mine[open]{animation:mIn .55s var(--glide)}
+@keyframes mIn{from{transform:scale(.97);opacity:0}}
+dialog[open]::backdrop{animation:fade .5s var(--glide)}
+@media (max-width:560px){
+  .mine{width:100vw;height:fit-content;max-height:92dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+  .mine-in{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  .mine[open]{animation:sheet .6s cubic-bezier(.32,.72,0,1)}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
 .mine-in{padding:28px clamp(20px,4vw,44px) 40px}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
 .dh h2{font-size:40px}
@@ -336,7 +357,7 @@ dialog::backdrop{background:rgba(43,33,27,.5)}
 .mine .empty .btn{margin-top:24px}
 .mine .live{margin-top:16px;color:var(--mu)}
 .lb{width:100vw;height:100dvh;background:rgba(32,25,20,.97);color:var(--champ);overflow:hidden}
-.lb[open]{display:grid;grid-template-rows:auto 1fr auto;animation:fade .45s var(--glide)}
+.lb[open]{display:grid;grid-template-rows:auto 1fr auto;animation:fade .3s var(--glide)}
 @keyframes fade{from{opacity:0}}
 .lb .x,.lb .btn-q{border-color:rgba(233,220,203,.35);color:var(--champ)}
 .lb :focus-visible{outline-color:var(--champ)}
@@ -347,23 +368,68 @@ dialog::backdrop{background:rgba(43,33,27,.5)}
 .lb-bot{display:flex;justify-content:center;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .lb-bot p{align-self:center;min-width:70px;text-align:center;color:var(--champ2);font-variant-numeric:tabular-nums}
 
-/* Bewegung: langsam gleitend */
-html.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1.1s var(--glide),transform 1.1s var(--glide)}
+/* Bewegung – Seidenglanz: langsam und seidig. Lange Fades, Bilder öffnen sich aus der Mitte, sehr sanftes Parallax */
+.ln{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.ln>span{display:block}
+/* Hero (≤ 1,3 s) */
+html.js .hero h1 .ln>span{animation:lnUp 1s var(--glide) .08s both}
+html.js .hero h1 .ln:nth-child(2)>span{animation-delay:.2s}
+@keyframes lnUp{from{transform:translateY(105%)}}
+html.js .hero .lede{animation:up 1s var(--glide) .36s both}
+html.js .hero .cta{animation:up 1s var(--glide) .46s both}
+html.js .hero .open{animation:up .9s var(--glide) .54s both}
+html.js .hero-ph{animation:hOpen 1.05s var(--io) .25s both,hZoom 1.05s var(--glide) .25s both}
+@keyframes hOpen{from{clip-path:inset(50% 0 50% 0)}}
+@keyframes hZoom{from{scale:1.12}}
+html.js .soon h2{animation:up .9s var(--glide) .3s both}
+html.js .soon li{animation:up .9s var(--glide) .38s both}
+html.js .soon li:nth-child(2){animation-delay:.44s}html.js .soon li:nth-child(3){animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.open.on::before{animation:pulse 2.8s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.35}}
+/* Scroll: lange Fades, Überschriften zeilenweise, Fotos öffnen sich aus der Mitte */
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--glide),transform 1.1s var(--glide)}
 html.js .rv.in{opacity:1;transform:none}
-html.js .ri{clip-path:inset(8% 6% 8% 6%);transition:clip-path 1.4s var(--io)}
-html.js .ri.in{clip-path:inset(0)}
-html.js .ri > img{transform:scale(calc(var(--z,1) * 1.1));transition:transform 1.8s var(--glide)}
-html.js .ri.in > img{transform:scale(var(--z,1))}
-.hero-ph{animation:heroin 2s var(--glide) both}
-@keyframes heroin{from{clip-path:inset(10% 8% 0 8%);transform:translateY(24px)}}
-.hero h1 span,.lede,.cta,.open,.soon{animation:up 1.1s var(--glide) both}
-.hero h1 span:nth-child(2){animation-delay:.1s}.lede{animation-delay:.22s}.cta{animation-delay:.32s}.open{animation-delay:.38s}.soon{animation-delay:.5s}
-@keyframes up{from{opacity:0;transform:translateY(20px)}}
+html.js .rh:not(.sp):not(.in){opacity:0}
+.rh .ln>span{transform:translateY(105%);transition:transform 1.1s var(--glide) calc(var(--i,0) * 90ms)}
+.rh.in .ln>span{transform:none}
+html.js .ri:not(.g){clip-path:inset(50% 0 50% 0);transition:clip-path 1.2s var(--io)}
+html.js .ri.in:not(.g){clip-path:inset(0)}
+html.js .ri img{scale:1.15;transition:scale 1.6s var(--glide),transform 1.2s var(--glide)}
+html.js .ri.in img{scale:1}
+/* Galerie: zwei Hälften gleiten auseinander (Klickziel bleibt frei) */
+html.js .g::before,html.js .g::after{content:"";position:absolute;inset:0;z-index:1;background:var(--bg);pointer-events:none;transition:clip-path 1.2s var(--io) var(--d,0s)}
+html.js .g::before{clip-path:inset(0 0 50% 0)}
+html.js .g::after{clip-path:inset(50% 0 0 0)}
+html.js .g.in::before{clip-path:inset(0 0 100% 0)}
+html.js .g.in::after{clip-path:inset(100% 0 0 0)}
+html.js .g img{transition-delay:var(--d,0s)}
+/* Listen gestaffelt */
+html.js .st>*{opacity:0;transform:translateY(16px);transition:opacity .9s var(--glide) calc(var(--i,0) * 65ms),transform .9s var(--glide) calc(var(--i,0) * 65ms)}
+html.js .st.in>*{opacity:1;transform:none}
+html.js .now,html.js .now>*,html.js .now::before,html.js .now::after,html.js .now img{transition:none!important}
+/* Parallax: sehr sanft, nur transform (translate), auf Handys halb so stark */
+.px{--p:4%}
+@media (max-width:760px){.px{--p:2%}}
+@keyframes px{from{translate:0 calc(-1 * var(--p))}to{translate:0 var(--p)}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .px{animation:px linear both;animation-timeline:view()}
+  }
+}
+/* FAQ klappt weich auf */
+@supports (interpolate-size:allow-keywords) and selector(::details-content){
+  .faq{interpolate-size:allow-keywords}
+  .faq details::details-content{height:0;overflow:clip;transition:height .55s var(--glide),content-visibility .55s allow-discrete}
+  .faq details[open]::details-content{height:auto}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  html.js .rv,html.js .ri,html.js .ri > img{opacity:1;transform:none;clip-path:none}
-  html.js .ri > img,.g img{transform:scale(var(--z,1))}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html.js .rv,html.js .ri,html.js .st>*,html.js .rh{opacity:1!important;transform:none!important;clip-path:none!important}
+  html.js .ri img,.px{scale:none!important;translate:none!important}
+  html.js .g::before,html.js .g::after{display:none}
+  .faq details::details-content{transition:none!important}
 }
 </style>
 </head>
@@ -381,12 +447,12 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
 <main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
   <div class="hero-t">
-    <h1 id="h1"><span>Damensalon</span><span>in Schwabing</span></h1>
+    <h1 id="h1"><span class="ln"><span>Damensalon</span></span><span class="ln"><span>in Schwabing</span></span></h1>
     <p class="lede">Schnitt, Farbe und Pflege in einem Altbau an der Hohenzollernstraße. Jeder Termin beginnt mit einem Gespräch und hat genug Zeit.</p>
     <div class="cta"><a class="btn" href="#termin">Termin reservieren</a><a class="lnk" href="#leistungen">Leistungen &amp; Preise</a></div>
     <p class="open" data-open hidden></p>
   </div>
-  <figure class="hero-ph"><img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Stylistin föhnt langes, glänzendes kastanienbraunes Haar mit der Rundbürste, warmes Abendlicht"></figure>
+  <figure class="hero-ph"><img class="px" src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Stylistin föhnt langes, glänzendes kastanienbraunes Haar mit der Rundbürste, warmes Abendlicht"></figure>
   <aside class="soon" aria-labelledby="soon-h">
     <h2 id="soon-h">Nächste freie Termine</h2>
     <ul id="soon"><li class="soon-none">Freie Zeiten werden geladen …</li></ul>
@@ -402,10 +468,10 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
     <p class="sig rv">Valerie, Inhaberin</p>
   </div>
 </section>
-<div class="room ri"><img src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Der Salon im Altbau: Stuckdecke, Fischgrätparkett, cremefarbene Bouclé-Sessel, Spiegel mit Messingbogen und weiße Hortensien"></div>
+<div class="room ri"><img class="px" src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Der Salon im Altbau: Stuckdecke, Fischgrätparkett, cremefarbene Bouclé-Sessel, Spiegel mit Messingbogen und weiße Hortensien"></div>
 
 <section class="sec menu" id="leistungen" aria-labelledby="leistungen-h">
-  <figure class="menu-ph ri"><img src="img/work-1.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Langes, seidig glänzendes Haar mit weicher Honig-Balayage, von hinten fotografiert"></figure>
+  <figure class="menu-ph ri"><img class="px" src="img/work-1.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Langes, seidig glänzendes Haar mit weicher Honig-Balayage, von hinten fotografiert"></figure>
   <div>
     <h2 class="h2 rv" id="leistungen-h">Leistungen &amp; Preise</h2>
     <p class="sub rv">Bei „ab“-Preisen hängt der Endpreis von Länge und Dichte Ihres Haares ab. Das besprechen wir, bevor wir anfangen. Waschen ist immer inklusive.</p>
@@ -417,7 +483,7 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
 <section class="sec team" id="team" aria-labelledby="team-h">
   <h2 class="h2 rv" id="team-h">Das Team</h2>
   <p class="sub rv">Drei Handschriften, ein Salon. Wählen Sie, wer Sie begleiten soll, oder nehmen Sie den nächsten freien Termin.</p>
-  <ul class="team-l" id="team-l"></ul>
+  <ul class="team-l st" id="team-l"></ul>
 </section>
 
 <section class="sec strip" id="galerie" aria-labelledby="gal-h">
@@ -485,16 +551,16 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
     <p class="rv" style="margin-top:16px;color:var(--mu)">U2 bis Hohenzollernplatz oder U3/U6 bis Münchner Freiheit, jeweils wenige Minuten zu Fuß.</p>
     <p class="rv"><a class="lnk" data-f="route" href="https://www.openstreetmap.org/search?query=Hohenzollernstra%C3%9Fe%2052%2C%2080801%20M%C3%BCnchen" target="_blank" rel="noopener">Route planen ↗</a></p>
     <div class="vg rv">
-      <div><h3>Öffnungszeiten</h3><ul class="hrs" id="hrs"><li><span>Di–Fr</span><span>9–19 Uhr</span></li><li><span>Sa</span><span>9–16 Uhr</span></li><li><span>So–Mo</span><span>geschlossen</span></li></ul></div>
+      <div><h3>Öffnungszeiten</h3><ul class="hrs st" id="hrs"><li><span>Di–Fr</span><span>9–19 Uhr</span></li><li><span>Sa</span><span>9–16 Uhr</span></li><li><span>So–Mo</span><span>geschlossen</span></li></ul></div>
       <div><h3>Telefon</h3><a class="tel" data-f="tel" href="tel:+49890005252">089 000 52 52</a><p class="muted">Wer gerade keine Schere in der Hand hat, geht ran.</p></div>
     </div>
   </div>
-  <figure class="visit-ph ri" style="--o:20% 34%;--z:1.9"><img src="./img/hero.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Blick aus dem Salonfenster auf die Türme der Frauenkirche im Abendlicht"></figure>
+  <figure class="visit-ph ri" style="--o:20% 34%;--z:1.9"><img class="px" src="./img/hero.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Blick aus dem Salonfenster auf die Türme der Frauenkirche im Abendlicht"></figure>
 </section>
 
 <section class="sec faq" id="faq" aria-labelledby="faq-h">
   <h2 class="h2 rv" id="faq-h">Gut zu wissen</h2>
-  <div class="rv">
+  <div class="st">
     <details><summary>Kann ich mit Karte zahlen?<i aria-hidden="true"></i></summary><p>Ja, mit EC- und Kreditkarte sowie Apple Pay und Google Pay.</p></details>
     <details><summary>Ich verspäte mich – was nun?<i aria-hidden="true"></i></summary><p>Rufen Sie uns bitte kurz an. Bei Farbe ist der Zeitplan eng: Ab einer Viertelstunde Verspätung schlagen wir Ihnen lieber einen neuen Termin vor, statt zu hetzen.</p></details>
     <details><summary>Wie sage ich einen Termin ab?<i aria-hidden="true"></i></summary><p>Oben auf der Seite unter „Mein Termin“ oder telefonisch. Bitte bis 24 Stunden vorher, damit wir den Platz weitergeben können.</p></details>
@@ -539,7 +605,14 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ease = 'cubic-bezier(.2,.8,.2,1)';
-  const anim = (el, kf, o) => !calm && el.animate && el.animate(kf, { duration: 520, easing: ease, fill: 'backwards', ...o });
+  const anim = (el, kf, o) => !calm && el && el.animate && el.animate(kf, { duration: 520, easing: ease, fill: 'backwards', ...o });
+  const K = 'cubic-bezier(.2,.8,.2,1)', IO = 'cubic-bezier(.65,0,.15,1)';
+  // FLIP für die Höhe der Buchung: alles darunter rutscht weich nach, statt zu springen
+  const flip = (h0) => {
+    const dh = h0 - $('#termin').offsetHeight;
+    if (!dh || calm) return;
+    [...$$('#termin ~ *'), $('.ft')].filter((el) => el.getBoundingClientRect().top < innerHeight).forEach((el) => anim(el, [{ transform: `translateY(${dh}px)` }, { transform: 'none' }], { duration: 600, easing: K }));
+  };
   const svc = B.service, mst = B.master;
   const DAYS = B.days();
   const WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
@@ -591,7 +664,7 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
 
   /* ---- Preise ---- */
   const grpNames = [...new Set(C.services.map((s) => s.group))];
-  $('#plist').innerHTML = grpNames.map((g) => `<div class="grp"><h3>${esc(g)}</h3><ul class="plist">${C.services.filter((s) => s.group === g).map((s) => `<li><button type="button" data-pick="${s.id}"><span class="n">${esc(s.name)}</span><span class="p">${B.price(s)}</span><span class="d">${esc(s.note || '')}</span><span class="m">${s.min} Min.</span><span class="go" aria-hidden="true"></span><span class="sr"> – reservieren</span></button></li>`).join('')}</ul></div>`).join('');
+  $('#plist').innerHTML = grpNames.map((g) => `<div class="grp"><h3>${esc(g)}</h3><ul class="plist st">${C.services.filter((s) => s.group === g).map((s) => `<li><button type="button" data-pick="${s.id}"><span class="n">${esc(s.name)}</span><span class="p">${B.price(s)}</span><span class="d">${esc(s.note || '')}</span><span class="m">${s.min} Min.</span><span class="go" aria-hidden="true"></span><span class="sr"> – reservieren</span></button></li>`).join('')}</ul></div>`).join('');
 
   /* ---- Nächste freie Termine + Team ---- */
   const firstFree = (m) => { const s = m.services[0]; const n = B.nextFree(m.id, s); return n && { ...n, s, m: m.id }; };
@@ -600,7 +673,7 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
     $('#soon').innerHTML = list.map(([m, n]) => n
       ? `<li><button type="button" data-soon="${m.id}"><span class="who">${esc(m.name)}</span><span class="when">${rel(n.date)}, ${n.time} <span class="arr" aria-hidden="true">→</span></span><span class="what">${esc(svc(n.s).name)} · ${B.price(svc(n.s))}</span></button></li>`
       : `<li class="soon-none">${esc(m.name)}: in den nächsten Wochen ausgebucht</li>`).join('');
-    $('#team-l').innerHTML = list.map(([m, n]) => `<li class="rv in"><p class="nm">${esc(m.name)}</p><span class="rl">${esc(m.role)}</span><p class="bio">${esc(m.bio || '')}</p>${n ? `<button type="button" class="lnk" data-soon="${m.id}">Nächster freier Termin: ${rel(n.date).toLowerCase()}, ${n.time} Uhr</button>` : ''}</li>`).join('');
+    $('#team-l').innerHTML = list.map(([m, n]) => `<li><p class="nm">${esc(m.name)}</p><span class="rl">${esc(m.role)}</span><p class="bio">${esc(m.bio || '')}</p>${n ? `<button type="button" class="lnk" data-soon="${m.id}">Nächster freier Termin: ${rel(n.date).toLowerCase()}, ${n.time} Uhr</button>` : ''}</li>`).join('');
     soonData = Object.fromEntries(list.map(([m, n]) => [m.id, n]));
   }
   let soonData = {};
@@ -662,13 +735,16 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
     stage.innerHTML = `<h3 id="stage-h" tabindex="-1">${T[cur]}</h3>` + h;
   }
   function go(k, focus = true) {
+    const back = ORDER.indexOf(k) < ORDER.indexOf(cur), h0 = $('#termin').offsetHeight;
     cur = k;
     done.hidden = true;
     stage.hidden = false;
     renderSum();
     renderStage();
-    anim(stage, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }]);
-    if (k === 't') $$('.time', stage).forEach((b, i) => anim(b, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: Math.min(i, 16) * 18 }));
+    // neuer Schritt gleitet weich herein (zurück: von links)
+    anim(stage, [{ opacity: 0, transform: `translateX(${back ? -28 : 28}px)` }, { opacity: 1, transform: 'none' }], { duration: 560, easing: K });
+    $$('.opt,.day:not(:disabled),.time', stage).forEach((b, i) => anim(b, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 80 + Math.min(i, 14) * (k === 't' ? 40 : 30), easing: K }));
+    flip(h0);
     if (focus) {
       const top = $('#termin').getBoundingClientRect().top;
       if (top < -40 || top > innerHeight * 0.5) $('#termin').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
@@ -677,14 +753,20 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
   }
   const toBooking = (pre) => { Object.assign(st, { s: null, m: null, d: null, t: null }, pre); go(pre.t ? 'f' : pre.s ? 'm' : 's'); };
 
+  let picking = 0;
   stage.addEventListener('click', (e) => {
     const b = e.target.closest('button[type=button]');
-    if (!b || b.disabled) return;
+    if (!b || b.disabled || picking) return;
+    // erst die Auswahl sichtbar einrasten lassen, dann weiter
+    if (!calm && b.matches('.opt,.day,.time')) { $$('[aria-pressed]', stage).forEach((x) => x.setAttribute('aria-pressed', x === b)); picking = setTimeout(() => { picking = 0; pick(b); }, 260); }
+    else pick(b);
+  });
+  function pick(b) {
     if (b.dataset.s) { if (st.s !== b.dataset.s) { st.s = b.dataset.s; if (st.m && !mst(st.m).services.includes(st.s)) st.m = null; st.d = st.t = null; } go('m'); }
     else if (b.dataset.m) { if (st.m !== b.dataset.m) { st.m = b.dataset.m; st.d = st.t = null; } go('d'); }
     else if (b.dataset.d) { if (st.d !== b.dataset.d) { st.d = b.dataset.d; st.t = null; } go('t'); }
     else if (b.dataset.t) { st.t = b.dataset.t; go('f'); }
-  });
+  }
   sum.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b && !b.disabled) go(b.dataset.go); });
 
   const fieldFor = (msg) => (/Namen/.test(msg) ? 'f-name' : /Telefon/.test(msg) ? 'f-tel' : /E-Mail/.test(msg) ? 'f-mail' : /Datenverarbeitung/.test(msg) ? 'f-ok' : '');
@@ -706,13 +788,20 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
     showDone(r.booking);
   });
   function showDone(b) {
+    const h0 = $('#termin').offsetHeight;
     stage.hidden = true;
     sum.innerHTML = '';
     done.hidden = false;
-    done.innerHTML = `<span class="done-line" aria-hidden="true"></span><h3>${T.doneH(b)}</h3><p>${T.doneP(b)}</p><p>${T.note}</p>
+    done.innerHTML = `<svg class="tick" viewBox="0 0 56 56" aria-hidden="true"><circle pathLength="1" cx="28" cy="28" r="26"/><path pathLength="1" d="M18 29l7 7 14-15"/></svg><span class="done-line" aria-hidden="true"></span><h3><span class="ln"><span>${T.doneH(b)}</span></span></h3><p>${T.doneP(b)}</p><p>${T.note}</p>
       <div class="send"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">In Kalender eintragen</a><button class="btn-q" type="button" id="again">${T.again}</button></div>`;
-    anim($('.done-line', done), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1200, easing: 'cubic-bezier(.65,0,.15,1)' });
-    [...done.children].slice(1).forEach((el, i) => anim(el, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 350 + i * 90 }));
+    // Signatur: Kreis und Häkchen zeichnen sich langsam, Linie öffnet aus der Mitte, Satz steigt aus der Maske, Termin gleitet hinein
+    anim($('.tick circle', done), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, easing: IO });
+    anim($('.tick path', done), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 500, delay: 650, easing: K });
+    anim($('.done-line', done), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1000, delay: 500, easing: IO });
+    anim($('h3 .ln>span', done), [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 1000, delay: 650, easing: K });
+    anim($('h3 + p', done), [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 850, easing: K });
+    [...done.children].slice(4).forEach((el, i) => anim(el, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 1000 + i * 90 }));
+    flip(h0);
     const _r = done.getBoundingClientRect(); if (_r.top < 90 || _r.top > innerHeight * .55) scrollTo({ top: scrollY + _r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); // Bestätigung sichtbar, nicht unter dem Kopf
     done.focus({ preventScroll: true });
     renderSoon(); countMine();
@@ -738,8 +827,19 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
       : `<div class="empty"><p>${T.empty}</p><a class="btn" href="#termin" data-close>Termin reservieren</a></div>`;
   }
   $$('[data-mine]').forEach((b) => b.addEventListener('click', () => { opener = b; ml.textContent = ''; renderMine(); mine.showModal(); }));
+  // Schließen läuft rückwärts, erst danach dialog.close()
+  function shut(d) {
+    if (!d.open || d.dataset.x) return;
+    const flipA = d === lb && lbOpener && flipBox(lbOpener, true);
+    const kf = d === mine && innerWidth <= 560 ? [{ transform: 'none' }, { transform: 'translateY(100%)' }] : d === mine ? [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }] : [{ opacity: 1 }, { opacity: 0 }];
+    const a = anim(d, kf, { duration: 340, easing: IO, fill: 'forwards' });
+    if (!a) return d.close();
+    d.dataset.x = 1;
+    let bd; try { bd = d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 340, pseudoElement: '::backdrop', fill: 'forwards' }); } catch {}
+    a.onfinish = () => { delete d.dataset.x; d.close(); a.cancel(); bd && bd.cancel(); flipA && flipA.cancel(); };
+  }
   mine.addEventListener('click', (e) => {
-    if (e.target === mine || e.target.closest('[data-close]')) return mine.close();
+    if (e.target === mine || e.target.closest('[data-close]')) return shut(mine);
     const li = e.target.closest('li[data-id]');
     if (!li) return;
     if (e.target.closest('[data-ask]')) {
@@ -752,9 +852,12 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
     } else if (e.target.closest('[data-yes]')) {
       const b = B.mine().find((x) => x.id === li.dataset.id);
       B.cancel(li.dataset.id);
-      renderMine(); countMine(); renderSoon();
+      countMine(); renderSoon();
       if (b) ml.textContent = T.cancelled(b);
-      (mb.querySelector('[data-ask]') || mb.querySelector('.btn') || $('[data-close]', mine)).focus();
+      const after = () => { renderMine(); (mb.querySelector('[data-ask]') || mb.querySelector('.btn') || $('[data-close]', mine)).focus(); };
+      // der Eintrag fällt sanft heraus
+      const a = anim(li, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(16px) scale(.98)' }], { duration: 480, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+      a ? (a.onfinish = after) : after();
     }
   });
   mine.addEventListener('close', () => opener && opener.focus());
@@ -764,6 +867,17 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
   const lb = $('#lb'), lbi = $('#lb-img'), box = $('#lb-box');
   const items = $$('[data-lb]');
   let li = 0, lbOpener = null;
+  // Lightbox: Foto wächst aus dem Thumbnail (FLIP über die Bounding-Box) und schrumpft zurück
+  function flipBox(it, out) {
+    if (calm) return null;
+    const t = it.getBoundingClientRect(), r = box.getBoundingClientRect();
+    if (!t.width || !r.width || t.bottom < 0 || t.top > innerHeight) return null;
+    const s = Math.max(t.width / r.width, t.height / r.height);
+    const ix = Math.max(0, (r.width - t.width / s) / 2), iy = Math.max(0, (r.height - t.height / s) / 2);
+    const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2);
+    const a = { transform: `translate(${dx}px,${dy}px) scale(${s})`, clipPath: `inset(${iy}px ${ix}px)` }, z = { transform: 'none', clipPath: 'inset(0px 0px)' };
+    return box.animate(out ? [z, a] : [a, z], { duration: out ? 340 : 640, easing: out ? IO : K, fill: out ? 'forwards' : 'none' });
+  }
   function show(i, dir = 0) {
     li = (i + items.length) % items.length;
     const it = items[li], im = $('img', it);
@@ -773,11 +887,12 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
     lbi.style.transformOrigin = it.style.getPropertyValue('--o') || '50% 50%';
     lbi.style.transform = `scale(${it.style.getPropertyValue('--z') || 1})`;
     $('#lb-n').textContent = `${li + 1} / ${items.length}`;
-    if (dir) anim(box, [{ opacity: 0, transform: `translateX(${dir * 30}px)` }, { opacity: 1, transform: 'none' }], { duration: 320 });
+    if (dir) anim(box, [{ opacity: 0, transform: `translateX(${dir * 48}px)` }, { opacity: 1, transform: 'none' }], { duration: 560, easing: K });
   }
-  items.forEach((it, i) => it.addEventListener('click', () => { lbOpener = it; show(i); lb.showModal(); }));
+  items.forEach((it, i) => it.addEventListener('click', () => { lbOpener = it; show(i); lb.showModal(); flipBox(it); }));
+  [mine, lb].forEach((d) => d.addEventListener('cancel', (e) => { e.preventDefault(); shut(d); }));
   lb.addEventListener('click', (e) => {
-    if (e.target.closest('[data-close]') || e.target === lb || e.target.id === 'lb-fig') return lb.close();
+    if (e.target.closest('[data-close]') || e.target === lb || e.target.id === 'lb-fig') return shut(lb);
     if (e.target.closest('[data-prev]')) show(li - 1, -1);
     if (e.target.closest('[data-next]')) show(li + 1, 1);
   });
@@ -793,9 +908,13 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
   const gf = $('#gf'), gs = $('#gf-s');
   gs.innerHTML += C.services.map((s) => `<option value="${s.id}">${esc(s.name)} · ${B.price(s)}</option>`).join('');
   const giftVal = () => (gs.value ? svc(gs.value).name : ($('input[name=v]:checked', gf)?.value || 80) + ' €');
+  let lastV = null;
   function preview() {
-    const v = $('#c-v');
-    v.textContent = giftVal();
+    const v = $('#c-v'), nv = giftVal();
+    // neuer Betrag gleitet herein, die Karte kippt dabei kaum merklich
+    if (lastV !== null && nv !== lastV) { anim(v, [{ opacity: 0, transform: 'translateY(.25em)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: K }); anim($('#gutschein .card'), [{ transform: 'rotate(0)' }, { transform: 'rotate(-1.2deg) translateY(-4px)' }, { transform: 'none' }], { duration: 900, easing: 'ease-in-out' }); }
+    lastV = nv;
+    v.textContent = nv;
     v.style.fontSize = gs.value ? 'clamp(32px,3.2vw,46px)' : '';
     $('#c-f').textContent = 'Für ' + ($('#gf-n').value.trim() || 'Sie');
     $('#c-w').textContent = $('#gf-w').value.trim();
@@ -812,14 +931,43 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
     ok.innerHTML = `<b>Reserviert.</b>${T.gift(giftVal(), name)} <br><button type="button" class="lnk" id="gf-more" style="background:none;border:0;padding:0">Weiteren Gutschein</button>`;
     gf.hidden = true; ok.hidden = false; ok.focus();
     anim(ok, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500 });
+    // „gedruckt“: der Kartentext läuft von oben neu aus, dann legt sich das Siegel auf
+    const card = $('#gutschein .card');
+    card.insertAdjacentHTML('beforeend', '<p class="stamp">reserviert</p>');
+    anim($('.card-t', card), [{ clipPath: 'inset(0 0 100% 0)', opacity: .4 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], { duration: 1100, easing: IO });
+    anim($('.stamp', card), [{ opacity: 0, transform: 'scale(1.12)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 900, easing: K });
   });
-  $('#gutschein').addEventListener('click', (e) => { if (e.target.id === 'gf-more') { gf.reset(); preview(); $('#gf-ok').hidden = true; gf.hidden = false; $('#gf-n').focus(); } });
+  $('#gutschein').addEventListener('click', (e) => { if (e.target.id === 'gf-more') { $$('#gutschein .stamp').forEach((x) => x.remove()); gf.reset(); preview(); $('#gf-ok').hidden = true; gf.hidden = false; $('#gf-n').focus(); } });
   preview();
 
   /* ---- Kopfzeile, Mobile-Leiste, Reveals ---- */
   const hd = $('#hd'), mbar = $('#mbar');
-  const onScroll = () => hd.classList.toggle('solid', scrollY > 40);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Kopfzeile: weg beim Runterscrollen (nur echte Nutzer-Eingabe), zurück beim Hochscrollen; bleibt bei offenen Dialogen
+  let lastY = scrollY, userAt = 0, tick = 0;
+  ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, () => (userAt = performance.now()), { passive: true }));
+  const nav = $('.nav'), links = $$('a', nav), ind = document.createElement('i');
+  ind.className = 'ind'; ind.setAttribute('aria-hidden', 'true'); nav.append(ind);
+  let act = null;
+  const navAct = () => {
+    const y = innerHeight * 0.4;
+    const a = links.find((l) => { const r = $(l.getAttribute('href'))?.getBoundingClientRect(); return r && r.top < y && r.bottom > y; }) || null;
+    if (a === act) return;
+    links.forEach((l) => l.classList.toggle('on', l === a));
+    if (a) { if (!act) ind.style.transition = 'opacity .2s'; ind.style.transform = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth / 100})`; ind.offsetWidth; ind.style.transition = ''; }
+    ind.style.opacity = a ? 1 : 0;
+    act = a;
+  };
+  const onScroll = () => {
+    tick = 0;
+    const y = scrollY, d = y - lastY;
+    hd.classList.toggle('solid', y > 40);
+    if (calm || mine.open || lb.open || y < innerHeight * 0.6 || d < -4) hd.classList.remove('up');
+    else if (d > 4 && performance.now() - userAt < 500 && !hd.contains(document.activeElement)) hd.classList.add('up');
+    lastY = y;
+    navAct();
+  };
+  addEventListener('scroll', () => { tick ||= requestAnimationFrame(onScroll); }, { passive: true }); onScroll();
+  hd.addEventListener('focusin', () => hd.classList.remove('up'));
   let bookSeen = false, typing = false;
   const bar = () => mbar.classList.toggle('off', bookSeen || typing || mine.open || lb.open);
   new IntersectionObserver((en) => { bookSeen = en[0].isIntersecting; bar(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('#termin'));
@@ -827,8 +975,41 @@ html.js .ri.in > img{transform:scale(var(--z,1))}
   addEventListener('focusout', () => { typing = false; setTimeout(bar, 50); });
   if (window.visualViewport) visualViewport.addEventListener('resize', () => { typing = visualViewport.height < innerHeight * 0.75 || document.activeElement?.matches('input,textarea,select'); bar(); });
   [mine, lb].forEach((d) => d.addEventListener('close', bar));
-  const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.rv,.ri').forEach((el) => io.observe(el));
+  // Reveals: Überschriften werden für den Auftritt in Zeilen zerlegt und danach wieder zu reinem Text
+  const split = (h) => {
+    const t = h.textContent.trim();
+    h.innerHTML = t.split(/\s+/).map((w) => `<span>${esc(w)}</span>`).join(' ');
+    const L = []; let top = null;
+    [...h.children].forEach((w) => { if (w.offsetTop !== top) { L.push([]); top = w.offsetTop; } L.at(-1).push(w.textContent); });
+    h.innerHTML = L.map((l, i) => `<span class="ln"><span style="--i:${i}">${esc(l.join(' '))}</span></span>`).join('');
+    h.classList.add('sp');
+    setTimeout(() => { h.textContent = t; }, 1300 + L.length * 90);
+  };
+  const reveal = (el, now) => {
+    if (el.classList.contains('in')) return;
+    io.unobserve(el);
+    if (now) { el.classList.add('now'); setTimeout(() => el.classList.remove('now'), 120); }
+    else if (el.classList.contains('rh')) { split(el); el.offsetWidth; }
+    el.classList.add('in');
+  };
+  const io = new IntersectionObserver((en) => en.forEach((x) => x.isIntersecting && reveal(x.target)), { rootMargin: '0px 0px -10% 0px' });
+  if (!calm) $$('.h2.rv').forEach((h) => h.classList.replace('rv', 'rh'));
+  $$('#strip .g').forEach((g, i) => g.style.setProperty('--d', i * 0.09 + 's'));
+  $$('.st').forEach((l) => [...l.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 10))));
+  const R = '.rv,.rh,.ri,.st';
+  $$(R).forEach((el) => io.observe(el));
+  // Sicherung: was nach 3 s schon oberhalb liegt, ohne je im Bild gewesen zu sein, wird sofort gezeigt
+  let sw = 0;
+  const sweep = () => { sw = 0; $$(R).forEach((el) => { if (!el.classList.contains('in') && el.getBoundingClientRect().bottom < 0) reveal(el, true); }); };
+  setTimeout(() => { sweep(); addEventListener('scroll', () => { sw ||= requestAnimationFrame(sweep); }, { passive: true }); }, 3000);
+  // Parallax-Fallback ohne animation-timeline: rAF, nur solange sichtbar
+  if (!calm && !CSS.supports('animation-timeline: view()')) {
+    const seen = new Set(), pio = new IntersectionObserver((en) => en.forEach((x) => (x.isIntersecting ? seen.add(x.target) : seen.delete(x.target))));
+    $$('.px').forEach((el) => pio.observe(el.parentElement === document.body ? el : el.parentElement));
+    let pt = 0;
+    const par = () => { pt = 0; seen.forEach((w) => { const r = w.getBoundingClientRect(), el = w.matches('.px') ? w : $('.px', w), pr = (innerHeight - r.top) / (innerHeight + r.height); el.style.translate = `0 calc(${(pr * 2 - 1).toFixed(3)} * var(--p))`; }); };
+    addEventListener('scroll', () => { pt ||= requestAnimationFrame(par); }, { passive: true });
+  }
 })();
 </script>
 </body>

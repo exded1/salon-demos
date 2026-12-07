@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b2c15'/%3E%3Cpath d='M16 7c-4 5-4 13 0 18m0-18c4 5 4 13 0 18' fill='none' stroke='%23f3e8dd' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=literata:400,500,600|mulish:400,500,600,700&display=swap">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('mo')</script>
 <style>
 :root{
   --ground:#fdfaf6;--paper:#fff;--clay:#efdfcf;--lehm:#f3e6d9;--ink:#2b1d16;--soft:#5d4537;--line:rgb(43 29 22/.14);
@@ -394,6 +394,86 @@ img[src="img/hero.webp"]{view-transition-name:hero}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .rv{clip-path:none}
 }
+/* ===== Bewegung (Motion-Pass 2): alles nur unter html.mo = JS an und keine reduzierte Bewegung ===== */
+:root{--pa:8%}
+@media (max-width:699px){:root{--pa:4%}}
+.mo .top{transition:transform .4s var(--eo)}
+.mo .top.up{transform:translateY(-100%)}
+.nav .ind{display:none}
+@media (min-width:900px){.mo .nav{position:relative}.mo .nav .ind{display:block;position:absolute;left:0;bottom:4px;width:1px;height:2px;background:var(--henna);transform-origin:0 50%;opacity:0;pointer-events:none;transition:transform .55s var(--eo),opacity .3s ease}}
+.mo .btn{position:relative;isolation:isolate;overflow:hidden}
+.mo .btn::before{content:'';position:absolute;inset:0;z-index:-1;background:currentColor;opacity:.13;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--eo)}
+.mo .lnk{position:relative}
+.mo .lnk::after{content:'';position:absolute;left:0;right:0;top:calc(50% + .72em);height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--eo)}
+@media (hover:hover) and (pointer:fine){.mo .btn:hover::before{transform:none}.mo .lnk:hover{text-decoration-color:transparent}.mo .lnk:hover::after{transform:none}}
+.mo .btn[aria-busy=true]::before{animation:busy 1.3s var(--io) infinite}
+@keyframes busy{0%{transform:scaleX(0);transform-origin:0 50%}50%{transform:scaleX(1);transform-origin:0 50%}50.1%{transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+.mo .sp .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .04em;margin:-.1em -.04em}
+.mo .sp .wd>span{display:inline-block;transform:translateY(118%);transition:transform var(--hd-dur,1s) var(--hd-ease) calc(var(--l,0)*90ms)}
+.mo .sp.in .wd>span{transform:none}
+.mo .rvx{opacity:0;transform:var(--from)}
+.mo .rvx.in{opacity:1;transform:none;transition:opacity .7s var(--eo) calc(var(--i,0)*55ms),transform var(--rv-dur,.9s) var(--rv-ease) calc(var(--i,0)*55ms)}
+.mo .rv img{scale:1.15;transition:scale 1.6s var(--rv-ease)}
+.mo .rv.in img{scale:1}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .mo .px{animation:px auto linear both;animation-timeline:view();animation-range:cover}
+  .mo .pxo{animation:pxo auto linear both;animation-timeline:view();animation-range:exit}
+}}
+@keyframes px{from{translate:0 calc(var(--pa)*-1)}to{translate:0 var(--pa)}}
+@keyframes pxo{from{translate:0 0}to{translate:0 calc(var(--pa)*1.4)}}
+.mo .pane{animation:none}
+.mo .buchen{position:relative;z-index:1}
+.mo .time{animation:tIn .45s var(--eo) both;animation-delay:calc(min(var(--i),16)*32ms)}
+.mo .opt[aria-pressed=true],.mo .day[aria-pressed=true],.mo .time[aria-pressed=true]{animation:pick .38s var(--eo)}
+@keyframes pick{from{transform:scale(.94)}}
+@keyframes band{from{transform:scaleX(0)}}
+@keyframes dIn{from{opacity:0;transform:translateX(-16px)}}
+.mo .done dl>*{animation:dIn .6s var(--eo) both}
+.mo .done dl>:nth-child(-n+2){animation-delay:.6s}
+.mo .done dl>:nth-child(n+3):nth-child(-n+4){animation-delay:.68s}
+.mo .done dl>:nth-child(n+5):nth-child(-n+6){animation-delay:.76s}
+.mo .done dl>:nth-child(n+7){animation-delay:.84s}
+@supports (interpolate-size:allow-keywords) and selector(::details-content){
+  .mo .qs{interpolate-size:allow-keywords}
+  .mo details::details-content{block-size:0;overflow-y:clip;transition:block-size .42s var(--eo),content-visibility .42s allow-discrete}
+  .mo details[open]::details-content{block-size:auto}
+}
+.mo .status:not(:empty)::before{content:'';display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:currentColor;vertical-align:.08em;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{opacity:.3;transform:scale(.72)}}
+.mo dialog,.mo dialog::backdrop{transition:none}
+.mo .lb{background:transparent}
+.mo .lb .frame.sw{animation:none}
+@media (max-width:699px){.mo #mine{margin:auto 0 0;max-width:none;width:100%;max-height:88dvh;border-radius:20px 20px 0 0}.mo #mine .dlg{padding-bottom:calc(28px + env(safe-area-inset-bottom))}}
+.mo .mine-list .ask,.mo .empty{animation:fade .3s var(--eo)}
+/* Wurzelwerk: organisch – wächst von unten, das Henna-Band füllt sich */
+:root{--grow:cubic-bezier(.2,.75,.25,1)}
+.mo{--hd-ease:var(--grow);--rv-ease:var(--grow);--from:translateY(20px) scale(.96)}
+.mo .rvx{transform-origin:50% 100%}
+.mo .hero-v .ph{animation:hGrow 1.25s var(--grow) both;transform-origin:50% 100%}
+@keyframes hGrow{from{clip-path:inset(100% 0 0 0);transform:scale(1.12)}to{clip-path:inset(0);transform:none}}
+.mo .hero .lead,.mo .hero .cta{animation-duration:.8s}
+.mo .soon{animation:fade .6s var(--eo) .6s both}
+.mo .soon li{animation:fade .55s var(--grow) .68s both}
+.mo .soon li:nth-child(2){animation-delay:.74s}.mo .soon li:nth-child(3){animation-delay:.8s}.mo .soon li:nth-child(4){animation-delay:.86s}
+.mo .hero-v,.mo .farbe .ph,.mo .team .ph,.mo .besuch .ph{overflow:clip}
+.mo .farbe .ph img{top:-8%;height:116%}
+.mo .rv{clip-path:inset(100% 0 0 0)}
+.mo .mos .rv{clip-path:none}
+.mo .mos .rv::after{content:'';position:absolute;inset:0;background:var(--ground);pointer-events:none;transform-origin:50% 0;transition:transform 1.15s var(--io)}
+.mo .mos .rv.in::after{transform:scaleY(0)}
+.mo .mos img{transition:transform .7s var(--eo),scale 1.6s var(--grow)}
+.mo .mos .rv:nth-child(2)::after{transition-delay:.07s}.mo .mos .rv:nth-child(3)::after{transition-delay:.14s}.mo .mos .rv:nth-child(4)::after{transition-delay:.21s}.mo .mos .rv:nth-child(5)::after{transition-delay:.28s}
+.mo .mixer input{clip-path:inset(-14px 100% -14px -14px);transition:clip-path 1.4s var(--grow) .25s}
+.mo .mixer.in input{clip-path:inset(-14px -14px -14px -14px)}
+@keyframes tIn{from{opacity:0;transform:translateY(10px) scale(.92)}}
+.mo .time{transform-origin:50% 100%}
+.mo .done .seal circle{animation:sGrow .8s var(--grow) both;transform-origin:50% 100%}
+@keyframes sGrow{from{opacity:0;transform:scale(.3)}}
+.mo .done .seal path{animation-delay:.45s;animation-duration:.7s}
+.mo .done h3{animation:fade .7s var(--eo) .2s both}
+.mo .done h3::after{content:'';display:block;width:min(260px,70%);height:4px;margin-top:20px;border-radius:2px;background:linear-gradient(90deg,#c4612c,#8c3b20,#3e2417,#1f1a1c);transform-origin:0 50%;animation:band 1.2s var(--grow) .5s both}
+.mo .done .cta{animation:fade .6s var(--eo) .95s both}
+.mo .lb::backdrop{background:#160f0b}
 </style>
 </head>
 <body>
@@ -892,6 +972,171 @@ const bio = new IntersectionObserver((es) => { es.forEach((e) => (vis[e.target._
 [[$('.hero'), 'hero'], [$('#buchen'), 'bk'], [$('.foot'), 'foot']].forEach(([el, k]) => { el._k = k; bio.observe(el); });
 document.addEventListener('focusin', (e) => { typing = e.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea'); upd(); });
 document.addEventListener('focusout', () => { typing = false; setTimeout(upd, 50); });
+})();
+</script>
+<script>
+/* ---- Bewegung (Motion-Pass 2) – läuft nur mit html.mo, sonst bleibt alles wie es ist ---- */
+(() => {
+if (!document.documentElement.classList.contains('mo')) return;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const EO = 'cubic-bezier(.23,1,.32,1)';
+const P = {
+  split: 'main h2',
+  groups: [['.intro .wrap', ':scope > blockquote'], ['.pl ul', ':scope > li'], ['.ppl', ':scope > li'], ['.qs', ':scope > details'], ['.hours', ':scope > li'], ['.gs-g', ':scope > .card']],
+  solo: ['.mixer'],
+  px: '.farbe .ph img, .team .ph img, .besuch .ph img', pxo: '.hero-v img',
+  pane: (d) => [{ opacity: 0, transform: `translateX(${d * 22}px) scale(.985)` }, { opacity: 1, transform: 'none' }], paneMs: 520, paneEase: 'cubic-bezier(.2,.75,.25,1)',
+  drop: [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(22px) rotate(-1.5deg)' }],
+  tilt: [{ transform: 'rotate(-1.8deg) translateY(-6px)' }, { transform: 'none' }],
+  sw: 56,
+};
+const mob = () => innerWidth < 700;
+const fin = (as) => Promise.all(as.map((a) => a.finished)).catch(() => {});
+
+/* Reveals: Überschriften wortweise aus der Maske, Listen gestaffelt, jedes Element nur einmal */
+const pend = new Set();
+const lines = (h) => { let y = null, l = -1; $$('.wd', h).forEach((w) => { if (w.offsetTop !== y) { y = w.offsetTop; l++; } w.style.setProperty('--l', l); }); };
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && reveal(e.target)), { rootMargin: '0px 0px -8% 0px' });
+const reveal = (g) => { io.unobserve(g); pend.delete(g); g._r.forEach((el) => { if (el.classList.contains('sp')) lines(el); el.classList.add('in'); }); };
+const watch = (els, g) => { if (!g || !els.length) return; (g._r ||= []).push(...els); pend.add(g); io.observe(g); };
+$$(P.split).filter((h) => !h.closest('.soon,dialog')).forEach((h) => {
+  h.innerHTML = h.textContent.trim().split(/\s+/).map((w) => `<span class="wd"><span>${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span></span>`).join(' ');
+  h.classList.add('sp'); watch([h], h);
+});
+P.groups.forEach(([g, s]) => $$(g).forEach((c) => { const it = $$(s, c); it.forEach((x, i) => { x.classList.add('rvx'); x.style.setProperty('--i', i); }); watch(it, c); }));
+P.solo.forEach((s) => $$(s).forEach((x) => watch([x], x)));
+// Sicherung: was nach 3 s schon oberhalb liegt, ohne je im Bild gewesen zu sein, wird sofort gezeigt
+const sweep = () => { pend.forEach((g) => g.getBoundingClientRect().bottom < 0 && reveal(g)); $$('.rv:not(.in)').forEach((x) => x.getBoundingClientRect().bottom < 0 && x.classList.add('in')); };
+let swt = 0;
+setTimeout(() => { sweep(); addEventListener('scroll', () => { swt ||= requestAnimationFrame(() => { swt = 0; sweep(); }); }, { passive: true }); }, 3000);
+
+/* Parallax: CSS-Scroll-Timeline, sonst rAF nur für sichtbare Fotos */
+$$(P.px).forEach((i) => i.classList.add('px')); $$(P.pxo).forEach((i) => i.classList.add('pxo'));
+if (!CSS.supports('animation-timeline: view()')) {
+  const on = new Set(); let tk = 0;
+  const run = () => {
+    tk = 0; const vh = innerHeight, pa = mob() ? 4 : 8;
+    on.forEach((i) => {
+      const r = i.parentElement.getBoundingClientRect(), c = (v) => Math.min(Math.max(v, 0), 1);
+      const y = i.classList.contains('pxo') ? c(-r.top / r.height) * pa * 1.4 : (c((vh - r.top) / (vh + r.height)) * 2 - 1) * pa;
+      i.style.translate = `0 ${y.toFixed(2)}%`;
+    });
+  };
+  const po = new IntersectionObserver((es) => { es.forEach((e) => on[e.isIntersecting ? 'add' : 'delete'](e.target._i)); run(); });
+  $$('.px,.pxo').forEach((i) => { i.parentElement._i = i; po.observe(i.parentElement); });
+  addEventListener('scroll', () => { tk ||= requestAnimationFrame(run); }, { passive: true });
+}
+
+/* Kopfzeile: weicht beim Runterscrollen (nur echte Nutzer-Scrolls), kommt beim Hochscrollen sofort zurück */
+const top = $('.top'), nav = $('#nav');
+let ly = scrollY, ut = 0, ht = 0;
+['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, () => { ut = performance.now(); }, { passive: true }));
+const hdr = () => {
+  ht = 0; const y = scrollY, dy = y - ly; if (Math.abs(dy) < 6) return; ly = y;
+  const keep = y < 200 || nav.classList.contains('open') || $('dialog[open]') || top.contains(document.activeElement);
+  if (keep || dy < 0) top.classList.remove('up'); else if (performance.now() - ut < 500) top.classList.add('up');
+};
+addEventListener('scroll', () => { ht ||= requestAnimationFrame(hdr); }, { passive: true });
+top.addEventListener('focusin', () => top.classList.remove('up'));
+
+/* Nav: Indikator gleitet zum aktiven Abschnitt */
+const ind = document.createElement('span'); ind.className = 'ind'; ind.setAttribute('aria-hidden', 'true'); nav.append(ind);
+const links = $$('a[href^="#"]', nav), secs = links.map((a) => $(a.hash)).filter(Boolean);
+let act = null;
+const place = () => {
+  if (!act || innerWidth < 900) { ind.style.opacity = 0; return; }
+  const n = nav.getBoundingClientRect(), r = act.getBoundingClientRect();
+  ind.style.opacity = 1; ind.style.transform = `translateX(${r.left - n.left}px) scaleX(${r.width})`;
+};
+const so = new IntersectionObserver((es) => {
+  es.forEach((e) => { e.target._v = e.isIntersecting; });
+  const s = secs.find((x) => x._v); act = s ? links.find((a) => a.hash === '#' + s.id) : null; place();
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach((s) => so.observe(s)); addEventListener('resize', place); document.fonts && document.fonts.ready.then(place);
+
+/* Buchung: Schritt gleitet in Richtung, der Rest der Seite folgt der neuen Höhe per Transform */
+const bk = $('#bk'), sec = $('#buchen'), ORD = ['svc', 'm', 'when', 'data', 'done'];
+let ck = 'svc', sh = sec.offsetHeight;
+new ResizeObserver(() => { sh = sec.offsetHeight; }).observe(sec);
+new MutationObserver(() => {
+  const p = $$('.pane', bk).find((x) => !x.hidden); if (!p || p.dataset.step === ck) return;
+  const d = ORD.indexOf(p.dataset.step) < ORD.indexOf(ck) ? -1 : 1; ck = p.dataset.step;
+  p.animate(P.pane(d), { duration: P.paneMs, easing: P.paneEase });
+  const h = sec.offsetHeight, dh = sh - h, r = sec.getBoundingClientRect(); sh = h;
+  if (Math.abs(dh) > 8 && r.bottom > 0 && Math.min(r.bottom, r.bottom + dh) < innerHeight) {
+    const fl = [$('.foot')]; for (let n = sec.nextElementSibling; n; n = n.nextElementSibling) fl.push(n);
+    fl.forEach((el) => el.animate([{ transform: `translateY(${dh}px)` }, { transform: 'none' }], { duration: P.paneMs, easing: EO }));
+  }
+}).observe(bk, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+
+/* Dialoge: weich auf, Close-Animation läuft vor dialog.close() */
+const nO = HTMLDialogElement.prototype.showModal, nC = HTMLDialogElement.prototype.close;
+const hook = (d, open, close) => {
+  d.showModal = function () { nO.call(d); open(); };
+  d.close = function (v) {
+    if (d._c) return; if (!d.open) return nC.call(d, v);
+    d._c = 1; const as = close();
+    fin(as).then(() => { nC.call(d, v); as.forEach((a) => a.cancel()); d._c = 0; });
+  };
+  d.addEventListener('cancel', (e) => { e.preventDefault(); d.close(); });
+};
+const bd = (d, k, o) => d.animate(k, { ...o, pseudoElement: '::backdrop' });
+const mine = $('#mine'), SHEET = 'cubic-bezier(.32,.72,0,1)';
+hook(mine, () => {
+  mine.animate(mob() ? [{ transform: 'translateY(100%)' }, { transform: 'none' }] : [{ opacity: 0, transform: 'translateY(10px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: mob() ? 460 : 300, easing: mob() ? SHEET : EO });
+  bd(mine, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+}, () => {
+  const o = { duration: mob() ? 280 : 200, easing: mob() ? SHEET : EO, fill: 'forwards' };
+  return [mine.animate(mob() ? [{ transform: 'none' }, { transform: 'translateY(100%)' }] : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], o), bd(mine, [{ opacity: 1 }, { opacity: 0 }], o)];
+});
+// Absagen: der Eintrag fällt erst heraus, dann läuft die eigentliche Absage
+mine.addEventListener('click', (e) => {
+  const y = e.target.closest('[data-yes]'); if (!y || y._go) return;
+  e.stopImmediatePropagation(); y._go = 1;
+  y.closest('li').animate(P.drop, { duration: 320, easing: 'cubic-bezier(.5,0,.75,.4)', fill: 'forwards' }).finished.then(() => y.click());
+}, true);
+
+/* Lightbox: Foto wächst aus dem Thumbnail (FLIP), schrumpft zurück, blättert in Richtung */
+const lb = $('#lb'), fr = $('#lb-f'), tiles = $$('[data-lb]'), cnt = $('#lb-c');
+const idx = () => (parseInt(cnt.textContent, 10) || 1) - 1;
+const flip = (t) => {
+  const a = t && t.getBoundingClientRect(), b = fr.getBoundingClientRect();
+  if (!a || !a.width || !b.width || a.bottom < 0 || a.top > innerHeight || a.right < 0 || a.left > innerWidth) return null;
+  const s = Math.max(a.width / b.width, a.height / b.height), v = Math.max(0, (b.height - a.height / s) / 2), w = Math.max(0, (b.width - a.width / s) / 2);
+  return [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${s})`, clipPath: `inset(${v}px ${w}px)` }, { transform: 'none', clipPath: 'inset(0px 0px)' }];
+};
+const ui = (k, o) => $$('.dlg-h,.nav-b', lb).map((e) => e.animate(k, o));
+let lo = 0, l0 = 0;
+hook(lb, () => {
+  lo = 1; l0 = idx();
+  fr.animate(flip(tiles[l0]) || [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: EO });
+  bd(lb, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+  ui([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 160, easing: 'ease-out', fill: 'backwards' });
+}, () => {
+  const k = flip(tiles[idx()]), o = { duration: 320, easing: EO, fill: 'forwards' };
+  return [fr.animate(k ? [k[1], k[0]] : [{ opacity: 1 }, { opacity: 0, transform: 'scale(.96)' }], o), bd(lb, [{ opacity: 1 }, { opacity: 0 }], o), ...ui([{ opacity: 1 }, { opacity: 0 }], { ...o, duration: 160 })];
+});
+new MutationObserver(() => {
+  const i = idx(), n = tiles.length; if (lo || !lb.open) { lo = 0; l0 = i; return; }
+  const d = (i - l0 + n) % n === 1 ? 1 : -1; l0 = i;
+  fr.animate([{ opacity: 0, transform: `translateX(${d * P.sw}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: EO });
+}).observe(cnt, { childList: true, characterData: true, subtree: true });
+
+/* Gutschein: Betrag rollt, Kärtchen kippt kurz; beim Reservieren wird es „gedruckt“ */
+const amt = $('#c-amt'), card = $('.card'), gok = $('#gs-ok');
+let a0 = amt.textContent;
+const num = (t) => parseInt(t, 10) || 999;
+new MutationObserver(() => {
+  const t = amt.textContent; if (t === a0) return;
+  const d = num(t) >= num(a0) ? 1 : -1; a0 = t;
+  amt.animate([{ opacity: 0, transform: `translateY(${d * 45}%)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EO });
+  card.animate(P.tilt, { duration: 700, easing: EO });
+}).observe(amt, { childList: true, characterData: true, subtree: true });
+new MutationObserver(() => {
+  if (gok.hidden) return;
+  card.animate([{ clipPath: 'inset(0 0 100% 0)', transform: 'translateY(-28px)' }, { clipPath: 'inset(0 0 0% 0)', transform: 'none' }], { duration: 900, easing: P.paneEase });
+  [...gok.children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 250 + i * 70, easing: EO, fill: 'backwards' }));
+}).observe(gok, { attributes: true, attributeFilter: ['hidden'] });
 })();
 </script>
 </body>

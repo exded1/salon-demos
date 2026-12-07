@@ -23,7 +23,7 @@ img[src="img/hero.webp"] { view-transition-name: hero; }
   --serif:'Big Shoulders Display','Arial Narrow',sans-serif;
   --sans:'Work Sans','Helvetica Neue',Helvetica,sans-serif;
   --g:clamp(20px,5vw,80px);--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);
-  --hd:72px;
+  --hd:72px;--k:cubic-bezier(.7,0,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--hd);background:var(--bg)}
@@ -41,22 +41,28 @@ p{margin:0}
 .skip:focus{top:12px}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 28px;border:0;border-radius:2px;background:var(--tx);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none;transition:transform .16s var(--out),background-color .2s}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 28px;border:0;border-radius:2px;background:var(--tx);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none;transition:transform .16s var(--out),background-color .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hv,#fff);clip-path:inset(0 100% 0 0);transition:clip-path .24s var(--k)}
 .btn:active{transform:scale(.97)}
 .btn-q{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:1px solid rgba(235,231,224,.35);border-radius:2px;background:transparent;font-weight:500;font-size:16px;text-decoration:none;transition:transform .16s var(--out),border-color .2s,background-color .2s}
 .btn-q:active{transform:scale(.97)}
-.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgba(235,231,224,.4);transition:text-decoration-color .2s}
+.lnk{position:relative;display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+.lnk::before,.lnk::after{content:"";position:absolute;left:0;right:0;top:calc(50% + .78em);height:1px;background:currentColor;opacity:.4;pointer-events:none}
+.lnk::after{opacity:1;transform:scaleX(0);transform-origin:left;transition:transform .26s var(--k)}
 @media (hover:hover) and (pointer:fine){
-  .btn:hover{background:#fff}
+  .btn:hover::before{clip-path:inset(0)}
   .btn-q:hover{border-color:var(--tx);background:rgba(235,231,224,.06)}
-  .lnk:hover{text-decoration-color:currentColor}
+  .lnk:hover::after{transform:scaleX(1)}
 }
 
 /* Header */
-.hd{position:fixed;inset:0 0 auto;z-index:40;height:var(--hd);display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:0 var(--g);transition:background-color .35s,box-shadow .35s}
+.hd{position:fixed;inset:0 0 auto;z-index:40;height:var(--hd);display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:0 var(--g);transition:background-color .35s,box-shadow .35s,transform .32s var(--k)}
+.hd.up{transform:translateY(calc(-100% - 2px))}
 .hd.solid{background:rgba(18,18,17,.94);box-shadow:0 1px 0 var(--ln)}
 .logo{font-weight:600;font-size:18px;letter-spacing:.2em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
-.nav{display:flex;gap:clamp(18px,2.4vw,34px)}
+.nav{position:relative;display:flex;gap:clamp(18px,2.4vw,34px)}
+.nav .ind{position:absolute;left:0;bottom:8px;width:100px;height:2px;background:var(--ac);transform-origin:0 0;opacity:0;pointer-events:none;transition:transform .34s var(--k),opacity .2s}
+.nav a.on{opacity:1}
 .nav a,.mine-btn{font-size:15.5px;font-weight:500;text-decoration:none;color:var(--tx);opacity:.82;min-height:44px;display:flex;align-items:center;transition:opacity .2s}
 .mine-btn{background:none;border:0;padding:0;gap:8px}
 .mine-btn .cnt{min-width:22px;height:22px;border-radius:11px;background:var(--ac);color:var(--bg);font-size:13px;font-weight:600;display:inline-grid;place-items:center;padding:0 6px}
@@ -66,7 +72,7 @@ p{margin:0}
 @media (max-width:560px){.hd .btn{display:none}.hd{gap:12px}}
 
 /* Hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;overflow:clip;isolation:isolate}
 .hero-ph{position:absolute;inset:0;z-index:-1}
 .hero-ph img{width:100%;height:100%;object-fit:cover;object-position:56% 50%}
 .hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,17,.55) 0,rgba(18,18,17,0) 22%,rgba(18,18,17,0) 42%,rgba(18,18,17,.92) 88%),linear-gradient(90deg,rgba(18,18,17,.6),rgba(18,18,17,0) 60%)}
@@ -107,7 +113,7 @@ p{margin:0}
 .intro .big + p{margin-top:28px;max-width:46ch;color:#cfc9c0}
 .sig{margin-top:30px;font-size:16px;color:var(--mu)}
 .sig::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:5px;margin-right:12px}
-.intro-ph{margin:0;height:min(88vh,920px);overflow:hidden}
+.intro-ph{margin:0;height:min(88vh,920px);overflow:hidden;overflow:clip}
 .intro-ph img{width:100%;height:100%;object-fit:cover;object-position:40% 45%}
 @media (max-width:860px){
   .intro{grid-template-columns:1fr;padding-right:var(--g)}
@@ -215,12 +221,18 @@ p{margin:0}
 .err{color:#f0a48d;margin-top:18px;min-height:1px}
 .err:empty{display:none}
 .send{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
-.send .btn[aria-busy="true"]{pointer-events:none;opacity:.8}
-.send .btn[aria-busy="true"]::after{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.send .btn[aria-busy="true"]{pointer-events:none}
+.send .btn[aria-busy="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ac);transform-origin:left;animation:load 1.4s var(--out) both}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(.92)}}
+/* Auswahl: Akzentkante wischt von links hinein */
+.opt,.day,.time{position:relative}
+.opt::after,.day::after,.time::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:3px;background:var(--ac);clip-path:inset(0 100% 0 0);transition:clip-path .22s var(--k);pointer-events:none}
+.opt[aria-pressed="true"]::after,.day[aria-pressed="true"]::after,.time[aria-pressed="true"]::after{clip-path:inset(0)}
 .send p{font-size:15px;color:var(--mu)}
 .done{outline:none}
-.done-line{display:block;width:100%;height:2px;margin-bottom:36px;background:var(--ac);transform-origin:left}
+.done-top{display:flex;align-items:center;gap:18px;margin-bottom:36px}
+.done-line{display:block;flex:1;height:2px;background:var(--ac);transform-origin:left}
+.tick{width:36px;height:36px;flex:none;fill:none;stroke:var(--ac);stroke-width:2.6;stroke-linecap:square;stroke-dasharray:1}
 .done h3{font-size:clamp(44px,5vw,80px);margin-bottom:24px}
 .done p{max-width:46ch;color:#d3cdc4}
 .done p + p{margin-top:12px;color:var(--mu)}
@@ -251,8 +263,7 @@ p{margin:0}
 .gf label{display:grid;gap:8px;font-size:15px;color:var(--ink2)}
 .gf select,.gf input,.gf textarea{width:100%;min-height:52px;padding:12px 14px;background:#e6e2da;border:1px solid rgba(21,20,19,.28);border-radius:2px;color:var(--ink);font-size:17px}
 .gf textarea{min-height:88px;resize:vertical}
-.gf .btn{background:var(--ink);color:var(--bone);justify-self:start}
-@media (hover:hover) and (pointer:fine){.gf .btn:hover{background:#000}}
+.gf .btn{background:var(--ink);color:var(--bone);justify-self:start;--hv:#000}
 .gf-ok{padding:20px 22px;background:#cbc5ba;border-radius:2px;color:var(--ink)}
 .gf-ok b{display:block;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.1;margin-bottom:6px}
 .card{position:relative;aspect-ratio:1.6;background:var(--bg) url("img/work-1.webp") right 30%/52% auto no-repeat;color:var(--tx);padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.2);overflow:hidden}
@@ -263,11 +274,12 @@ p{margin:0}
 .card .cf{margin-top:14px;font-size:16px}
 .card .cw{font-style:italic;font-size:clamp(18px,1.8vw,24px);line-height:1.25;color:#d3cdc4;max-width:20ch;margin-top:6px;min-height:1.25em;overflow-wrap:anywhere}
 .card .ca{margin-top:18px;font-size:13px;color:var(--mu)}
+.card .stamp{position:absolute;top:clamp(18px,2.6vw,34px);right:clamp(18px,2.6vw,34px);padding:5px 10px;border:2px solid var(--ac);color:var(--ac);font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
 @media (max-width:860px){.gift{grid-template-columns:1fr}}
 @media (max-width:560px){.card{aspect-ratio:auto;min-height:300px;background-size:60% auto;background-position:right 20%}}
 
 /* Besuch */
-.visit-ph{height:min(78vh,820px);overflow:hidden}
+.visit-ph{height:min(78vh,820px);overflow:hidden;overflow:clip}
 .visit-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .visit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:48px clamp(32px,5vw,80px);align-items:start}
 .addr{font-style:normal;font-family:var(--serif);font-weight:600;font-size:clamp(30px,3vw,44px);line-height:1.12;margin-top:32px}
@@ -287,7 +299,8 @@ p{margin:0}
 .faq details:first-child{border-top:1px solid var(--ln)}
 .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:16px 0;cursor:pointer;font-size:19px;font-weight:500}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{position:relative;width:14px;height:14px;flex:none}
+.faq summary i{position:relative;width:14px;height:14px;flex:none;transition:transform .3s var(--k)}
+.faq details[open] summary i{transform:rotate(180deg)}
 .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.5px;background:currentColor;transition:transform .3s var(--out)}
 .faq summary i::after{transform:rotate(90deg)}
 .faq details[open] summary i::after{transform:rotate(0)}
@@ -313,8 +326,16 @@ p{margin:0}
 dialog{padding:0;border:0;color:var(--tx);background:var(--bg2);max-width:none;max-height:none}
 dialog::backdrop{background:rgba(8,8,7,.78)}
 .mine{width:min(560px,100vw);height:100dvh;margin:0 0 0 auto;padding:0}
-.mine[open]{animation:slide .4s var(--out)}
-@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.mine{transform-origin:100% 50%}
+.mine[open]{animation:mIn .34s var(--out)}
+@keyframes mIn{from{transform:scale(.97);opacity:0}}
+dialog[open]::backdrop{animation:fade .3s var(--out)}
+@media (max-width:560px){
+  .mine{width:100vw;height:fit-content;max-height:92dvh;margin:auto 0 0}
+  .mine-in{min-height:0;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  .mine[open]{animation:sheet .42s var(--k)}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
 .mine-in{padding:28px clamp(20px,4vw,40px) 40px;display:flex;flex-direction:column;min-height:100%}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
 .dh h2{font-size:40px}
@@ -334,7 +355,7 @@ dialog::backdrop{background:rgba(8,8,7,.78)}
 .mine .live{margin-top:16px;color:var(--mu)}
 .lb{width:100vw;height:100dvh;background:rgba(10,10,9,.97);overflow:hidden}
 .lb[open]{display:grid;grid-template-rows:auto 1fr auto}
-.lb[open]{animation:fade .3s var(--out)}
+.lb[open]{animation:fade .2s var(--out)}
 @keyframes fade{from{opacity:0}}
 .lb-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:var(--mu);font-size:15px}
 .lb-fig{margin:0;display:grid;place-items:center;min-height:0;padding:0 clamp(8px,6vw,96px);touch-action:pan-y}
@@ -343,24 +364,73 @@ dialog::backdrop{background:rgba(8,8,7,.78)}
 .lb-bot{display:flex;justify-content:center;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .lb-bot p{align-self:center;min-width:70px;text-align:center;color:var(--mu);font-variant-numeric:tabular-nums}
 
-/* Bewegung */
-html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--out),transform .9s var(--out)}
+/* Bewegung – KANTE: hart, präzise, schnell. Wipes von unten und links, keine Federn */
+.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.ln>span{display:block}
+/* Hero (≤ 1,3 s) */
+html.js .hero-ph{animation:hClip 1s var(--k) both,hZoom 1.25s var(--out) both}
+@keyframes hClip{from{clip-path:inset(100% 0 0 0)}}
+@keyframes hZoom{from{scale:1.12}}
+html.js .hero h1 .ln>span{animation:lnUp .8s var(--k) .2s both}
+html.js .hero h1 .ln:nth-child(2)>span{animation-delay:.28s}
+@keyframes lnUp{from{transform:translateY(105%)}}
+html.js .hero .lede{animation:up .7s var(--out) .5s both}
+html.js .hero .cta{animation:up .7s var(--out) .58s both}
+html.js .hero .open{animation:up .7s var(--out) .64s both}
+html.js .soon h2{animation:up .6s var(--out) .6s both}
+html.js .soon li{animation:wipeL .55s var(--k) both;animation-delay:.68s}
+html.js .soon li:nth-child(2){animation-delay:.74s}html.js .soon li:nth-child(3){animation-delay:.8s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes wipeL{from{clip-path:inset(0 100% 0 0)}}
+.open.on::before{animation:pulse 2.4s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.35}}
+/* Scroll: Text, Überschriften zeilenweise, Fotos per Wipe mit Gegen-Zoom */
+html.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--out),transform .7s var(--k)}
 html.js .rv.in{opacity:1;transform:none}
-html.js .ri{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--io)}
-html.js .ri.in{clip-path:inset(0 0 0 0)}
-html.js .ri img{transform:scale(calc(var(--z,1) * 1.08));transition:transform 1.6s var(--out)}
-html.js .ri.in img{transform:scale(var(--z,1))}
+html.js .rh:not(.sp):not(.in){opacity:0}
+.rh .ln>span{transform:translateY(105%);transition:transform .75s var(--k) calc(var(--i,0) * 70ms)}
+.rh.in .ln>span{transform:none}
+html.js .ri:not(.g){clip-path:inset(100% 0 0 0);transition:clip-path .95s var(--k)}
+html.js .ri.in:not(.g){clip-path:inset(0)}
+html.js .ri img{scale:1.15;transition:scale 1.3s var(--out),transform .9s var(--out)}
+html.js .ri.in img{scale:1}
+html.js .g::after{content:"";position:absolute;inset:0;background:var(--bg);pointer-events:none;clip-path:inset(0);transition:clip-path .9s var(--k)}
+html.js .g.in::after{clip-path:inset(0 0 100% 0)}
+html.js .g-b.in::after,html.js .g-d.in::after{clip-path:inset(0 0 0 100%)}
+html.js .g-b::after,html.js .g-b img{transition-delay:.08s}html.js .g-c::after,html.js .g-c img{transition-delay:.14s}html.js .g-d::after,html.js .g-d img{transition-delay:.2s}
 .g img{transform:scale(var(--z,1));transform-origin:var(--o,50% 50%)}
-.hero-ph{animation:heroin 1.6s var(--out) both}
-@keyframes heroin{from{transform:scale(1.06)}}
-.hero h1 span,.lede,.cta,.open,.soon{animation:up .9s var(--out) both}
-.hero h1 span:nth-child(2){animation-delay:.08s}.lede{animation-delay:.18s}.cta{animation-delay:.26s}.open{animation-delay:.3s}.soon{animation-delay:.4s}
-@keyframes up{from{opacity:0;transform:translateY(22px)}}
+/* Listen gestaffelt */
+html.js .st>*{opacity:0;transform:translateY(14px);transition:opacity .5s var(--out) calc(var(--i,0) * 55ms),transform .6s var(--k) calc(var(--i,0) * 55ms)}
+html.js .st.in>*{opacity:1;transform:none}
+html.js .plist.st>li{opacity:1;transform:none;clip-path:inset(-12px 100% -12px -12px);transition:clip-path .6s var(--k) calc(var(--i,0) * 55ms)}
+html.js .plist.st.in>li{clip-path:inset(-12px)}
+html.js .now,html.js .now>*,html.js .now::after,html.js .now img{transition:none!important}
+/* Parallax: nur transform (translate), auf Handys halb so stark */
+.px{--p:6.5%}
+.hero-ph{--p:9%}
+.intro-ph,.visit-ph{position:relative}
+.intro-ph img,.visit-ph img{position:absolute;left:0;top:-8%;height:116%}
+@media (max-width:760px){.px{--p:3.2%}.hero-ph{--p:4.5%}}
+@keyframes px{from{translate:0 calc(-1 * var(--p))}to{translate:0 var(--p)}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .px:not(.hero-ph){animation:px linear both;animation-timeline:view()}
+    html.js .hero-ph{animation:hClip 1s var(--k) both,hZoom 1.25s var(--out) both,px linear both;animation-timeline:auto,auto,view()}
+  }
+}
+/* FAQ klappt weich auf */
+@supports (interpolate-size:allow-keywords) and selector(::details-content){
+  .faq{interpolate-size:allow-keywords}
+  .faq details::details-content{height:0;overflow:clip;transition:height .34s var(--k),content-visibility .34s allow-discrete}
+  .faq details[open]::details-content{height:auto}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  html.js .rv,html.js .ri,html.js .ri img{opacity:1;transform:none;clip-path:none}
-  .g img{transform:scale(var(--z,1))}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html.js .rv,html.js .ri,html.js .st>*,html.js .rh{opacity:1!important;transform:none!important;clip-path:none!important}
+  html.js .ri img,.px{scale:none!important;translate:none!important}
+  html.js .g::after{display:none}
+  .faq details::details-content{transition:none!important}
 }
 </style>
 <script id="salon-data" type="application/json">
@@ -394,10 +464,10 @@ html.js .ri.in img{transform:scale(var(--z,1))}
 
 <main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
-  <div class="hero-ph"><img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Barber in schwarzem T-Shirt schneidet abends einen Fade, im Spiegel der Kunde, links das große Fenster zur Wrangelstraße"></div>
+  <div class="hero-ph px"><img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Barber in schwarzem T-Shirt schneidet abends einen Fade, im Spiegel der Kunde, links das große Fenster zur Wrangelstraße"></div>
   <div class="hero-in">
     <div>
-      <h1 id="h1"><span>Barbershop</span><span>im Wrangelkiez</span></h1>
+      <h1 id="h1"><span class="ln"><span>Barbershop</span></span><span class="ln"><span>im Wrangelkiez</span></span></h1>
       <p class="lede">Fades, klassische Schnitte, Bart und Nassrasur. Drei Stühle in der Wrangelstraße, unter der Woche bis 20 Uhr.</p>
       <div class="cta"><a class="btn" href="#termin">Termin buchen</a><a class="lnk" href="#preise">Preise ansehen</a></div>
       <p class="open" data-open hidden></p>
@@ -415,7 +485,7 @@ html.js .ri.in img{transform:scale(var(--z,1))}
     <p class="sub rv">Feste Preise, Haarwäsche inklusive. Tipp auf eine Leistung, dann geht’s direkt zur Buchung.</p>
   </div>
   <div>
-    <ul class="plist" id="plist"></ul>
+    <ul class="plist st" id="plist"></ul>
     <noscript><p class="sub">Herrenschnitt 30 € · Skin Fade 35 € · Buzz Cut 20 € · Bart 18 € · Nassrasur 28 € · Schnitt + Bart 45 € · Kids 20 €. Termine telefonisch: 030 000 41 41.</p></noscript>
   </div>
 </section>
@@ -427,7 +497,7 @@ html.js .ri.in img{transform:scale(var(--z,1))}
     <p class="rv">Danach arbeiten wir ruhig und genau. Ohne Smalltalk-Zwang, ohne Hektik und ohne dir am Ende ein Produkt anzudrehen. Wer um halb sechs gebucht hat, sitzt um halb sechs im Stuhl.</p>
     <p class="sig rv">Kemal, Inhaber</p>
   </div>
-  <figure class="intro-ph ri"><img src="img/work-2.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Tätowierte Hände führen ein Rasiermesser über einen eingeschäumten Bart, heißes Handtuch auf der Schulter"></figure>
+  <figure class="intro-ph ri"><img class="px" src="img/work-2.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Tätowierte Hände führen ein Rasiermesser über einen eingeschäumten Bart, heißes Handtuch auf der Schulter"></figure>
 </section>
 
 <section class="gal" aria-labelledby="gal-h">
@@ -444,7 +514,7 @@ html.js .ri.in img{transform:scale(var(--z,1))}
 <section class="sec team" id="team" aria-labelledby="team-h">
   <h2 class="h2 rv" id="team-h">Das Team</h2>
   <p class="sub rv">Drei Stühle, drei Leute. Such dir aus, bei wem du sitzen willst, oder nimm einfach den nächsten freien Termin.</p>
-  <ul class="team-l" id="team-l"></ul>
+  <ul class="team-l st" id="team-l"></ul>
 </section>
 
 <section class="sec book" id="termin" aria-labelledby="termin-h">
@@ -487,7 +557,7 @@ html.js .ri.in img{transform:scale(var(--z,1))}
   </div>
 </section>
 
-<div class="visit-ph ri"><img src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Der Laden bei Tag: drei Barberstühle aus Chrom, Spiegel mit Stahlrahmen, großes Industriefenster mit Bäumen davor"></div>
+<div class="visit-ph ri"><img class="px" src="img/interior.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Der Laden bei Tag: drei Barberstühle aus Chrom, Spiegel mit Stahlrahmen, großes Industriefenster mit Bäumen davor"></div>
 <section class="sec visit" id="besuch" aria-labelledby="besuch-h">
   <div>
     <h2 class="h2 rv" id="besuch-h">So findest du uns</h2>
@@ -497,7 +567,7 @@ html.js .ri.in img{transform:scale(var(--z,1))}
   </div>
   <div class="rv">
     <h3>Öffnungszeiten</h3>
-    <ul class="hrs" id="hrs"><li><span>Mo–Fr</span><span>10–20 Uhr</span></li><li><span>Sa</span><span>10–18 Uhr</span></li><li><span>So</span><span>geschlossen</span></li></ul>
+    <ul class="hrs st" id="hrs"><li><span>Mo–Fr</span><span>10–20 Uhr</span></li><li><span>Sa</span><span>10–18 Uhr</span></li><li><span>So</span><span>geschlossen</span></li></ul>
   </div>
   <div class="rv">
     <h3>Anrufen</h3>
@@ -508,7 +578,7 @@ html.js .ri.in img{transform:scale(var(--z,1))}
 
 <section class="sec faq" id="faq" aria-labelledby="faq-h">
   <h2 class="h2 rv" id="faq-h">Fragen</h2>
-  <div class="rv">
+  <div class="st">
     <details><summary>Kann ich mit Karte zahlen?<i aria-hidden="true"></i></summary><p>Ja, mit EC- und Kreditkarte, Apple Pay und Google Pay. Bar geht natürlich auch.</p></details>
     <details><summary>Ich bin spät dran – was jetzt?<i aria-hidden="true"></i></summary><p>Ruf kurz an. Zehn Minuten kriegen wir meistens hin. Danach wird es eng für den nächsten Termin, dann suchen wir dir lieber eine neue Zeit.</p></details>
     <details><summary>Wie sage ich ab?<i aria-hidden="true"></i></summary><p>Oben auf der Seite unter „Mein Termin“ oder per Anruf. Bitte bis zum Vorabend, dann kann jemand anderes den Platz haben.</p></details>
@@ -552,7 +622,14 @@ html.js .ri.in img{transform:scale(var(--z,1))}
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ease = 'cubic-bezier(.23,1,.32,1)';
-  const anim = (el, kf, o) => !calm && el.animate && el.animate(kf, { duration: 380, easing: ease, fill: 'backwards', ...o });
+  const anim = (el, kf, o) => !calm && el && el.animate && el.animate(kf, { duration: 380, easing: ease, fill: 'backwards', ...o });
+  const K = 'cubic-bezier(.7,0,.2,1)';
+  // FLIP für die Höhe der Buchung: alles darunter rutscht weich nach, statt zu springen
+  const flip = (h0) => {
+    const dh = h0 - $('#termin').offsetHeight;
+    if (!dh || calm) return;
+    [...$$('#termin ~ *'), $('.ft')].filter((el) => el.getBoundingClientRect().top < innerHeight).forEach((el) => anim(el, [{ transform: `translateY(${dh}px)` }, { transform: 'none' }], { duration: 420, easing: K }));
+  };
   const svc = B.service, mst = B.master;
   const DAYS = B.days();
   const WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
@@ -615,7 +692,7 @@ html.js .ri.in img{transform:scale(var(--z,1))}
     $('#soon').innerHTML = list.map(([m, n]) => n
       ? `<li><button type="button" data-soon="${m.id}"><span class="who">${esc(m.name)}</span><span class="when">${rel(n.date)}, ${n.time} <span class="arr" aria-hidden="true">→</span></span><span class="what">${esc(svc(n.s).name)} · ${B.price(svc(n.s))}</span></button></li>`
       : `<li class="soon-none">${esc(m.name)}: in den nächsten Wochen ausgebucht</li>`).join('');
-    $('#team-l').innerHTML = list.map(([m, n]) => `<li class="rv in"><p class="nm">${esc(m.name)}</p><div><span class="rl">${esc(m.role)}</span><p class="bio">${esc(m.bio || '')}</p></div>${n ? `<button type="button" class="lnk" data-soon="${m.id}" style="background:none;border:0;padding:0">Frei ${rel(n.date).toLowerCase()}, ${n.time}</button>` : ''}</li>`).join('');
+    $('#team-l').innerHTML = list.map(([m, n]) => `<li><p class="nm">${esc(m.name)}</p><div><span class="rl">${esc(m.role)}</span><p class="bio">${esc(m.bio || '')}</p></div>${n ? `<button type="button" class="lnk" data-soon="${m.id}" style="background:none;border:0;padding:0">Frei ${rel(n.date).toLowerCase()}, ${n.time}</button>` : ''}</li>`).join('');
     soonData = Object.fromEntries(list.map(([m, n]) => [m.id, n]));
   }
   let soonData = {};
@@ -677,13 +754,16 @@ html.js .ri.in img{transform:scale(var(--z,1))}
     stage.innerHTML = `<h3 id="stage-h" tabindex="-1">${T[cur]}</h3>` + h;
   }
   function go(k, focus = true) {
+    const back = ORDER.indexOf(k) < ORDER.indexOf(cur), h0 = $('#termin').offsetHeight;
     cur = k;
     done.hidden = true;
     stage.hidden = false;
     renderSum();
     renderStage();
-    anim(stage, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }]);
-    if (k === 't') $$('.time', stage).forEach((b, i) => anim(b, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: Math.min(i, 16) * 18 }));
+    // neuer Schritt wischt von links herein (zurück: von rechts)
+    anim(stage, [{ clipPath: back ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', transform: `translateX(${back ? -16 : 16}px)` }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 380, easing: K });
+    $$('.opt,.day:not(:disabled),.time', stage).forEach((b, i) => anim(b, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 90 + Math.min(i, 14) * (k === 't' ? 26 : 20), easing: 'cubic-bezier(.23,1,.32,1)' }));
+    flip(h0);
     if (focus) {
       const top = $('#termin').getBoundingClientRect().top;
       if (top < -40 || top > innerHeight * 0.5) $('#termin').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
@@ -692,14 +772,20 @@ html.js .ri.in img{transform:scale(var(--z,1))}
   }
   const toBooking = (pre) => { Object.assign(st, { s: null, m: null, d: null, t: null }, pre); go(pre.t ? 'f' : pre.s ? 'm' : 's'); };
 
+  let picking = 0;
   stage.addEventListener('click', (e) => {
     const b = e.target.closest('button[type=button]');
-    if (!b || b.disabled) return;
+    if (!b || b.disabled || picking) return;
+    // erst die Auswahl sichtbar einrasten lassen, dann weiter
+    if (!calm && b.matches('.opt,.day,.time')) { $$('[aria-pressed]', stage).forEach((x) => x.setAttribute('aria-pressed', x === b)); picking = setTimeout(() => { picking = 0; pick(b); }, 200); }
+    else pick(b);
+  });
+  function pick(b) {
     if (b.dataset.s) { if (st.s !== b.dataset.s) { st.s = b.dataset.s; if (st.m && !mst(st.m).services.includes(st.s)) st.m = null; st.d = st.t = null; } go('m'); }
     else if (b.dataset.m) { if (st.m !== b.dataset.m) { st.m = b.dataset.m; st.d = st.t = null; } go('d'); }
     else if (b.dataset.d) { if (st.d !== b.dataset.d) { st.d = b.dataset.d; st.t = null; } go('t'); }
     else if (b.dataset.t) { st.t = b.dataset.t; go('f'); }
-  });
+  }
   sum.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b && !b.disabled) go(b.dataset.go); });
 
   const fieldFor = (msg) => (/Namen/.test(msg) ? 'f-name' : /Telefon/.test(msg) ? 'f-tel' : /E-Mail/.test(msg) ? 'f-mail' : /Datenverarbeitung/.test(msg) ? 'f-ok' : '');
@@ -721,13 +807,19 @@ html.js .ri.in img{transform:scale(var(--z,1))}
     showDone(r.booking);
   });
   function showDone(b) {
+    const h0 = $('#termin').offsetHeight;
     stage.hidden = true;
     sum.innerHTML = '';
     done.hidden = false;
-    done.innerHTML = `<span class="done-line" aria-hidden="true"></span><h3>${T.doneH(b)}</h3><p>${T.doneP(b)}</p><p>${T.note}</p>
+    done.innerHTML = `<div class="done-top" aria-hidden="true"><svg class="tick" viewBox="0 0 40 40"><path pathLength="1" d="M8 21l8 8 16-18"/></svg><span class="done-line"></span></div><h3><span class="ln"><span>${T.doneH(b)}</span></span></h3><p>${T.doneP(b)}</p><p>${T.note}</p>
       <div class="send"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">In Kalender eintragen</a><button class="btn-q" type="button" id="again">${T.again}</button></div>`;
-    anim($('.done-line', done), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, easing: 'cubic-bezier(.77,0,.175,1)' });
-    [...done.children].slice(1).forEach((el, i) => anim(el, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 350 + i * 90 }));
+    // Signatur: Häkchen zeichnet sich, Linie wischt, Satz steigt aus der Maske, Termin schiebt sich von links herein
+    anim($('.tick path', done), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, easing: K });
+    anim($('.done-line', done), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: 180, easing: K });
+    anim($('h3 .ln>span', done), [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 700, delay: 300, easing: K });
+    anim($('h3 + p', done), [{ clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-24px)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 650, delay: 480, easing: K });
+    [...done.children].slice(3).forEach((el, i) => anim(el, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 640 + i * 70 }));
+    flip(h0);
     const _r = done.getBoundingClientRect(); if (_r.top < 90 || _r.top > innerHeight * .55) scrollTo({ top: scrollY + _r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); // Bestätigung sichtbar, nicht unter dem Kopf
     done.focus({ preventScroll: true });
     renderSoon(); countMine();
@@ -753,8 +845,19 @@ html.js .ri.in img{transform:scale(var(--z,1))}
       : `<div class="empty"><p>${T.empty}</p><a class="btn" href="#termin" data-close>Termin buchen</a></div>`;
   }
   $$('[data-mine]').forEach((b) => b.addEventListener('click', () => { opener = b; ml.textContent = ''; renderMine(); mine.showModal(); }));
+  // Schließen läuft rückwärts, erst danach dialog.close()
+  function shut(d) {
+    if (!d.open || d.dataset.x) return;
+    const flipA = d === lb && lbOpener && flipBox(lbOpener, true);
+    const kf = d === mine && innerWidth <= 560 ? [{ transform: 'none' }, { transform: 'translateY(100%)' }] : d === mine ? [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }] : [{ opacity: 1 }, { opacity: 0 }];
+    const a = anim(d, kf, { duration: d === lb ? 320 : 240, easing: K, fill: 'forwards', delay: flipA ? 60 : 0 });
+    if (!a) return d.close();
+    d.dataset.x = 1;
+    let bd; try { bd = d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, pseudoElement: '::backdrop', fill: 'forwards' }); } catch {}
+    a.onfinish = () => { delete d.dataset.x; d.close(); a.cancel(); bd && bd.cancel(); flipA && flipA.cancel(); };
+  }
   mine.addEventListener('click', (e) => {
-    if (e.target === mine || e.target.closest('[data-close]')) return mine.close();
+    if (e.target === mine || e.target.closest('[data-close]')) return shut(mine);
     const li = e.target.closest('li[data-id]');
     if (!li) return;
     if (e.target.closest('[data-ask]')) {
@@ -767,9 +870,12 @@ html.js .ri.in img{transform:scale(var(--z,1))}
     } else if (e.target.closest('[data-yes]')) {
       const b = B.mine().find((x) => x.id === li.dataset.id);
       B.cancel(li.dataset.id);
-      renderMine(); countMine(); renderSoon();
+      countMine(); renderSoon();
       if (b) ml.textContent = T.cancelled(b);
-      (mb.querySelector('[data-ask]') || mb.querySelector('.btn') || $('[data-close]', mine)).focus();
+      const after = () => { renderMine(); (mb.querySelector('[data-ask]') || mb.querySelector('.btn') || $('[data-close]', mine)).focus(); };
+      // der Eintrag fällt sanft heraus
+      const a = anim(li, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(22px) rotate(-1.5deg)' }], { duration: 320, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
+      a ? (a.onfinish = after) : after();
     }
   });
   mine.addEventListener('close', () => opener && opener.focus());
@@ -779,6 +885,17 @@ html.js .ri.in img{transform:scale(var(--z,1))}
   const lb = $('#lb'), lbi = $('#lb-img'), box = $('#lb-box');
   const items = $$('[data-lb]');
   let li = 0, lbOpener = null;
+  // Lightbox: Foto wächst aus dem Thumbnail (FLIP über die Bounding-Box) und schrumpft zurück
+  function flipBox(it, out) {
+    if (calm) return null;
+    const t = it.getBoundingClientRect(), r = box.getBoundingClientRect();
+    if (!t.width || !r.width || t.bottom < 0 || t.top > innerHeight) return null;
+    const s = Math.max(t.width / r.width, t.height / r.height);
+    const ix = Math.max(0, (r.width - t.width / s) / 2), iy = Math.max(0, (r.height - t.height / s) / 2);
+    const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2);
+    const a = { transform: `translate(${dx}px,${dy}px) scale(${s})`, clipPath: `inset(${iy}px ${ix}px)` }, z = { transform: 'none', clipPath: 'inset(0px 0px)' };
+    return box.animate(out ? [z, a] : [a, z], { duration: out ? 320 : 480, easing: K, fill: out ? 'forwards' : 'none' });
+  }
   function show(i, dir = 0) {
     li = (i + items.length) % items.length;
     const it = items[li], im = $('img', it);
@@ -788,11 +905,12 @@ html.js .ri.in img{transform:scale(var(--z,1))}
     lbi.style.transformOrigin = it.style.getPropertyValue('--o') || '50% 50%';
     lbi.style.transform = `scale(${it.style.getPropertyValue('--z') || 1})`;
     $('#lb-n').textContent = `${li + 1} / ${items.length}`;
-    if (dir) anim(box, [{ opacity: 0, transform: `translateX(${dir * 30}px)` }, { opacity: 1, transform: 'none' }], { duration: 320 });
+    if (dir) anim(box, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', transform: `translateX(${dir * 24}px)` }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 340, easing: K });
   }
-  items.forEach((it, i) => it.addEventListener('click', () => { lbOpener = it; show(i); lb.showModal(); }));
+  items.forEach((it, i) => it.addEventListener('click', () => { lbOpener = it; show(i); lb.showModal(); flipBox(it); }));
+  [mine, lb].forEach((d) => d.addEventListener('cancel', (e) => { e.preventDefault(); shut(d); }));
   lb.addEventListener('click', (e) => {
-    if (e.target.closest('[data-close]') || e.target === lb || e.target.id === 'lb-fig') return lb.close();
+    if (e.target.closest('[data-close]') || e.target === lb || e.target.id === 'lb-fig') return shut(lb);
     if (e.target.closest('[data-prev]')) show(li - 1, -1);
     if (e.target.closest('[data-next]')) show(li + 1, 1);
   });
@@ -806,9 +924,13 @@ html.js .ri.in img{transform:scale(var(--z,1))}
   const gf = $('#gf'), gs = $('#gf-s');
   gs.innerHTML += C.services.map((s) => `<option value="${s.id}">${esc(s.name)} · ${B.price(s)}</option>`).join('');
   const giftVal = () => (gs.value ? svc(gs.value).name : ($('input[name=v]:checked', gf)?.value || 50) + ' €');
+  let lastV = null;
   function preview() {
-    const v = $('#c-v');
-    v.textContent = giftVal();
+    const v = $('#c-v'), nv = giftVal();
+    // neuer Betrag schiebt sich von unten aus der Kante
+    if (lastV !== null && nv !== lastV) anim(v, [{ clipPath: 'inset(100% 0 0 0)', transform: 'translateY(.3em)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 340, easing: K });
+    lastV = nv;
+    v.textContent = nv;
     v.style.fontSize = gs.value ? 'clamp(36px,4vw,60px)' : '';
     $('#c-f').textContent = 'Für ' + ($('#gf-n').value.trim() || 'dich');
     $('#c-w').textContent = $('#gf-w').value.trim();
@@ -825,14 +947,43 @@ html.js .ri.in img{transform:scale(var(--z,1))}
     ok.innerHTML = `<b>Reserviert.</b>${T.gift(giftVal(), name)} <br><button type="button" class="lnk" id="gf-more" style="background:none;border:0;padding:0">Noch einen Gutschein</button>`;
     gf.hidden = true; ok.hidden = false; ok.focus();
     anim(ok, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500 });
+    // „gedruckt“: die Karte läuft von oben neu aus, dann sitzt der Stempel
+    const card = $('#gutschein .card');
+    card.insertAdjacentHTML('beforeend', '<p class="stamp">Reserviert</p>');
+    anim(card, [{ clipPath: 'inset(0 0 100% 0)', transform: 'translateY(-14px)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 760, easing: K });
+    anim($('.stamp', card), [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 320, delay: 760, easing: K });
   });
-  $('#gutschein').addEventListener('click', (e) => { if (e.target.id === 'gf-more') { gf.reset(); preview(); $('#gf-ok').hidden = true; gf.hidden = false; $('#gf-n').focus(); } });
+  $('#gutschein').addEventListener('click', (e) => { if (e.target.id === 'gf-more') { $$('#gutschein .stamp').forEach((x) => x.remove()); gf.reset(); preview(); $('#gf-ok').hidden = true; gf.hidden = false; $('#gf-n').focus(); } });
   preview();
 
   /* ---- Kopfzeile, Mobile-Leiste, Reveals ---- */
   const hd = $('#hd'), mbar = $('#mbar');
-  const onScroll = () => hd.classList.toggle('solid', scrollY > 40);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Kopfzeile: weg beim Runterscrollen (nur echte Nutzer-Eingabe), zurück beim Hochscrollen; bleibt bei offenen Dialogen
+  let lastY = scrollY, userAt = 0, tick = 0;
+  ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, () => (userAt = performance.now()), { passive: true }));
+  const nav = $('.nav'), links = $$('a', nav), ind = document.createElement('i');
+  ind.className = 'ind'; ind.setAttribute('aria-hidden', 'true'); nav.append(ind);
+  let act = null;
+  const navAct = () => {
+    const y = innerHeight * 0.4;
+    const a = links.find((l) => { const r = $(l.getAttribute('href'))?.getBoundingClientRect(); return r && r.top < y && r.bottom > y; }) || null;
+    if (a === act) return;
+    links.forEach((l) => l.classList.toggle('on', l === a));
+    if (a) { if (!act) ind.style.transition = 'opacity .2s'; ind.style.transform = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth / 100})`; ind.offsetWidth; ind.style.transition = ''; }
+    ind.style.opacity = a ? 1 : 0;
+    act = a;
+  };
+  const onScroll = () => {
+    tick = 0;
+    const y = scrollY, d = y - lastY;
+    hd.classList.toggle('solid', y > 40);
+    if (calm || mine.open || lb.open || y < innerHeight * 0.6 || d < -4) hd.classList.remove('up');
+    else if (d > 4 && performance.now() - userAt < 500 && !hd.contains(document.activeElement)) hd.classList.add('up');
+    lastY = y;
+    navAct();
+  };
+  addEventListener('scroll', () => { tick ||= requestAnimationFrame(onScroll); }, { passive: true }); onScroll();
+  hd.addEventListener('focusin', () => hd.classList.remove('up'));
   let bookSeen = false, typing = false;
   const bar = () => mbar.classList.toggle('off', bookSeen || typing || mine.open || lb.open);
   new IntersectionObserver((en) => { bookSeen = en[0].isIntersecting; bar(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('#termin'));
@@ -840,8 +991,40 @@ html.js .ri.in img{transform:scale(var(--z,1))}
   addEventListener('focusout', () => { typing = false; setTimeout(bar, 50); });
   if (window.visualViewport) visualViewport.addEventListener('resize', () => { typing = visualViewport.height < innerHeight * 0.75 || document.activeElement?.matches('input,textarea,select'); bar(); });
   [mine, lb].forEach((d) => d.addEventListener('close', bar));
-  const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.rv,.ri').forEach((el) => io.observe(el));
+  // Reveals: Überschriften werden für den Auftritt in Zeilen zerlegt und danach wieder zu reinem Text
+  const split = (h) => {
+    const t = h.textContent.trim();
+    h.innerHTML = t.split(/\s+/).map((w) => `<span>${esc(w)}</span>`).join(' ');
+    const L = []; let top = null;
+    [...h.children].forEach((w) => { if (w.offsetTop !== top) { L.push([]); top = w.offsetTop; } L.at(-1).push(w.textContent); });
+    h.innerHTML = L.map((l, i) => `<span class="ln"><span style="--i:${i}">${esc(l.join(' '))}</span></span>`).join('');
+    h.classList.add('sp');
+    setTimeout(() => { h.textContent = t; }, 900 + L.length * 70);
+  };
+  const reveal = (el, now) => {
+    if (el.classList.contains('in')) return;
+    io.unobserve(el);
+    if (now) { el.classList.add('now'); setTimeout(() => el.classList.remove('now'), 120); }
+    else if (el.classList.contains('rh')) { split(el); el.offsetWidth; }
+    el.classList.add('in');
+  };
+  const io = new IntersectionObserver((en) => en.forEach((x) => x.isIntersecting && reveal(x.target)), { rootMargin: '0px 0px -10% 0px' });
+  if (!calm) $$('.h2.rv').forEach((h) => h.classList.replace('rv', 'rh'));
+  $$('.st').forEach((l) => [...l.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 10))));
+  const R = '.rv,.rh,.ri,.st';
+  $$(R).forEach((el) => io.observe(el));
+  // Sicherung: was nach 3 s schon oberhalb liegt, ohne je im Bild gewesen zu sein, wird sofort gezeigt
+  let sw = 0;
+  const sweep = () => { sw = 0; $$(R).forEach((el) => { if (!el.classList.contains('in') && el.getBoundingClientRect().bottom < 0) reveal(el, true); }); };
+  setTimeout(() => { sweep(); addEventListener('scroll', () => { sw ||= requestAnimationFrame(sweep); }, { passive: true }); }, 3000);
+  // Parallax-Fallback ohne animation-timeline: rAF, nur solange sichtbar
+  if (!calm && !CSS.supports('animation-timeline: view()')) {
+    const seen = new Set(), pio = new IntersectionObserver((en) => en.forEach((x) => (x.isIntersecting ? seen.add(x.target) : seen.delete(x.target))));
+    $$('.px').forEach((el) => pio.observe(el.parentElement === document.body ? el : el.parentElement));
+    let pt = 0;
+    const par = () => { pt = 0; seen.forEach((w) => { const r = w.getBoundingClientRect(), el = w.matches('.px') ? w : $('.px', w), pr = (innerHeight - r.top) / (innerHeight + r.height); el.style.translate = `0 calc(${(pr * 2 - 1).toFixed(3)} * var(--p))`; }); };
+    addEventListener('scroll', () => { pt ||= requestAnimationFrame(par); }, { passive: true });
+  }
 })();
 </script>
 </body>

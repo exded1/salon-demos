@@ -50,7 +50,6 @@ em{font-style:italic}
 .btn:active{transform:scale(.97)}
 .btn.light{background:var(--on-choc);color:var(--choc)}
 .btn.quiet{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-@media (hover:hover) and (pointer:fine){.btn:hover{background:#8d3a17}.btn.light:hover{background:#fff}.btn.quiet:hover{background:rgba(120,90,60,.1)}}
 .link{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .2s;background:none;border:0;padding:0;cursor:pointer}
 @media (hover:hover){.link:hover{text-decoration-color:currentColor}}
 
@@ -355,6 +354,122 @@ dialog::backdrop{background:rgba(42,28,21,.55)}
   html.js .rv-ph img{transform:none}
 }
 </style>
+<style id="motion2">
+/* ---- Motion 2 ---- */
+.top{transition:transform .4s var(--ease),border-color .3s}
+.top.hide{transform:translateY(-101%)}
+.top nav{position:relative}
+.top .ind{position:absolute;left:0;bottom:10px;width:1px;height:1.5px;background:currentColor;transform-origin:left;opacity:0;transition:transform .5s var(--ease),opacity .3s;pointer-events:none}
+.btn{position:relative;isolation:isolate;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transform:scaleX(0);transform-origin:right;transition:transform .42s var(--ease)}
+@media (hover:hover) and (pointer:fine){.btn:not([aria-busy]):hover::before{transform:scaleX(1);transform-origin:left}}
+.sum .btn[aria-busy] span::after{content:none}
+.sum .btn[aria-busy]::before{background:var(--busy);transform:scaleX(.9);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.link{text-decoration:none;position:relative}
+.link::before,.link::after{content:"";position:absolute;left:0;right:0;top:calc(50% + .74em);height:1.5px;background:currentColor;pointer-events:none}
+.link::before{opacity:.3}
+.link::after{transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+@media (hover:hover){.link:hover::after{transform:scaleX(1);transform-origin:left}}
+html.js .hero h1:not(.in){opacity:0;animation:fin .2s 2.5s forwards}
+html.js .hero h1.in{animation:none}
+@keyframes fin{to{opacity:1}}
+html.js .mh:not(.in){opacity:0}
+.ln{display:block;overflow:hidden;padding:.12em 0;margin:-.12em 0}
+.ln>span{display:block}
+html.js .mh.in .ln>span{animation:lnUp .95s var(--ease) both;animation-delay:calc(var(--l,0)*85ms + var(--dl,0ms) + var(--d,0ms))}
+@keyframes lnUp{from{transform:translateY(108%)}}
+.status.open{position:relative}
+.status.open::after{content:"";position:absolute;left:0;top:50%;width:var(--dot);height:var(--dot);margin-top:calc(var(--dot)/-2);border-radius:50%;background:var(--dotc);animation:ping 2.6s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.8);opacity:0}}
+html.js .rv,html.js .rv-ph,html.js .rv-ph img{transition-delay:var(--dl,0ms)}
+html.js [data-stag]:not(.in)>*{opacity:0}
+html.js [data-stag].in>*{animation:stagIn .7s var(--ease) both;animation-delay:calc(var(--k,0)*55ms + var(--sd,0ms))}
+@keyframes kb{to{scale:var(--kbs);translate:0 var(--kbt)}}
+@keyframes px{from{translate:0 calc(var(--px)*-1);scale:var(--pxs)}to{translate:0 var(--px);scale:var(--pxs)}}
+:root{--px:7%;--pxs:1.15}
+@media (max-width:900px){:root{--px:3.5%;--pxs:1.08;--kbs:1.04;--kbt:1.6%}}
+@supports (animation-timeline:scroll()){
+  html.js .hero-pic img{animation:kb cubic-bezier(.45,.05,.55,.95) both;animation-timeline:scroll(root);animation-range:0px 100vh}
+  html.js:not(.vt) .hero-pic img{animation:settle 1.3s var(--ease) both,kb cubic-bezier(.45,.05,.55,.95) both;animation-timeline:auto,scroll(root);animation-range:normal,0px 100vh}
+}
+/* Buchung */
+.enter>*,.enter .cal>*,.enter .times>*{animation:stepIn .5s var(--ease) both;animation-delay:calc(min(var(--n,0),24)*16ms)}
+.enter>.cal,.enter>.times{animation:none}
+.enter .times>*{animation-delay:calc(min(var(--n,0),14)*40ms)}
+.opt input:checked+span{animation:pick .36s var(--ease)}
+@keyframes pick{from{transform:scale(.95)}}
+.opt:active span{transform:scale(.97)}
+.sig{display:block;margin-bottom:18px;fill:none;stroke:var(--sigc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sig *{stroke-dasharray:1}
+html.js .done:not([hidden]) p{animation:dateIn .8s var(--ease) .35s both}
+@keyframes dateIn{from{opacity:0;transform:translateX(-28px);clip-path:inset(0 100% 0 0)}to{clip-path:inset(-.2em -1em -.4em 0)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+/* Dialoge */
+.sheet[open]{animation:dIn .32s var(--ease)}
+.sheet.closing{animation:dOut .2s cubic-bezier(.4,0,.7,.2) forwards}
+@keyframes dIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+@keyframes dOut{to{opacity:0;transform:scale(.97)}}
+dialog[open]::backdrop{animation:bdIn .3s ease}
+dialog.closing::backdrop{animation:bdOut .22s ease forwards}
+@keyframes bdIn{from{opacity:0}}
+@keyframes bdOut{to{opacity:0}}
+@media (max-width:600px){.sheet[open]{animation:shUp .44s cubic-bezier(.32,.72,0,1)}.sheet.closing{animation:shDown .22s cubic-bezier(.4,0,.7,.2) forwards}}
+@keyframes shUp{from{transform:translateY(100%)}}
+@keyframes shDown{to{transform:translateY(100%)}}
+.mine-list li.out{opacity:0;transform:translateY(16px) rotate(-1.5deg);transition:opacity .3s ease,transform .32s cubic-bezier(.4,0,.7,.2);pointer-events:none}
+.lb{background:transparent}
+.lb::backdrop{background:var(--lbbg)}
+.lb[open]{animation:none}
+.lb[open] .bar,.lb[open] .nav{animation:fade .3s .15s both}
+.lb.closing .bar,.lb.closing .nav{opacity:0;transition:opacity .15s}
+/* FAQ */
+@supports (interpolate-size:allow-keywords){
+  .faq details{interpolate-size:allow-keywords}
+  .faq details::details-content{height:0;overflow:clip;transition:height .45s var(--ease),content-visibility .45s allow-discrete}
+  .faq details[open]::details-content{height:auto}
+}
+/* Gutschein */
+.voucher{position:relative}
+.stamp{display:none;position:absolute;right:7%;top:14%;padding:.3em .7em;border:2px solid currentColor;border-radius:6px;font:700 .85rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--stampc);transform:rotate(-10deg)}
+.voucher.printed{animation:press .6s var(--ease)}
+.voucher.printed .stamp{display:block;animation:stamp .55s cubic-bezier(.3,1.6,.5,1) .15s both}
+@keyframes stamp{from{opacity:0;transform:rotate(-10deg) scale(1.7)}}
+@keyframes press{30%{transform:rotate(var(--rot)) scale(.97)}}
+@keyframes pop{40%{transform:rotate(calc(var(--rot)*2.2)) scale(1.025)}}
+@media (prefers-reduced-motion:reduce){
+  html.js .mh,html.js .hero h1,html.js [data-stag]>*{opacity:1}
+  .top.hide{transform:none}
+}
+/* Salon Sonja: warm, leicht federnd */
+:root{--busy:rgba(255,255,255,.22);--dot:9px;--dotc:#b9e08a;--sigc:var(--gold);--stampc:#ffd889;--rot:1.2deg;--lbbg:rgba(30,18,11,.96);--kbs:1.07;--kbt:2.5%;--spring:cubic-bezier(.34,1.3,.5,1)}
+.btn{--fill:#8d3a17}.btn.light{--fill:#fff}.btn.quiet{--fill:rgba(120,90,60,.12)}
+html.js:not(.vt) .hero-pic{animation:picIn 1.2s var(--ease) both}
+@keyframes picIn{from{clip-path:inset(8% 10% round 40px)}to{clip-path:inset(0 round 0)}}
+@keyframes settle{from{transform:scale(1.12)}to{transform:none}}
+html.js .hero-copy>*{animation-duration:.75s;animation-delay:calc(var(--i,0)*80ms + 260ms)}
+html.js .signed span{animation:popIn .7s cubic-bezier(.34,1.56,.64,1) .52s both}
+@keyframes popIn{from{opacity:0;transform:scale(.55)}}
+@keyframes stagIn{from{opacity:0;transform:translateY(14px)}}
+#svc{--sd:420ms}
+html.js .rv{transition:opacity .8s var(--ease),transform 1s var(--spring)}
+html.js .card.rv{transform:translateY(80px) rotate(-3deg) scale(.97);transition:opacity .6s var(--ease),transform 1.15s cubic-bezier(.34,1.32,.5,1)}
+html.js .card.rv.in{transform:none}
+html.js .rv-ph{clip-path:inset(12% 10% 0 10% round 32px)}
+html.js .rv-ph.in{clip-path:inset(0 round 0)}
+html.js .rv-ph img{transform:scale(1.15)}
+@keyframes stepIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.enter>*,.enter .cal>*,.enter .times>*{animation-timing-function:var(--spring)}
+@supports (animation-timeline:view()){
+  html.js .team figure img,html.js .visit figure img{animation:px cubic-bezier(.45,.05,.55,.95) both;animation-timeline:view()}
+  @media (min-width:901px){html.js .room img{animation:px cubic-bezier(.45,.05,.55,.95) both;animation-timeline:view()}}
+}
+.sig circle{transform:rotate(-90deg);transform-origin:center;transform-box:fill-box}
+html.js .done:not([hidden]) .sig{animation:sigPop .6s cubic-bezier(.34,1.56,.64,1) .95s}
+@keyframes sigPop{45%{transform:scale(1.12)}}
+html.js .done:not([hidden]) .sig circle{animation:draw .8s var(--ease) both}
+html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
+@media (max-width:900px){.voucher{--rot:0deg}}
+</style>
 <script id="salon-data" type="application/json">
 { "name": "Salon Sonja", "address": "Karl-Liebknecht-Straße 97, 04275 Leipzig", "phone": "0341 000 19 74", "du": false,
   "hours": [null, null, ["08:00","18:00"], ["08:00","18:00"], ["08:00","18:00"], ["08:00","18:00"], ["08:00","12:00"]],
@@ -404,7 +519,7 @@ dialog::backdrop{background:rgba(42,28,21,.55)}
 <section class="soon" aria-labelledby="soon-h">
   <div class="wrap">
     <h2 id="soon-h">Die nächsten freien Termine</h2>
-    <ul id="soon"><li><a href="#buchen">Freie Termine in der Buchung</a></li></ul>
+    <ul id="soon" data-stag><li><a href="#buchen">Freie Termine in der Buchung</a></li></ul>
     <p class="status" data-status></p>
   </div>
 </section>
@@ -424,7 +539,7 @@ dialog::backdrop{background:rgba(42,28,21,.55)}
   <div class="wrap">
     <div class="card rv">
       <div class="ch"><small>Salon Sonja · Karl-Liebknecht-Straße 97</small><h2 id="h-preise">Preise</h2></div>
-      <ul class="svc" id="svc"></ul>
+      <ul class="svc" id="svc" data-stag></ul>
       <p class="cf">Alle Preise inklusive Mehrwertsteuer. Sie können bar oder mit Karte bezahlen.</p>
     </div>
   </div>
@@ -465,6 +580,7 @@ dialog::backdrop{background:rgba(42,28,21,.55)}
         <button class="btn" type="submit" id="submit"><span id="submit-t">Termin verbindlich buchen</span></button>
       </aside>
       <div class="done" id="done" tabindex="-1" hidden>
+        <svg class="sig" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="1" cx="32" cy="32" r="29"/><path pathLength="1" d="M20 33l8 8 17-18"/></svg>
         <h3 id="done-h">Wir freuen uns auf Sie.</h3>
         <p id="done-t"></p>
         <div class="acts"><a class="btn light" id="ics" href="#" download="termin.ics">In Kalender eintragen</a><button class="btn quiet" type="button" id="again">Noch einen Termin buchen</button></div>
@@ -513,6 +629,7 @@ dialog::backdrop{background:rgba(42,28,21,.55)}
         <div style="align-self:center"><p class="va" id="v-amt">50 €</p><p class="vf" id="v-for">für Sie</p><p class="vm" id="v-msg"></p></div>
         <p class="vfoot">Karl-Liebknecht-Straße 97 · Leipzig · seit 1974</p>
       </div>
+      <span class="stamp">Reserviert</span>
     </div>
   </div>
 </section>
@@ -847,6 +964,7 @@ dialog::backdrop{background:rgba(42,28,21,.55)}
   const lb = $('#lb'), lbImg = $('#lb-img'), lbFrame = $('#lb-frame'), shots = $$('[data-lb]');
   let cur = 0, lbOpener = null;
   function show(i, anim) {
+    const dir = i < cur ? -1 : 1;
     cur = (i + shots.length) % shots.length;
     const s = shots[cur], pos = s.dataset.pos;
     lbFrame.classList.toggle('crop', !!pos);
@@ -856,7 +974,7 @@ dialog::backdrop{background:rgba(42,28,21,.55)}
     lbImg.style.transformOrigin = pos || '';
     lbImg.style.scale = pos ? '1.5' : '';
     $('#lb-cap').textContent = lbImg.alt;
-    if (anim && !RM) { lbImg.classList.remove('sw'); void lbImg.offsetWidth; lbImg.classList.add('sw'); }
+    if (anim && !RM) lbImg.animate([{ opacity: 0, transform: `translateX(${dir * 56}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' });
   }
   shots.forEach((b, i) => b.addEventListener('click', () => { lbOpener = b; show(i); lb.showModal(); $('#lb-next').focus(); }));
   $('#lb-prev').addEventListener('click', () => show(cur - 1, true));
@@ -911,11 +1029,141 @@ dialog::backdrop{background:rgba(42,28,21,.55)}
   document.addEventListener('focusin', (e) => { typing = e.target.matches('input:not([type=radio]):not([type=checkbox]),textarea'); upd(); });
   document.addEventListener('focusout', () => { typing = false; setTimeout(upd, 50); });
 
-  // ---------- Reveals ----------
-  const io = 'IntersectionObserver' in window && !RM && new IntersectionObserver((es) => es.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.rv,.rv-ph').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+  // ---------- Motion ----------
+  const E = 'cubic-bezier(.23,1,.32,1)';
+  const lines = (el) => {
+    if (el._o != null) return;
+    el._o = el.innerHTML;
+    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
+    const L = []; let y = null;
+    $$('.w', el).forEach((w) => { if (w.offsetTop !== y) { y = w.offsetTop; L.push([]); } L[L.length - 1].push(w.textContent); });
+    el.innerHTML = L.map((l, i) => `<span class="ln"><span style="--l:${i}">${esc(l.join(' '))}</span></span>`).join('');
+    // Zeilen nach dem Auftritt wieder auflösen, damit der Umbruch bei Größenänderung natürlich bleibt
+    setTimeout(() => { el.innerHTML = el._o; }, L.length * 85 + 1300 + (parseFloat(el.style.getPropertyValue('--dl')) || 0));
+  };
+  const h1 = $('.hero h1');
+  if (!RM) { h1.style.setProperty('--d', '120ms'); h1.classList.add('mh'); lines(h1); }
+  h1.classList.add('in');
+
+  // Reveals: Überschriften zeilenweise, Fotos per clip-path, Listen gestaffelt; jedes Element nur einmal
+  $$('main h2').forEach((h) => h.closest('.hero') || h.classList.add('mh'));
+  $$('.faq details').forEach((d) => d.classList.add('rv'));
+  const pend = new Set();
+  const reveal = (el, k = 0) => {
+    pend.delete(el); if (io) io.unobserve(el);
+    if (k) el.style.setProperty('--dl', Math.min(k, 8) * 60 + 'ms');
+    if (el.classList.contains('mh') && !RM) lines(el);
+    if (el.hasAttribute('data-stag')) [...el.children].forEach((c, i) => c.style.setProperty('--k', i));
+    el.classList.add('in');
+  };
+  const io = 'IntersectionObserver' in window && !RM && new IntersectionObserver((es) => {
+    let k = 0; es.forEach((en) => en.isIntersecting && reveal(en.target, k++));
+  }, { rootMargin: '0px 0px -10% 0px' });
+  $$('.rv,.rv-ph,.mh,[data-stag]').forEach((el) => { if (io) { pend.add(el); io.observe(el); } else reveal(el); });
+  // Sicherung: was nach 3 s schon oberhalb liegt, ohne gesehen worden zu sein, wird sofort gezeigt
+  const sweep = () => pend.forEach((el) => el.getBoundingClientRect().bottom < 0 && reveal(el));
+  setTimeout(sweep, 3000);
+
+  // Kopfzeile: runter = weg, hoch = da; bei offenem Dialog bleibt sie stehen
+  const topBar = $('.top');
+  let lastY = scrollY, acc = 0, tick = 0;
+  const onScroll = () => {
+    tick = 0;
+    const y = scrollY, d = y - lastY; lastY = y;
+    if (!RM && !$('dialog[open]')) {
+      if (d < 0 || y < 160) { acc = 0; topBar.classList.remove('hide'); }
+      else if ((acc += d) > 64 && !topBar.contains(document.activeElement)) topBar.classList.add('hide');
+    }
+    if (performance.now() > 3000) sweep();
+  };
+  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(onScroll); }, { passive: true });
+  topBar.addEventListener('focusin', () => topBar.classList.remove('hide'));
+
+  // Nav: aktiver Abschnitt mit einem gleitenden Strich
+  const nav = $('.top nav');
+  if (nav && 'IntersectionObserver' in window) {
+    const ind = document.createElement('span'); ind.className = 'ind'; ind.setAttribute('aria-hidden', 'true'); nav.append(ind);
+    const links = $$('a', nav), secs = links.map((a) => $(a.getAttribute('href'))), seen = new Map();
+    const nio = new IntersectionObserver((es) => {
+      es.forEach((e) => seen.set(e.target, e.isIntersecting));
+      const i = secs.findIndex((s) => seen.get(s));
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      ind.style.opacity = i < 0 ? 0 : 1;
+      if (i >= 0) ind.style.transform = `translateX(${links[i].offsetLeft}px) scaleX(${links[i].offsetWidth})`;
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    secs.forEach((s) => s && nio.observe(s));
+  }
+
+  // Buchung: Schritte darunter gleiten per FLIP an ihren neuen Platz statt zu springen
+  let pre = null;
+  form.addEventListener('change', () => { pre = RM ? null : [...$$('.step', form), sumBox].map((el) => [el, el.getBoundingClientRect().top]); }, true);
+  form.addEventListener('change', () => {
+    if (!pre) return;
+    pre.forEach(([el, t]) => {
+      el.getAnimations().forEach((a) => a.id === 'flip' && a.cancel());
+      const dy = t - el.getBoundingClientRect().top;
+      if (Math.abs(dy) > 2) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 460, easing: E }).id = 'flip';
+    });
+    pre = null;
+  });
+
+  // Dialoge: Schließen läuft rückwärts, erst danach dialog.close()
+  const soft = (d, ms, before) => {
+    const shut = d.close.bind(d);
+    d.close = (v) => {
+      if (RM || !d.open) return shut(v);
+      if (d.classList.contains('closing')) return;
+      d.classList.add('closing'); if (before) before();
+      setTimeout(() => shut(v), ms);
+    };
+    d.addEventListener('cancel', (e) => { if (!RM) { e.preventDefault(); d.close(); } });
+    d.addEventListener('close', () => d.classList.remove('closing'));
+  };
+  soft(mine, 220);
+  // Absagen: Eintrag fällt erst heraus, dann läuft die eigentliche Absage
+  mine.addEventListener('click', (e) => {
+    const y = e.target.closest('[data-yes]');
+    if (!y || y._go || RM) return;
+    e.stopImmediatePropagation();
+    y.closest('li').classList.add('out');
+    setTimeout(() => { y._go = 1; y.click(); }, 320);
+  }, true);
+
+  // Lightbox: Foto wächst aus dem Thumbnail und schrumpft dorthin zurück (FLIP mit clip-path)
+  const grow = (b, open) => {
+    const S = b.getBoundingClientRect(), R = lbFrame.getBoundingClientRect();
+    if (!S.width || !R.width || S.bottom < 0 || S.top > innerHeight || S.right < 0 || S.left > innerWidth) return 0;
+    const k = Math.max(S.width / R.width, S.height / R.height);
+    const dx = S.left + S.width / 2 - R.left - R.width / 2, dy = S.top + S.height / 2 - R.top - R.height / 2;
+    const ix = Math.max(0, (R.width - S.width / k) / 2), iy = Math.max(0, (R.height - S.height / k) / 2);
+    const a = { transform: `translate(${dx}px,${dy}px) scale(${k})`, clipPath: `inset(${iy}px ${ix}px)` }, z = { transform: 'none', clipPath: 'inset(0px 0px)' };
+    lbFrame.animate(open ? [a, z] : [z, a], open ? { duration: 520, easing: E } : { duration: 320, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+    return 1;
+  };
+  shots.forEach((b) => b.addEventListener('click', () => {
+    if (RM) return;
+    const go = () => grow(b, true);
+    if (lbImg.complete) go(); else lbImg.addEventListener('load', go, { once: true });
+  }));
+  soft(lb, 340, () => grow(shots[cur], false) || lbFrame.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.96)' }], { duration: 220, easing: E, fill: 'forwards' }));
+  lb.addEventListener('close', () => lbFrame.getAnimations().forEach((a) => a.cancel()));
+
+  // Gutschein: Wert rollt herein, beim Reservieren ein kurzer „gedruckt“-Moment
+  gift.addEventListener('input', (e) => { if (e.target.name === 'gv' && !RM) $('#v-amt').animate([{ opacity: 0, transform: 'translateY(.45em)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: E }); });
+  gift.addEventListener('submit', () => { if ($('#g-act .ok')) voucher.classList.add('printed'); });
+
+  // Parallax-Fallback ohne animation-timeline: rAF, nur für sichtbare Bilder
+  if (!RM && 'IntersectionObserver' in window && !CSS.supports('animation-timeline:view()')) {
+    const on = new Set(), m = innerWidth < 901 ? 0.5 : 1;
+    let q = 0;
+    const px = () => {
+      q = 0;
+      on.forEach((i) => { const r = i.parentNode.getBoundingClientRect(), p = ((innerHeight - r.top) / (innerHeight + r.height)) * 2 - 1; i.style.translate = `0 ${(p * 7 * m).toFixed(2)}%`; i.style.scale = 1 + 0.15 * m; });
+    };
+    const pio = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target))); px(); });
+    $$('main img').filter((i) => getComputedStyle(i).position === 'absolute' && getComputedStyle(i).scale === 'none').forEach((i) => pio.observe(i));
+    addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(px); }, { passive: true });
+  }
 })();
 </script>
 </body>

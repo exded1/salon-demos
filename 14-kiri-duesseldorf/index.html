@@ -49,13 +49,17 @@ button,input,textarea{font:inherit;color:inherit}
 .btn:active{transform:scale(.97)}
 .btn-soft{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(38,35,32,.4)}
 .dark .btn{background:var(--on-umber);color:var(--umber)}
-@media (hover:hover){.btn:hover{background:#433d37}.btn-soft:hover{background:rgba(38,35,32,.06)}.dark .btn:hover{background:#fff}}
-.link{color:var(--copper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;transition:text-decoration-color 240ms ease}
+.btn{position:relative;isolation:isolate;overflow:hidden;--fill:#433d37}.btn-soft{--fill:rgba(38,35,32,.07)}.dark .btn{--fill:#fff}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);clip-path:inset(0 100% 0 0);transition:clip-path 700ms var(--slow)}
+@media (hover:hover){.btn:hover::before{clip-path:inset(0)}}
+.link{position:relative;color:var(--copper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;transition:text-decoration-color 400ms ease}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:calc(50% - .85em);height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 700ms var(--slow);pointer-events:none}
 .dark .link{color:var(--copper-l)}
-@media (hover:hover){.link:hover{text-decoration-color:transparent}}
+@media (hover:hover){.link:hover{text-decoration-color:transparent}.link:hover::after{transform:scaleX(1)}}
 
 /* Kopf */
-.top{position:sticky;top:0;z-index:40;background:var(--stone);transition:box-shadow 400ms ease}
+.top{position:sticky;top:0;z-index:40;background:var(--stone);transition:box-shadow 400ms ease,transform 800ms var(--slow)}
+.top.hide{transform:translateY(-100%)}
 .top.scrolled{box-shadow:0 1px 0 rgba(38,35,32,.08)}
 .top-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;min-height:72px;padding-inline:var(--pad)}
 .logo{font:600 1.35rem/1 var(--serif);letter-spacing:.32em;text-decoration:none;padding:.6rem 0;justify-self:center;grid-column:2}
@@ -85,8 +89,9 @@ button,input,textarea{font:inherit;color:inherit}
 .hero h1{font-size:clamp(2.2rem,4.4vw,4.2rem);max-width:15ch;margin-inline:auto;line-height:1.18}
 .hero .lead{color:var(--ink-2);max-width:36ch;margin:1.4rem auto 0;font-size:1.125rem}
 .hero .btn{margin-top:2rem}
-.hero-ph{height:min(80svh,860px);min-height:340px;overflow:hidden;background:var(--stone-2)}
-.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-ph{position:relative;height:min(80svh,860px);min-height:340px;overflow:hidden;overflow:clip;background:var(--stone-2)}
+.ph-in{position:absolute;inset:0}
+.hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .soon{padding:1.6rem var(--pad) 0;text-align:center;color:var(--ink-2);font-size:1rem;line-height:2}
 .soon a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(38,35,32,.3);text-underline-offset:.3em;white-space:nowrap;display:inline-block;padding:.35rem .2rem;transition:text-decoration-color 240ms ease}
 @media (hover:hover){.soon a:hover{text-decoration-color:var(--copper)}}
@@ -107,7 +112,7 @@ section{position:relative}
 .rt{text-align:center;width:min(36ch,100% - 2*var(--pad))}
 .rt h3{font-size:1.6rem;margin-bottom:.6rem}
 .rt p{color:var(--ink-2)}
-.g{position:relative;display:block;overflow:hidden;border:0;padding:0;cursor:zoom-in;background:var(--stone-2);border-radius:var(--r)}
+.g{position:relative;display:block;overflow:hidden;overflow:clip;border:0;padding:0;cursor:zoom-in;background:var(--stone-2);border-radius:var(--r)}
 .g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 50%);transform:scale(var(--z,1));transform-origin:var(--o,50% 50%);transition:transform 1.2s var(--slow)}
 @media (hover:hover){.g:hover img{transform:scale(var(--z,1)) scale(1.025)}}
 .r1 .g{width:100%;aspect-ratio:21/9;border-radius:0}
@@ -155,11 +160,7 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
 .ib{width:48px;height:48px;border-radius:50%;border:0;background:rgba(238,229,214,.1);color:var(--on-umber);cursor:pointer;display:inline-grid;place-items:center;font-size:1.2rem;transition:background-color 200ms ease,transform 160ms var(--ease)}
 .ib:active{transform:scale(.94)}
 @media (hover:hover){.ib:hover{background:rgba(238,229,214,.2)}}
-.lb-in{animation:lbIn 500ms var(--slow) both}
-@keyframes lbIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 .dlg{width:min(540px,100% - 2rem);max-height:min(86svh,760px);border-radius:10px;background:var(--stone);box-shadow:0 30px 80px -30px rgba(30,27,24,.5)}
-.dlg[open]{animation:dlgIn 300ms var(--ease) both}
-@keyframes dlgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .dlg-in{padding:clamp(1.5rem,4vw,2.25rem)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.2rem}
 .dlg-head h2{font-size:1.8rem}
@@ -190,12 +191,12 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
 .step.done .sum{display:flex}
 .step.done .opts{display:none}
 .step.done legend{font:400 .9375rem/1.4 var(--sans);color:var(--ink-2);margin-bottom:.1rem}
-.step:not([hidden]){animation:stepIn 600ms var(--slow) both}
+.step:not([hidden]){animation:stepIn 900ms var(--slow) backwards}
 @keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .opts-svc,.opts-m{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem}
 .opt{position:relative;display:block;cursor:pointer}
 .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.opt .box{display:flex;flex-direction:column;justify-content:center;gap:.1rem;min-height:56px;padding:.85rem 1.1rem;border-radius:var(--r);background:var(--stone-2);transition:background-color 240ms ease,color 240ms ease,transform 160ms var(--ease);animation:optIn 500ms var(--slow) both;animation-delay:calc(var(--i,0) * 40ms)}
+.opt .box{display:flex;flex-direction:column;justify-content:center;gap:.1rem;min-height:56px;padding:.85rem 1.1rem;border-radius:var(--r);background:var(--stone-2);transition:background-color 300ms ease,color 500ms var(--slow),transform 160ms var(--ease);animation:optIn 700ms var(--slow) backwards;animation-delay:calc(var(--i,0) * 40ms)}
 @keyframes optIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .opt .nm{font-weight:500}
 .opt .mt{font-size:.9375rem;color:var(--ink-2)}
@@ -253,10 +254,11 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
 .done:not([hidden]) > :nth-child(4){animation-delay:550ms}
 .done:not([hidden]) > :nth-child(5){animation-delay:700ms}
 @keyframes doneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.ripple{width:84px;height:84px;margin:0 auto 1.8rem;color:var(--copper);display:block}
-.ripple circle{fill:none;stroke:currentColor;stroke-width:1;transform-origin:center;animation:rip 2.8s var(--slow) both}
+.ripple{width:84px;height:84px;margin:0 auto 1.8rem;color:var(--copper);display:block;rotate:-90deg}
+.ripple circle{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:1;transform-origin:center;animation:rip 2.6s var(--slow) both}
 .ripple circle:nth-child(2){animation-delay:.35s}.ripple circle:nth-child(3){animation-delay:.7s}
-@keyframes rip{from{opacity:0;transform:scale(.25)}35%{opacity:1}to{opacity:.8;transform:scale(1)}}
+@keyframes rip{from{opacity:0;stroke-dashoffset:1;transform:scale(.7)}25%{opacity:1}to{opacity:.8;stroke-dashoffset:0;transform:none}}
+.done:not([hidden]) > .done-date{animation:none}
 
 /* Besuch */
 .addr{font:500 clamp(1.7rem,3vw,2.5rem)/1.35 var(--serif);font-style:normal;margin-top:2.4rem}
@@ -320,20 +322,86 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
   .foot{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom))}
 }
 
-/* Auftritte – langsam und leise */
-@keyframes heroImg{from{transform:scale(1.05)}to{transform:none}}
+/* Bewegung – KIRI: atmend, langsam, nichts ist schnell */
+@keyframes heroIn{from{clip-path:inset(5% 4% 5% 4%)}to{clip-path:inset(0)}}
+@keyframes heroZoom{from{scale:1.06}to{scale:1}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.js .hero-ph img{animation:heroImg 2.4s var(--slow) both}
-.js .hero-t>*{animation:rise 1.4s var(--slow) both}
-.js .hero-t>:nth-child(2){animation-delay:200ms}.js .hero-t>:nth-child(3){animation-delay:380ms}
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity 1.4s var(--slow),transform 1.4s var(--slow);transition-delay:calc(var(--d,0) * 120ms)}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes px{from{translate:0 calc(var(--px) * -1)}to{translate:0 var(--px)}}
+.js .hero-ph{animation:heroIn 1.8s var(--slow) both}
+.js .ph-in{animation:heroZoom 2.6s var(--slow) both}
+.js .hero-t>*{animation:rise 1.4s var(--slow) backwards}
+.js .hero-t>h1{animation:none;--d0:100ms}
+.js .hero-t>:nth-child(2){animation-delay:450ms}.js .hero-t>:nth-child(3){animation-delay:620ms}
+.js.boot .soon a{animation:rise 1.4s var(--slow) backwards;animation-delay:calc(900ms + var(--i,0) * 90ms)}
+/* Überschriften kommen Zeile für Zeile aus der Maske */
+.js .w{display:inline-block;overflow:hidden;overflow:clip;vertical-align:top;padding:.1em .05em .16em;margin:-.1em -.05em -.16em}
+.js .w>span{display:inline-block;transform:translateY(112%);transition:transform 1.4s var(--slow);transition-delay:calc(var(--d0,0ms) + var(--ln,0) * 140ms)}
+.js .hl.in .w>span{transform:none}
+/* Reveals – lange, leise Blenden */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity 1.4s var(--slow),transform 1.4s var(--slow);transition-delay:calc(var(--d,0) * 120ms + var(--s,0) * 70ms)}
 .js .rv.in{opacity:1;transform:none}
-.js .ph-rv{clip-path:inset(8% 6% 8% 6%);transition:clip-path 1.8s var(--slow)}
-.js .ph-rv.in{clip-path:inset(0 0 0 0)}
+.js .rit .rt.rv{transition-duration:2.2s;transition-delay:300ms}
+.js .ph-rv{clip-path:inset(10% 8% 10% 8%);transition:clip-path 2.2s var(--slow)}
+.js .ph-rv.in{clip-path:inset(0)}
+.js .ph-rv img{scale:1.15;transition:scale 2.8s var(--slow),transform 1.2s var(--slow)}
+.js .ph-rv.in img{scale:1}
+.js .stg>*{opacity:0;transform:translateY(16px);transition:opacity 1.4s var(--slow),transform 1.4s var(--slow)}
+.js .stg>:nth-child(2){transition-delay:70ms}.js .stg>:nth-child(3){transition-delay:140ms}
+.js .stg.in>*{opacity:1;transform:none}
+.now,.now *{transition:none!important}
+/* Parallax – kaum spürbar, nur transform */
+.px{--px:6%}
+@media (max-width:760px){.px{--px:3%}}
+.js img.px{inset:-8% 0;height:116%}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.js img.px{animation:px linear both;animation-timeline:view();animation-range:cover}}}
+/* Navigation: aktiver Abschnitt */
+.nav-ind{display:none}
+@media (min-width:901px){.nav{position:relative}.nav-ind{display:block;position:absolute;left:0;top:0;width:1px;height:1px;background:currentColor;transform-origin:0 0;opacity:0;pointer-events:none;transition:transform 900ms var(--slow),opacity 600ms ease}}
+/* Buchung: Auswahl blendet weich ein */
+.opt{--bx:var(--stone-2)}.amounts .opt{--bx:var(--stone)}
+.opt .box{position:relative;isolation:isolate}
+.opt .box::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--ink);opacity:0;transform:scale(.94);transition:opacity 500ms var(--slow),transform 600ms var(--slow)}
+.js .opt input:checked+.box{background:var(--bx)}
+.opt input:checked+.box::before{opacity:1;transform:none}
+.ask,.gift-ok:not([hidden]){animation:stepIn 800ms var(--slow) backwards}
+/* Dialoge: Desktop Scale + Fade, Handy als Sheet */
+@keyframes dlgIn{from{opacity:0;transform:scale(.96)}}
+@keyframes dlgOut{to{opacity:0;transform:scale(.97)}}
+@keyframes sheetIn{from{transform:translateY(100%)}}
+@keyframes sheetOut{to{transform:translateY(100%)}}
+.dlg[open]{animation:dlgIn 600ms var(--slow) both}
+.dlg[open]::backdrop{animation:fadeIn 600ms ease both}
+.dlg.closing{animation:dlgOut 300ms var(--ease) forwards}
+.dlg.closing::backdrop{animation:fadeOut 300ms ease forwards}
+@media (max-width:600px){
+  .dlg{width:100%;margin:auto 0 0;border-radius:14px 14px 0 0;max-height:88svh}
+  .dlg-in{padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}
+  .dlg[open]{animation:sheetIn 650ms cubic-bezier(.32,.72,0,1) both}
+  .dlg.closing{animation:sheetOut 300ms cubic-bezier(.4,0,.9,.5) forwards}
+}
+.lb{background:transparent}
+.lb::backdrop{background:#1c1916}
+.lb[open]::backdrop{animation:fadeIn 700ms ease both}
+.lb[open] .lb-bar{animation:fadeIn 700ms ease 250ms backwards}
+.lb.closing::backdrop,.lb.closing .lb-bar{animation:fadeOut 340ms ease forwards}
+/* FAQ klappt weich auf */
+@supports (interpolate-size:allow-keywords) and selector(::details-content){
+  .faq-list details{interpolate-size:allow-keywords}
+  .faq-list details::details-content{height:0;overflow:clip;transition:height 800ms var(--slow),content-visibility 800ms allow-discrete}
+  .faq-list details[open]::details-content{height:auto}
+}
+/* Der eine Statuspunkt: atmet */
+.open-now:not(:empty)::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--copper);margin-right:.6rem;vertical-align:.12em;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.3;transform:scale(.7)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important}
   html{scroll-behavior:auto}
-  .js .rv,.js .ph-rv{opacity:1;transform:none;clip-path:none}
+  .js .rv,.js .ph-rv,.js .stg>*{opacity:1;transform:none;clip-path:none}
+  .js .w>span{transform:none}
+  .js .ph-rv img{scale:1}
+  .open-now::before,.btn.busy::after{animation:none!important}
 }
 </style>
 <script id="salon-data" type="application/json">
@@ -384,7 +452,7 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
     <p class="lead">Japanischer Head Spa und ruhige Schnitte an der Immermannstraße in Düsseldorf. Auch sonntags.</p>
     <a class="btn" href="#buchen">Termin wählen</a>
   </div>
-  <div class="hero-ph"><img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Eine Frau liegt mit geschlossenen Augen am Becken, Aiko massiert ihre Kopfhaut unter warmem, fließendem Wasser."></div>
+  <div class="hero-ph"><div class="ph-in"><img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Eine Frau liegt mit geschlossenen Augen am Becken, Aiko massiert ihre Kopfhaut unter warmem, fließendem Wasser."></div></div>
   <p class="soon" id="soon" hidden></p>
 </section>
 
@@ -484,7 +552,7 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
       </aside>
     </form>
     <div class="done" id="done" hidden tabindex="-1">
-      <svg class="ripple" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="12"/><circle cx="36" cy="36" r="23"/><circle cx="36" cy="36" r="34"/></svg>
+      <svg class="ripple" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="12" pathLength="1"/><circle cx="36" cy="36" r="23" pathLength="1"/><circle cx="36" cy="36" r="34" pathLength="1"/></svg>
       <p class="done-date" id="done-date"></p>
       <p class="done-line" id="done-line"></p>
       <p class="muted" id="done-t"></p>
@@ -756,7 +824,8 @@ form.addEventListener('submit', async (e) => {
   $('#done-t').textContent = `Danke, ${b.name}. Kommen Sie gern zehn Minuten früher – dann ist der Tee schon warm. Ihren Termin finden Sie jederzeit oben unter „Mein Termin“.`;
   $('#ics').href = B.icsUrl(b);
   form.hidden = true; $('#done').hidden = false;
-  go($('#buchen'));
+  reveal(mask($('#done-date'), true));
+  go($('#done'));
   $('#done').focus({ preventScroll: true });
   renderSoon(); mineDot();
 });
@@ -795,9 +864,11 @@ mineList.addEventListener('click', (e) => {
   } else if (e.target.closest('[data-yes]')) {
     B.cancel(row.dataset.id);
     $('#mine-toast').textContent = 'Der Termin ist abgesagt. Danke, dass Sie Bescheid gegeben haben.';
-    renderMine(); renderSoon(); mineDot();
-    if (state.master) { renderDays(); if (state.date) { const i = $(`input[value="${state.date}"]`, st.date); if (i) i.checked = true; } }
-    $('[data-close]', mine).focus();
+    fallOut(row).then(() => {
+      renderMine(); renderSoon(); mineDot();
+      if (state.master) { renderDays(); if (state.date) { const i = $(`input[value="${state.date}"]`, st.date); if (i) i.checked = true; } }
+      $('[data-close]', mine).focus();
+    });
   }
 });
 $('#mine-open').addEventListener('click', (e) => { opener = e.currentTarget; $('#mine-toast').textContent = ''; renderMine(); mine.showModal(); });
@@ -805,14 +876,15 @@ mineDot();
 
 /* Dialoge: Schließen per Knopf, Hintergrund, Escape (nativ); Fokus zurück */
 $$('dialog').forEach((d) => {
-  d.addEventListener('click', (e) => { if (e.target === d && d.id === 'mine') d.close(); const c = e.target.closest('[data-close]'); if (c) { if (c.tagName === 'A') { d.close(); preselect(); return; } d.close(); } });
+  d.addEventListener('click', (e) => { if (e.target === d && d.id === 'mine') shut(d); const c = e.target.closest('[data-close]'); if (c) { if (c.tagName === 'A') { shut(d); preselect(); return; } shut(d); } });
+  d.addEventListener('cancel', (e) => { e.preventDefault(); shut(d); });
   d.addEventListener('close', () => { document.body.style.overflow = ''; opener?.focus({ preventScroll: true }); opener = null; });
 });
 
 /* Galerie + Lightbox */
 const gal = $$('.g'), lb = $('#lb'), lbImg = $('#lb-img'), lbFrame = $('#lb-frame');
 let cur = 0;
-function show(i) {
+function show(i, dir = 0) {
   cur = (i + gal.length) % gal.length;
   const g = gal[cur], im = $('img', g), cs = getComputedStyle(g);
   const crop = !!g.style.getPropertyValue('--z');
@@ -822,16 +894,16 @@ function show(i) {
   lbImg.src = im.getAttribute('src'); lbImg.alt = im.alt;
   $('#lb-cap').textContent = im.alt;
   $('#lb-count').textContent = `Bild ${cur + 1} von ${gal.length}`;
-  if (!rm()) { lbFrame.classList.remove('lb-in'); void lbFrame.offsetWidth; lbFrame.classList.add('lb-in'); }
+  if (dir && !rm()) slide(dir);
 }
-gal.forEach((g, i) => g.addEventListener('click', () => { opener = g; show(i); lb.showModal(); document.body.style.overflow = 'hidden'; $('#lb-next').focus(); }));
-$('#lb-prev').addEventListener('click', () => show(cur - 1));
-$('#lb-next').addEventListener('click', () => show(cur + 1));
-lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
-lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lb-fig') lb.close(); });
+gal.forEach((g, i) => g.addEventListener('click', () => { opener = g; show(i); lb.showModal(); document.body.style.overflow = 'hidden'; $('#lb-next').focus(); grow(g); }));
+$('#lb-prev').addEventListener('click', () => show(cur - 1, -1));
+$('#lb-next').addEventListener('click', () => show(cur + 1, 1));
+lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(cur - 1, -1); if (e.key === 'ArrowRight') show(cur + 1, 1); });
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lb-fig') shut(lb); });
 let sx = null;
 $('#lb-fig').addEventListener('pointerdown', (e) => (sx = e.clientX));
-$('#lb-fig').addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) show(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
+$('#lb-fig').addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) { const d = e.clientX < sx ? 1 : -1; show(cur + d, d); } sx = null; });
 
 /* Gutschein */
 const gv = $('#gv'), GKEY = 'demo-voucher:' + location.pathname;
@@ -840,6 +912,7 @@ $('#gv-amounts').innerHTML = choices.map(([v, l], i) => opt('amount', v, l, i ==
 function preview() {
   const fd = new FormData(gv), a = fd.get('amount'), s = B.service(a);
   $('#v-amt').textContent = s ? s.name : a + ' €';
+  vFx(a);
   const to = String(fd.get('to')).trim(), from = String(fd.get('from')).trim();
   $('#v-for').textContent = 'Für ' + (to || 'Sie') + (from ? ', von ' + from : '');
   $('#v-msg').textContent = String(fd.get('msg')).trim();
@@ -856,6 +929,7 @@ gv.addEventListener('submit', (e) => {
   const ok = $('#gv-ok');
   ok.innerHTML = `<b>Reserviert.</b>Der Gutschein für ${esc(v.to)} liegt ab morgen im Salon zum Abholen &amp; Bezahlen bereit. Fragen Sie einfach nach „${esc(v.from)}“.`;
   ok.hidden = false;
+  printFx();
 });
 preview();
 
@@ -878,6 +952,138 @@ const bio = new IntersectionObserver((es) => { es.forEach((e) => (seen[e.target.
 bio.observe($('#buchen')); bio.observe($('#gutschein'));
 document.addEventListener('focusin', (e) => { if (e.target.matches('input:not([type=radio]):not([type=checkbox]),textarea')) { typing = true; barSync(); } });
 document.addEventListener('focusout', () => { typing = false; setTimeout(barSync, 50); });
+
+/* ---------- Bewegung ---------- */
+// KIRI: langsam und atmend. Alle Dauern an einer Stelle.
+var M = { ease: 'cubic-bezier(.16,1,.3,1)', ui: 600, lbIn: 700, lbOut: 340, dlgOut: 300, slide: 650, slideX: 36, fall: 600, tilt: 1100, count: 900, print: 1400, R: 4 };
+const PX = ['.hero-ph img', '.r1 .g img', '.r3 .g img'], IND_Y = 4;
+const raf2 = (f) => requestAnimationFrame(() => requestAnimationFrame(f));
+// Überschrift in Wort-Masken zerlegen; Verzögerung je Zeile (--ln)
+function mask(h, force) {
+  if (force || !h.dataset.m) { h.dataset.m = 1; h.innerHTML = h.textContent.trim().split(/\s+/).map((w) => `<span class="w"><span>${esc(w)}</span></span>`).join(' '); }
+  let top = null, ln = -1;
+  $$('.w', h).forEach((w) => { if (w.offsetTop !== top) { top = w.offsetTop; ln++; } w.style.setProperty('--ln', ln); });
+  h.classList.add('hl');
+  return h;
+}
+function reveal(el) { el.classList.remove('in'); raf2(() => el.classList.add('in')); }
+function count(set, from, to, dur) {
+  if (rm() || from === to) return set(to);
+  const t0 = performance.now(), e = (t) => 1 - Math.pow(1 - t, 3);
+  const f = (now) => { const p = Math.min(1, (now - t0) / dur); set(Math.round(from + (to - from) * e(p))); if (p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+// Hero: Überschrift zeilenweise, "Bald frei" gestaffelt (nur beim ersten Laden)
+document.documentElement.classList.add('boot');
+setTimeout(() => document.documentElement.classList.remove('boot'), 3500);
+$$('#soon a').forEach((a, i) => a.style.setProperty('--i', i));
+reveal(mask($('#h1')));
+// Scroll-Reveals: h2 zeilenweise, Listen gestaffelt
+$$('h2.rv').forEach((h) => { mask(h); h.classList.remove('rv'); });
+$$('.mgrp').forEach((g) => $$('.svc', g).forEach((b, i) => b.style.setProperty('--s', i)));
+$$('.faq-list details').forEach((d, i) => { d.classList.add('rv'); d.style.setProperty('--s', i); io.observe(d); });
+$('#people').classList.add('stg'); io.observe($('#people'));
+document.fonts?.ready.then(() => $$('.hl').forEach((h) => mask(h)));
+// Sicherung: nach 3 s alles zeigen, was schon oberhalb liegt
+let armed = false, sT;
+const safety = () => armed && $$('.rv:not(.in),.ph-rv:not(.in),.hl:not(.in),.stg:not(.in)').forEach((el) => { if (el.getBoundingClientRect().bottom < 0) { el.classList.add('now', 'in'); raf2(() => el.classList.remove('now')); } });
+setTimeout(() => { armed = true; safety(); }, 3000);
+addEventListener('scroll', () => { clearTimeout(sT); sT = setTimeout(safety, 200); }, { passive: true });
+// Parallax (CSS view-timeline; sonst rAF nur für sichtbare Bilder)
+const pxs = PX.map((q) => $(q)).filter(Boolean);
+pxs.forEach((i) => i.classList.add('px'));
+if (!CSS.supports('animation-timeline: view()') && !rm()) {
+  const on = new Set(), pio = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target))));
+  pxs.forEach((i) => pio.observe(i));
+  let tk = false;
+  const upd = () => { tk = false; const a = innerWidth <= 760 ? 3 : 6; on.forEach((i) => { const r = i.parentElement.getBoundingClientRect(), p = (innerHeight - r.top) / (innerHeight + r.height); i.style.translate = `0 ${((p * 2 - 1) * a).toFixed(2)}%`; }); };
+  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+}
+// Kopfzeile: runter = weg, hoch = da. Bleibt bei offenem Menü/Dialog oder Tastaturfokus.
+const hdr = $('#top-bar');
+let ly = scrollY, hk = false;
+addEventListener('scroll', () => {
+  if (hk) return; hk = true;
+  requestAnimationFrame(() => {
+    hk = false; const y = scrollY, dy = y - ly; ly = y;
+    if (rm() || y < 120 || document.body.classList.contains('nav-open') || $('dialog[open]') || $(':focus-visible', hdr) || dy < -4) hdr.classList.remove('hide');
+    else if (dy > 4) hdr.classList.add('hide');
+  });
+}, { passive: true });
+// Navigation: weicher Indikator unter dem aktiven Abschnitt
+const nav = $('#nav'), ind = document.createElement('span'), links = $$('a', nav), inView = new Set();
+ind.className = 'nav-ind'; ind.setAttribute('aria-hidden', 'true'); nav.append(ind);
+let act = null;
+const place = () => { if (!act) { ind.style.opacity = 0; return; } const n = nav.getBoundingClientRect(), r = act.getBoundingClientRect(); ind.style.transform = `translate(${r.left - n.left}px,${r.bottom - n.top - IND_Y}px) scaleX(${r.width})`; ind.style.opacity = 1; };
+const navIO = new IntersectionObserver((es) => {
+  es.forEach((e) => (e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id)));
+  act = links.find((a) => inView.has(a.hash.slice(1))) || null;
+  links.forEach((a) => (a === act ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  place();
+}, { rootMargin: '-45% 0px -50% 0px' });
+links.forEach((a) => { const sec = $(a.hash); if (sec) navIO.observe(sec); });
+addEventListener('resize', place);
+document.fonts?.ready.then(place);
+// Buchung: Folgendes gleitet nach (FLIP), statt zu springen
+let snap = null;
+const flipEls = () => $$('.step:not([hidden]),.slip,.pay', form);
+const take = () => { snap = new Map(flipEls().map((el) => [el, el.getBoundingClientRect().top])); };
+form.addEventListener('change', take, true);
+form.addEventListener('click', (e) => { if (e.target.closest('.chg,.manual')) take(); }, true);
+const play = () => {
+  const s = snap; snap = null;
+  if (!s || rm()) return;
+  flipEls().forEach((el) => { const t = s.get(el); if (t == null) return; const d = t - el.getBoundingClientRect().top; if (Math.abs(d) > 1) el.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: M.ui, easing: M.ease }); });
+};
+form.addEventListener('change', play);
+form.addEventListener('click', play);
+// Lightbox: Foto wächst aus dem Thumbnail (FLIP + clip-path) und schrumpft zurück
+function fitTo(r) {
+  const f = lbFrame.getBoundingClientRect();
+  if (!f.width || !r.width) return null;
+  const k = Math.max(r.width / f.width, r.height / f.height), ix = Math.max(0, (f.width - r.width / k) / 2), iy = Math.max(0, (f.height - r.height / k) / 2);
+  return { transform: `translate(${r.left + r.width / 2 - f.left - f.width / 2}px,${r.top + r.height / 2 - f.top - f.height / 2}px) scale(${k})`, clipPath: `inset(${iy}px ${ix}px round ${M.R / k}px)` };
+}
+const full = () => ({ transform: 'none', clipPath: `inset(0px 0px round ${M.R}px)` });
+const onScreen = (r) => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+function grow(g) {
+  if (rm()) return;
+  lbFrame.style.visibility = 'hidden';
+  lbImg.decode().catch(() => {}).then(() => { lbFrame.style.visibility = ''; const k = fitTo(g.getBoundingClientRect()); if (k) lbFrame.animate([k, full()], { duration: M.lbIn, easing: M.ease }); });
+}
+function slide(dir) { lbFrame.animate([{ transform: `translateX(${dir * M.slideX}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: M.slide, easing: M.ease }); }
+// Dialoge: erst rückwärts animieren, dann schließen
+function shut(d) {
+  if (!d.open || d.classList.contains('closing')) return;
+  if (rm()) return d.close();
+  d.classList.add('closing');
+  let t = M.dlgOut;
+  if (d === lb) {
+    t = M.lbOut;
+    const r = gal[cur].getBoundingClientRect(), k = onScreen(r) && fitTo(r);
+    lbFrame.getAnimations().forEach((a) => a.cancel());
+    lbFrame.animate(k ? [full(), k] : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: t, easing: M.ease, fill: 'forwards' });
+  }
+  setTimeout(() => { d.classList.remove('closing'); d.close(); lbFrame.getAnimations().forEach((a) => a.cancel()); }, t);
+}
+function fallOut(row) {
+  if (rm()) return Promise.resolve();
+  return row.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(18px) rotate(-1.2deg)' }], { duration: M.fall, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished;
+}
+// Gutschein: Betrag zählt, Kärtchen neigt sich; beim Reservieren "gedruckt"
+function vFx(a) {
+  const prev = vFx.last; vFx.last = a;
+  if (prev == null || prev === a || rm()) return;
+  const el = $('#v-amt');
+  $('.voucher').animate([{ transform: 'none' }, { transform: 'rotate(-1.4deg) translateY(-6px)', offset: .35 }, { transform: 'none' }], { duration: M.tilt, easing: 'cubic-bezier(.37,0,.63,1)' });
+  if (+prev && +a) count((n) => (el.textContent = n + ' €'), +prev, +a, M.count);
+  else el.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'none' }], { duration: M.count, easing: M.ease });
+}
+function printFx() {
+  if (rm()) return;
+  $('.voucher').animate([{ clipPath: 'inset(0 0 100% 0)', transform: 'translateY(-14px)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: M.print, easing: M.ease });
+}
 
 })();
 </script>
