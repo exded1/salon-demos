@@ -728,6 +728,7 @@ html.js .ri.in img{transform:scale(var(--z,1))}
       <div class="send"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">In Kalender eintragen</a><button class="btn-q" type="button" id="again">${T.again}</button></div>`;
     anim($('.done-line', done), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, easing: 'cubic-bezier(.77,0,.175,1)' });
     [...done.children].slice(1).forEach((el, i) => anim(el, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 350 + i * 90 }));
+    const _r = done.getBoundingClientRect(); if (_r.top < 90 || _r.top > innerHeight * .55) scrollTo({ top: scrollY + _r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); // Bestätigung sichtbar, nicht unter dem Kopf
     done.focus({ preventScroll: true });
     renderSoon(); countMine();
   }

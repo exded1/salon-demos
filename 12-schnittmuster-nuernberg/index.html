@@ -647,7 +647,7 @@ const T = {
       if (r.taken) { st.t = null; setTimeout(() => render('when'), 1800); }
       return;
     }
-    st.last = r.booking; st.f = null; render('done'); mineCount(); soonRefresh();
+    st.last = r.booking; st.f = null; render('done'); { const _r = $('.done', panel).getBoundingClientRect(); if (_r.top < 90 || _r.top > innerHeight * .55) scrollTo({ top: scrollY + _r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } mineCount(); soonRefresh();
   });
   const open = (p) => { Object.assign(st, { s: null, m: null, d: null, t: null }, p); render(st.t ? 'data' : st.m && st.s ? 'when' : st.s ? 'master' : 'service'); $('#buchen').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); };
   document.addEventListener('click', (e) => {
