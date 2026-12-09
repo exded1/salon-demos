@@ -6,6 +6,27 @@
 (function (root) {
   const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
   const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  // Mehrere Leistungen in einem Termin: IDs mit "+" verbunden ("herren+bart") oder als Array
+  const ids = (s) => [...new Set(Array.isArray(s) ? s : String(s ?? '').split('+'))].filter(Boolean);
+  function combo(cfg, s) {
+    const list = ids(s).map((id) => cfg.services.find((x) => x.id === id));
+    if (!list.length || list.some((x) => !x)) return undefined;
+    if (list.length === 1) return list[0];
+    const sum = (k) => list.reduce((a, x) => a + x[k], 0);
+    return { id: list.map((x) => x.id).join('+'), name: list.map((x) => x.name).join(' + '), min: sum('min'), price: sum('price'), from: list.some((x) => x.from), parts: list };
+  }
+  const offers = (m, svc) => (svc.parts || [svc]).every((x) => m.services.includes(x.id));
+
+  // Erinnerungen per SMS und E-Mail: 2 Std. und 1,5 Std. vorher. Was beim Buchen schon vorbei ist, entfällt
+  // (wer 1 Std. 50 Min. vorher bucht, bekommt nur die 1,5-Std.-Erinnerung).
+  const REMIND = [120, 90];
+  function planReminders(b, now = new Date()) {
+    const start = new Date(b.date + 'T' + b.time);
+    return REMIND.map((min) => ({ min, at: new Date(start - min * 6e4) }))
+      .filter((r) => r.at >= now)
+      .map((r) => ({ min: r.min, at: r.at.toISOString(), sms: !!b.phone, email: !!b.email }));
+  }
+
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
   // Demo-Realismus: ~25 % der Zeiten sind "schon vergeben" – fest pro Mitarbeiter/Tag/Uhrzeit, damit es bei jedem Besuch gleich aussieht
@@ -17,8 +38,8 @@
 
   function freeSlots(cfg, bookings, masterId, serviceId, date, now = new Date()) {
     const master = cfg.masters.find((m) => m.id === masterId);
-    const service = cfg.services.find((s) => s.id === serviceId);
-    if (!master || !service || !master.services.includes(service.id)) return [];
+    const service = combo(cfg, serviceId);
+    if (!master || !service || !offers(master, service)) return [];
     const day = new Date(date + 'T00:00');
     if (isNaN(day) || iso(day) !== date) return [];
     const hours = cfg.hours[day.getDay()]; // null = Ruhetag
@@ -108,9 +129,12 @@
 
     root.Booking = {
       cfg,
-      service: (id) => cfg.services.find((s) => s.id === id),
+      // id darf mehrere Leistungen enthalten ("herren+bart" oder Array): Namen, Minuten und Preise werden summiert
+      service: (id) => combo(cfg, id),
       master: (id) => cfg.masters.find((m) => m.id === id),
-      mastersFor: (serviceId) => cfg.masters.filter((m) => m.services.includes(serviceId)),
+      // nur wer ALLE gewählten Leistungen anbietet
+      mastersFor: (serviceId) => { const s = combo(cfg, serviceId); return s ? cfg.masters.filter((m) => offers(m, s)) : []; },
+      reminders: planReminders,
       // die nächsten cfg.daysAhead Tage ab heute: { date: 'YYYY-MM-DD', day: Date, open: bool }
       days() {
         const out = [];
@@ -143,25 +167,29 @@
       formatDate: (date, opts = { weekday: 'long', day: 'numeric', month: 'long' }) =>
         new Date(date + 'T00:00').toLocaleDateString('de-DE', opts),
       // d = { master, service, date, time, name, phone, email, consent } → { ok, booking } | { ok: false, error, taken? }
+      // service: eine ID, "a+b" oder ['a', 'b']; booking.reminders = geplante SMS/E-Mail-Erinnerungen
       async book(d) {
         await new Promise((r) => setTimeout(r, 700)); // Demo: kurze "Server"-Pause, damit der Ladezustand sichtbar ist
         const error = validate(d, cfg.du);
         if (error) return { ok: false, error };
-        if (!freeSlots(cfg, load(), d.master, d.service, d.date).includes(d.time)) {
+        const svc = combo(cfg, d.service);
+        if (!svc || !freeSlots(cfg, load(), d.master, svc.id, d.date).includes(d.time)) {
           return { ok: false, error: MSG.taken[cfg.du ? 1 : 0], taken: true };
         }
         const booking = {
           id: root.crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()),
           master: d.master,
-          service: d.service,
+          service: svc.id,
           date: d.date,
           time: d.time,
-          min: this.service(d.service).min,
+          min: svc.min,
+          price: svc.price,
           name: String(d.name).trim().slice(0, 80),
           phone: String(d.phone).trim(),
           email: String(d.email ?? '').trim().slice(0, 120),
           createdAt: new Date().toISOString(),
         };
+        booking.reminders = planReminders(booking);
         save([...load(), booking]);
         return { ok: true, booking };
       },
@@ -192,7 +220,7 @@
           'DTEND:' + at(toMin(b.time) + b.min),
           'SUMMARY:' + icsEsc(`${s.name} bei ${m.name} – ${cfg.name}`),
           'LOCATION:' + icsEsc(cfg.address),
-          'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(`${s.name} – ${cfg.name}`), 'END:VALARM',
+          ...REMIND.flatMap((min) => ['BEGIN:VALARM', `TRIGGER:-PT${min}M`, 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(`In ${min === 120 ? '2 Std.' : '1,5 Std.'}: ${s.name} – ${cfg.name}`), 'END:VALARM']),
           'END:VEVENT', 'END:VCALENDAR',
         ].join('\r\n');
         const url = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
@@ -216,5 +244,5 @@
     };
   }
 
-  if (typeof module !== 'undefined') module.exports = { freeSlots, validate, toMin, hhmm };
+  if (typeof module !== 'undefined') module.exports = { freeSlots, validate, toMin, hhmm, combo, planReminders, REMIND };
 })(typeof window !== 'undefined' ? window : globalThis);

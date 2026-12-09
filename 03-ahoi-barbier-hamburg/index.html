@@ -175,6 +175,26 @@ section{position:relative}
 .opt input:disabled+span{opacity:.5;cursor:not-allowed}
 .opt:active span{transform:scale(.985)}
 @media (hover:hover){.opt input:not(:checked):not(:disabled)+span:hover{background:#fbf8f3}}
+.tot{margin:14px 0 0;min-height:1.6em;color:var(--muted);font-variant-numeric:tabular-nums}
+.tot b{display:inline-block;font-family:var(--serif);font-weight:400;font-size:1.35rem;color:var(--text)}
+/* Barbier als Fotokarte */
+#o-master{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#o-master .hint{grid-column:1/-1}
+.opt.who>span{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:0;overflow:hidden;height:100%}
+.who .ph{display:block;aspect-ratio:1;overflow:hidden;background:var(--ink-2)}
+.who .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.who .mono{display:grid;place-items:center;width:100%;height:100%;font:400 clamp(2.4rem,7vw,4.4rem)/1 var(--serif);color:var(--on-ink);transition:transform .9s var(--ease)}
+.who input:checked+span .ph img,.who input:checked+span .mono{transform:scale(1.06)}
+.opt.who b,.opt.who small,.opt.who em{display:block;padding:0 14px;min-width:0;hyphens:auto;overflow-wrap:anywhere}
+.opt.who b{padding-top:12px;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.1}
+.opt.who small{font-size:.875rem;margin-top:3px}
+.opt.who em{font-style:normal;font-size:.875rem;font-weight:500;padding-top:8px;padding-bottom:14px;margin-top:auto}
+@media (max-width:560px){#o-master{gap:8px}.opt.who b,.opt.who small,.opt.who em{padding-left:9px;padding-right:9px}.opt.who b{font-size:1.1rem}.opt.who small,.opt.who em{font-size:.8125rem}}
+.fld .hint{font-size:.875rem}
+.done .rem{font-size:1.05rem;margin-top:14px}
+.done .acts.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));max-width:540px}
+.done .acts.cal .btn{white-space:nowrap}
+.done .acts.cal+.acts{margin-top:14px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .dow{text-align:center;font-size:.85rem;color:var(--muted);padding-bottom:4px}
 .day span{flex-direction:column;justify-content:center;gap:0;min-height:58px;padding:6px 2px;text-align:center}
@@ -444,6 +464,10 @@ html.js .rv-ph img{transform:scale(1.15)}
 @keyframes stepIn{from{opacity:0;transform:translateX(24px)}}
 @supports (animation-timeline:view()){@media (min-width:861px){html.js .round img{animation:px cubic-bezier(.45,.05,.55,.95) both;animation-timeline:view()}}}
 html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
+html.js .done:not([hidden]) .acts.cal .btn{animation:panIn 1s var(--ease-io) both;animation-delay:calc(.55s + var(--c,0) * .14s)}
+.done .acts.cal .btn+.btn{--c:1}
+@keyframes tide{from{opacity:0;transform:translateX(-16px)}}
+.tot b.tide{animation:tide .7s var(--ease)}
 @media (max-width:860px){.voucher{--rot:0deg}}
 </style>
 <script id="salon-data" type="application/json">
@@ -459,9 +483,9 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
     { "id": "hafenrunde", "name": "Hafenrunde", "min": 90, "price": 69, "note": "Schnitt, Bart, Kopfmassage und ein kaltes Bier. Anderthalb Stunden nur für dich." }
   ],
   "masters": [
-    { "id": "hinnerk", "name": "Hinnerk", "role": "Barbiermeister und Inhaber", "services": ["herren","fade","bart","rasur","combo","hafenrunde"], "note": "Hat den Laden aufgemacht und steht seit zwanzig Jahren am Stuhl. Bei ihm ist die Nassrasur in den besten Händen." },
-    { "id": "jannik", "name": "Jannik", "role": "Barber", "services": ["herren","fade","bart","combo","hafenrunde"], "note": "Macht die saubersten Fades im Viertel und nimmt sich Zeit für die Beratung, bevor die Maschine angeht." },
-    { "id": "malte", "name": "Malte", "role": "Barber", "services": ["herren","bart","rasur","combo"], "note": "Schere und Messer. Ruhige Hand, wenig Worte, sehr genaue Konturen." }
+    { "id": "hinnerk", "photo": "img/team-hinnerk.webp", "name": "Hinnerk", "role": "Barbiermeister und Inhaber", "services": ["herren","fade","bart","rasur","combo","hafenrunde"], "note": "Hat den Laden aufgemacht und steht seit zwanzig Jahren am Stuhl. Bei ihm ist die Nassrasur in den besten Händen." },
+    { "id": "jannik", "photo": "img/team-jannik.webp", "name": "Jannik", "role": "Barber", "services": ["herren","fade","bart","combo","hafenrunde"], "note": "Macht die saubersten Fades im Viertel und nimmt sich Zeit für die Beratung, bevor die Maschine angeht." },
+    { "id": "malte", "photo": "img/team-malte.webp", "name": "Malte", "role": "Barber", "services": ["herren","bart","rasur","combo"], "note": "Schere und Messer. Ruhige Hand, wenig Worte, sehr genaue Konturen." }
   ] }
 </script>
 </head>
@@ -552,7 +576,7 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
     <noscript><p>Die Online-Buchung braucht JavaScript. Ruf uns gern an: 040 000 68 68.</p></noscript>
     <form class="bk" id="bk" novalidate>
       <div class="steps">
-        <fieldset class="step" id="st-service"><legend>Was dürfen wir machen?</legend><div class="opts" id="o-service"></div></fieldset>
+        <fieldset class="step" id="st-service"><legend>Was dürfen wir machen?</legend><div class="opts" id="o-service"></div><p class="tot" id="svcTot" aria-live="polite"></p></fieldset>
         <fieldset class="step" id="st-master"><legend>Bei wem?</legend><div class="opts" id="o-master"></div></fieldset>
         <fieldset class="step" id="st-day"><legend>An welchem Tag?</legend><div class="opts" id="o-day"></div></fieldset>
         <fieldset class="step" id="st-time"><legend>Um wie viel Uhr?</legend><div class="opts" id="o-time"></div><p class="vh" id="live" aria-live="polite"></p></fieldset>
@@ -560,7 +584,7 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
           <div class="fields">
             <label class="fld"><span>Name</span><input id="f-name" name="name" autocomplete="name" maxlength="80"></label>
             <label class="fld"><span>Telefon</span><input id="f-phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></label>
-            <label class="fld wide"><span>E-Mail <em>(optional)</em></span><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"></label>
+            <label class="fld wide"><span>E-Mail <em>(optional)</em></span><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="f-email-h"><em class="hint" id="f-email-h">Dorthin schicken wir dir die Erinnerung.</em></label>
             <label class="check"><input id="f-consent" type="checkbox" name="consent"><span>Ich bin einverstanden, dass Ahoi Barbier meine Angaben speichert, um den Termin zu verwalten. In dieser Demo bleibt alles in deinem Browser.</span></label>
           </div>
         </fieldset>
@@ -572,6 +596,7 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
           <div><dt>Bei</dt><dd id="s-master">–</dd></div>
           <div><dt>Tag</dt><dd id="s-date">–</dd></div>
           <div><dt>Uhrzeit</dt><dd id="s-time">–</dd></div>
+          <div><dt>Dauer</dt><dd id="s-dur">–</dd></div>
           <div><dt>Preis</dt><dd id="s-price">–</dd></div>
         </dl>
         <p class="err" id="err" role="alert"></p>
@@ -581,7 +606,9 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
         <svg class="sig" width="132" height="26" viewBox="0 0 132 26" aria-hidden="true"><path pathLength="1" d="M3 13c11-11 20-11 31 0s20 11 31 0 20-11 31 0 20 11 31 0"/></svg>
         <h3 id="done-h">Bis bald.</h3>
         <p id="done-t"></p>
-        <div class="acts"><a class="btn" id="ics" href="#" download="termin.ics">In Kalender eintragen</a><button class="btn quiet" type="button" id="again">Noch einen Termin buchen</button></div>
+        <p class="rem" id="done-r"></p>
+        <div class="acts cal"><a class="btn" id="ics" href="#" download="termin.ics">In Apple-/Outlook-Kalender</a><a class="btn" id="gcal" href="#" target="_blank" rel="noopener">In Google Kalender</a></div>
+        <div class="acts"><button class="btn quiet" type="button" id="again">Noch einen Termin buchen</button></div>
       </div>
     </form>
   </div>
@@ -673,6 +700,8 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
     full: 'An dem Tag ist leider alles voll. Such dir einen anderen aus.',
     miss: ['Such dir zuerst eine Leistung aus.', 'Wähl noch aus, wer dich schneidet.', 'Such dir noch einen Tag aus.', 'Such dir noch eine Uhrzeit aus.'],
     busy: 'Wird gebucht', submit: 'Verbindlich buchen',
+    noCombo: 'Diese Kombi macht bei uns keiner allein. Nimm eine Leistung raus – den Rest buchst du einfach als zweiten Termin.',
+    rem: (b) => { const r = b.reminders || [], ch = [b.phone && 'SMS', b.email && 'E-Mail'].filter(Boolean).join(' und '); return r.length > 1 ? `Wir erinnern dich per ${ch} – 2 Stunden und 1,5 Stunden vorher.` : r.length ? `Wir erinnern dich per ${ch} – 1,5 Stunden vorher.` : 'Ist ja gleich so weit – komm einfach rum.'; },
     doneH: (n) => `Bis bald, ${n}.`,
     doneT: (m, d, t, s, min, p) => `${m} erwartet dich am ${d} um ${t} Uhr: ${s}, ${min} Minuten, ${p}. Du findest den Termin jederzeit oben unter „Mein Termin“.`,
     mineEmpty: '<p>Von diesem Gerät aus ist noch nichts gebucht.</p><p class="muted" style="margin-top:8px">Termine, die du hier buchst, findest du später an dieser Stelle.</p><p style="margin-top:20px"><a class="btn" href="#buchen" data-close>Termin buchen</a></p>',
@@ -766,7 +795,10 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
   const set = (id, v) => ($('#' + id).textContent = v);
   const radio = (name, value, inner, cls, dis = false, label = '') =>
     `<label class="opt ${cls || ''}"><input class="vh" type="radio" name="${name}" value="${value}"${dis ? ' disabled' : ''}${label ? ` aria-label="${esc(label)}"` : ''}><span>${inner}</span></label>`;
-  oS.innerHTML = C.services.map((s) => radio('service', s.id, `<b>${esc(s.name)}</b><i>${s.min} Min. · ${B.price(s)}</i>`)).join('');
+  oS.innerHTML = C.services.map((s) => radio('service', s.id, `<b>${esc(s.name)}</b><i>${s.min} Min. · ${B.price(s)}</i>`).replace('type="radio"', 'type="checkbox"')).join('');
+  const picked = () => $$('input:checked', oS).map((i) => i.value).join('+');
+  const photo = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="800" height="800" loading="lazy" decoding="async">` : `<i class="mono" aria-hidden="true">${esc(m.name[0])}</i>`;
+  let lastTot = '';
 
   const enter = (el) => {
     if (RM) return;
@@ -785,6 +817,12 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
     set('s-date', st.date ? B.formatDate(st.date, { weekday: 'short', day: 'numeric', month: 'short' }) : '–');
     set('s-time', st.time ? st.time + ' Uhr' : '–');
     set('s-price', s ? B.price(s) : '–');
+    set('s-dur', s ? s.min + ' Min.' : '–');
+    // Live-Summe unter den Leistungen; neue Zahl treibt sanft von links herein
+    const n = st.service ? st.service.split('+').length : 0, tot = $('#svcTot');
+    tot.innerHTML = s ? `${n > 1 ? n + ' Leistungen · ' : ''}${s.min} Min. ·&nbsp;<b>${B.price(s)}</b>` : '';
+    if (!RM && s && tot.textContent !== lastTot && lastTot) { const b = $('b', tot); b.classList.add('tide'); }
+    lastTot = tot.textContent;
   }
   function resetSteps() {
     st = {};
@@ -792,18 +830,19 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
     sum();
   }
   function pickService(id, user) {
+    if (!id) return resetSteps(); // nichts mehr gewählt: zurück auf Anfang
+    const keep = st.master; // gewählter Barbier bleibt, solange er alles Gewählte macht
     st = { service: id };
     unlock(stM);
-    const ms = B.mastersFor(id), pm = pref && ms.find((m) => m.id === pref);
-    oM.innerHTML = (pref && !pm ? `<p class="hint">${esc(T.prefNo(B.master(pref).name, B.service(id).name))}</p>` : '') +
-      ms.map((m) => {
+    const ms = B.mastersFor(id), pm = (pref && ms.find((m) => m.id === pref)) || (keep && ms.find((m) => m.id === keep));
+    oM.innerHTML = (pref && !ms.some((m) => m.id === pref) ? `<p class="hint">${esc(T.prefNo(B.master(pref).name, B.service(id).name))}</p>` : '') +
+      (ms.length ? ms.map((m) => {
         const nf = B.nextFree(m.id, id);
-        return radio('master', m.id, `<b>${esc(m.name)}<small>${esc(m.role)}</small></b><i>${nf ? `frei ab ${rel(nf.date)}, ${nf.time}` : T.soonEmpty}</i>`, '', !nf);
-      }).join('');
+        return radio('master', m.id, `<i class="ph">${photo(m)}</i><b>${esc(m.name)}</b><small>${esc(m.role)}</small><em>${nf ? `Frei: ${rel(nf.date)} ${nf.time}` : T.soonEmpty}</em>`, 'who', !nf);
+      }).join('') : `<p class="hint">${T.noCombo}</p>`);
     lock(stD, T.lockD); lock(stT, T.lockT);
     sum(); enter(oM);
-    if (pm && B.nextFree(pm.id, id)) { oM.querySelector(`[value="${pm.id}"]`).checked = true; pickMaster(pm.id, user); }
-    else if (user) next(stM);
+    if (pm && B.nextFree(pm.id, id)) { oM.querySelector(`[value="${pm.id}"]`).checked = true; pickMaster(pm.id, false); }
   }
   function pickMaster(id, user) {
     st = { service: st.service, master: id };
@@ -836,7 +875,7 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
   form.addEventListener('change', (e) => {
     const t = e.target;
     err.textContent = '';
-    if (t.name === 'service') pickService(t.value, true);
+    if (t.name === 'service') pickService(picked(), true);
     else if (t.name === 'master') { pref = null; pickMaster(t.value, true); }
     else if (t.name === 'day') pickDay(t.value, true);
     else if (t.name === 'time') { st.time = t.value; sum(); next($('#st-you')); }
@@ -868,6 +907,8 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
     $('#done-h').textContent = T.doneH(b.name.split(' ')[0]);
     $('#done-t').textContent = T.doneT(m.name, B.formatDate(b.date), b.time, s.name, s.min, B.price(s));
     $('#ics').href = B.icsUrl(b);
+    $('#gcal').href = B.googleUrl(b);
+    $('#done-r').textContent = T.rem(b);
     steps.hidden = true; sumBox.hidden = true; done.hidden = false;
     form.classList.add('booked');
     done.focus({ preventScroll: true });
@@ -886,7 +927,7 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
   function preselect(sv, ms, date, time) {
     if (form.classList.contains('booked')) again();
     pref = ms;
-    check(oS, sv); pickService(sv, false);
+    $$('input', oS).forEach((i) => (i.checked = i.value === sv)); pickService(sv, false);
     if (check(oD, date)) {
       pickDay(date, false);
       if (check(oT, time)) { st.time = time; sum(); }
@@ -902,7 +943,7 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
     if (a.dataset.pre) { const [sv, ms, d, t] = a.dataset.pre.split('|'); preselect(sv, ms, d, t); return; }
     if (form.classList.contains('booked')) again();
     if (a.dataset.master) { pref = a.dataset.master; if (st.service) pickService(st.service, false); else resetSteps(); }
-    if (a.dataset.book) { check(oS, a.dataset.book); pickService(a.dataset.book, false); }
+    if (a.dataset.book) { check(oS, a.dataset.book); pickService(picked(), false); } // Preisliste legt zur Auswahl dazu
     scrollTo($('#buchen'));
     const open = [oS, oM, oD, oT].find((o) => o.querySelector('input') && !o.querySelector('input:checked'));
     const f = open && open.querySelector('input:not(:disabled)');
@@ -918,7 +959,7 @@ html.js .done:not([hidden]) .sig path{animation:draw 1.2s var(--ease-io) both}
     const list = B.mine();
     mineBody.innerHTML = list.length ? `<ul class="mine-list">${list.map((b) => {
       const s = B.service(b.service), m = B.master(b.master);
-      return `<li data-id="${esc(b.id)}"><p class="when">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="muted">${esc(s ? s.name : '')} bei ${esc(m ? m.name : '')}</p>
+      return `<li data-id="${esc(b.id)}"><p class="when">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="muted">${esc(s ? s.name : '')} bei ${esc(m ? m.name : '')}${s ? ` · ${s.min} Min. · ${B.price(s)}` : ''}</p>
         <div class="acts"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">In Kalender</a><button class="btn quiet" type="button" data-ask>Absagen</button></div>
         <div class="ask" hidden><p>${T.ask}</p><div class="acts"><button class="btn" type="button" data-yes>${T.yes}</button><button class="btn quiet" type="button" data-no>${T.no}</button></div></div></li>`;
     }).join('')}</ul>` : T.mineEmpty;

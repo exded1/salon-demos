@@ -233,6 +233,29 @@ html.js .st.enter { animation: stIn 380ms var(--out) both; }
 @media (hover: hover) and (pointer: fine) { .ch-i:not(:disabled):not([aria-pressed="true"]):hover { background: #ece9e5; } }
 .m-i b { font-family: var(--head-f); font-weight: 800; letter-spacing: -.03em; font-size: 24px; flex: 0 0 auto; min-width: 3.6em; }
 .m-i .who { flex: 1; display: grid; }
+/* Mitarbeiter als Fotokarten */
+#c-master { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#c-master .m-i { flex-direction: column; align-items: stretch; gap: 0; height: 100%; padding: 0; overflow: hidden; box-shadow: none; }
+#c-master .m-i[aria-pressed="true"] { box-shadow: inset 0 -4px 0 var(--cu); }
+.m-ph { display: block; aspect-ratio: 1; overflow: hidden; background: var(--line); }
+.m-ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--out); }
+.m-ph i { display: grid; place-items: center; height: 100%; font: 800 clamp(30px, 7vw, 52px)/1 var(--head-f); font-style: normal; letter-spacing: -.04em; color: var(--cu); }
+.m-i[aria-pressed="true"] .m-ph img { transform: scale(1.06); }
+#c-master .m-tx { display: grid; gap: 2px; padding: 12px 14px 14px; min-width: 0; }
+#c-master .m-i b { min-width: 0; font-size: 22px; line-height: 1.1; overflow-wrap: anywhere; }
+#c-master .m-i small { hyphens: auto; overflow-wrap: anywhere; line-height: 1.35; }
+#c-master .nf { margin-top: 4px; }
+@media (max-width: 560px) { #c-master { gap: 6px; } #c-master .m-tx { padding: 9px 9px 11px; } #c-master .m-i b { font-size: 18px; } #c-master .m-i small { font-size: 13px; } }
+#c-master .hint { grid-column: 1 / -1; margin: 0; padding: 16px 18px; border-radius: 12px; background: #fff; }
+.svc-f { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 18px; }
+.tot { margin: 0; color: var(--mute); }
+.tot b { display: inline-block; color: var(--ink); font-family: var(--head-f); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.svc-f .btn[disabled] { opacity: .4; cursor: not-allowed; }
+.done .rem { margin-top: 12px; }
+.done .kal .btn { flex: 0 1 auto; }
+html.js .done.enter .kal .btn { animation: up 520ms var(--out) both; animation-delay: calc(1s + var(--k, 0) * 90ms); }
+html.js .done.enter .kal + .acts { animation: up 520ms var(--out) 1.2s both; }
+.done .kal + .acts { margin-top: 14px; }
 .cal-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; font-size: 15px; color: var(--mute); }
 .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .cal .wd { text-align: center; font-size: 13px; color: var(--mute); padding-bottom: 4px; }
@@ -449,9 +472,9 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
     { "id": "balayage", "name": "Balayage", "min": 180, "price": 189, "from": true, "note": "Frei Hand gemalt, weich auslaufend. Kein harter Ansatz, wenn es rauswächst." }
   ],
   "masters": [
-    { "id": "mia", "name": "Mia", "role": "Coloristin & Inhaberin", "services": ["beratung","ansatz","glossing","balayage","fashion","blond","schnitt"], "bio": "Hat Farbraum gegründet. Von der ersten Beratung bis zur Balayage geht hier alles über ihren Tisch, den Schnitt danach macht sie gleich mit." },
-    { "id": "jonas", "name": "Jonas", "role": "Color-Stylist", "services": ["beratung","ansatz","glossing","blond","fashion"], "bio": "Zuständig für Blond und Fashion-Color. Bring ruhig dein ganzes Pinterest-Board mit, er scrollt gern mit." },
-    { "id": "elif", "name": "Elif", "role": "Stylistin", "services": ["beratung","glossing","schnitt","balayage"], "bio": "Schnitt, Glossing und Balayage. Bei Elif bekommt die Farbe auch eine Form." }
+    { "id": "mia", "photo": "img/team-mia.webp", "name": "Mia", "role": "Coloristin & Inhaberin", "services": ["beratung","ansatz","glossing","balayage","fashion","blond","schnitt"], "bio": "Hat Farbraum gegründet. Von der ersten Beratung bis zur Balayage geht hier alles über ihren Tisch, den Schnitt danach macht sie gleich mit." },
+    { "id": "jonas", "photo": "img/team-jonas.webp", "name": "Jonas", "role": "Color-Stylist", "services": ["beratung","ansatz","glossing","blond","fashion"], "bio": "Zuständig für Blond und Fashion-Color. Bring ruhig dein ganzes Pinterest-Board mit, er scrollt gern mit." },
+    { "id": "elif", "photo": "img/team-elif.webp", "name": "Elif", "role": "Stylistin", "services": ["beratung","glossing","schnitt","balayage"], "bio": "Schnitt, Glossing und Balayage. Bei Elif bekommt die Farbe auch eine Form." }
   ] }
 </script>
 </head>
@@ -543,7 +566,7 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
       <div class="bk" id="bk">
         <p class="sum" id="sum" aria-live="polite"></p>
         <form id="bk-form" novalidate>
-          <div class="st" data-step="service" role="group" aria-labelledby="q-service"><h3 id="q-service" tabindex="-1">Was dürfen wir machen?</h3><div class="ch" id="c-service"></div></div>
+          <div class="st" data-step="service" role="group" aria-labelledby="q-service"><h3 id="q-service" tabindex="-1">Was dürfen wir machen?</h3><div class="ch" id="c-service"></div><div class="svc-f"><p class="tot" id="tot" aria-live="polite"></p><button class="btn" type="button" id="svc-next" disabled>Weiter</button></div></div>
           <div class="st" data-step="master" role="group" aria-labelledby="q-master" hidden><h3 id="q-master" tabindex="-1">Bei wem möchtest du sitzen?</h3><div class="ch" id="c-master"></div></div>
           <div class="st" data-step="day" role="group" aria-labelledby="q-day" hidden><h3 id="q-day" tabindex="-1">Welcher Tag passt dir?</h3><div id="c-day"></div></div>
           <div class="st" data-step="time" role="group" aria-labelledby="q-time" hidden><h3 id="q-time" tabindex="-1">Um wie viel Uhr?</h3><p class="say" id="say"></p><div id="c-time"></div></div>
@@ -552,7 +575,7 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
               <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
               <div class="fld"><label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
             </div>
-            <div class="fld"><label for="f-email">E-Mail <small>(optional)</small></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+            <div class="fld"><label for="f-email">E-Mail <small>(optional – dorthin schicken wir deine Erinnerung)</small></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
             <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span>Farbraum darf meine Angaben speichern, um den Termin zu verwalten.</span></label>
             <button class="btn" type="submit" id="bk-submit">Termin verbindlich buchen</button>
             <p class="err" id="bk-err" role="alert"></p>
@@ -564,8 +587,12 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
             <h3 id="dn-h">Bis bald, <span id="dn-name"></span>.</h3>
             <p class="when" id="dn-when"></p>
             <p id="dn-text"></p>
+            <p class="rem" id="dn-rem"></p>
+            <div class="acts kal">
+              <a class="btn" id="dn-ics" href="#" download="termin.ics" style="--k:0">In Apple-/Outlook-Kalender</a>
+              <a class="btn" id="dn-g" href="#" target="_blank" rel="noopener" style="--k:1">In Google Kalender</a>
+            </div>
             <div class="acts">
-              <a class="btn" id="dn-ics" href="#" download="termin.ics">In Kalender eintragen</a>
               <button class="lnk" type="button" id="dn-again">Noch einen Termin buchen</button>
             </div>
           </div>
@@ -733,17 +760,36 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
   let step = 'service', busy = false, picking = 0;
   const err = (t) => ($('#bk-err').textContent = t);
   const pressed = (on) => `aria-pressed="${on}"`;
+  const ids = () => (S.service ? S.service.split('+') : []);
+  // Auswahl aus mehreren Leistungen, Reihenfolge wie in der Liste
+  function setSvc(list) {
+    S.service = cfg.services.map((s) => s.id).filter((id) => list.includes(id)).join('+') || null;
+    S.date = S.time = null;
+    if (S.master && !(S.service && B.mastersFor(S.service).some((m) => m.id === S.master))) S.master = null;
+    $$('#c-service [data-pick]').forEach((b) => b.setAttribute('aria-pressed', ids().includes(b.dataset.v)));
+    tot(); summary();
+  }
+  function tot() {
+    const s = S.service && B.service(S.service), n = ids().length, t = $('#tot');
+    t.innerHTML = s ? `${n > 1 ? n + ' Leistungen · ' : ''}${dur(s.min)} · <b>${B.price(s)}</b>` : 'Gern auch mehreres – tipp alles an, was du möchtest.';
+    $('#svc-next').disabled = !s;
+    const b = $('b', t);
+    if (b && !RM.matches && tot.seen) b.animate([{ clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-6px)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' });
+    tot.seen = true;
+  }
+  const face = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="400" height="400" loading="lazy" decoding="async">` : `<i aria-hidden="true">${esc(m.name[0])}</i>`;
 
   function render(id) {
     if (id === 'service') {
       const list = S.master ? cfg.services.filter((s) => B.master(S.master).services.includes(s.id)) : cfg.services;
-      $('#c-service').innerHTML = list.map((s) => `<button class="ch-i" type="button" data-pick="service" data-v="${s.id}" ${pressed(s.id === S.service)}><b>${s.name}</b><span class="r">${B.price(s)}<br><small>${dur(s.min)}</small></span></button>`).join('');
+      $('#c-service').innerHTML = list.map((s) => `<button class="ch-i" type="button" data-pick="service" data-v="${s.id}" ${pressed(ids().includes(s.id))}><b>${s.name}</b><span class="r">${B.price(s)}<br><small>${dur(s.min)}</small></span></button>`).join('');
     }
     if (id === 'master') {
-      $('#c-master').innerHTML = B.mastersFor(S.service).map((m) => {
+      const ms = B.mastersFor(S.service);
+      $('#c-master').innerHTML = ms.length ? ms.map((m) => {
         const n = B.nextFree(m.id, S.service);
-        return `<button class="ch-i m-i" type="button" data-pick="master" data-v="${m.id}" ${pressed(m.id === S.master)}${n ? '' : ' disabled'}><b>${m.name}</b><span class="who"><small>${m.role}</small><small>${n ? 'frei ab ' + relDay(n.date) + ', ' + n.time : 'gerade ausgebucht'}</small></span></button>`;
-      }).join('');
+        return `<button class="ch-i m-i" type="button" data-pick="master" data-v="${m.id}" ${pressed(m.id === S.master)}${n ? '' : ' disabled'}><span class="m-ph">${face(m)}</span><span class="m-tx"><b>${m.name}</b><small>${m.role}</small><small class="nf">${n ? 'Frei: ' + relDay(n.date) + ' ' + n.time : 'gerade ausgebucht'}</small></span></button>`;
+      }).join('') : '<p class="hint">Diese Kombi macht bei uns niemand am Stück. Nimm eine Leistung raus – den Rest buchst du einfach als zweiten Termin.</p>';
     }
     if (id === 'day') {
       const days = B.days(), mon = (d) => d.day.toLocaleDateString('de-DE', { month: 'long' });
@@ -766,7 +812,7 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
   function summary() {
     const s = S.service && B.service(S.service), m = S.master && B.master(S.master);
     const parts = [];
-    if (s) parts.push(`<button type="button" data-edit="service" aria-label="Leistung ändern: ${s.name}">${s.name}</button>`);
+    if (s) parts.push(`<button type="button" data-edit="service" aria-label="Leistung ändern: ${s.name}">${s.name} · ${dur(s.min)} · ${B.price(s)}</button>`);
     if (m) parts.push(`<button type="button" data-edit="master" aria-label="Person ändern: ${m.name}">bei ${m.name}</button>`);
     if (S.date) parts.push(`<button type="button" data-edit="day" aria-label="Tag ändern">${dShort(S.date)}</button>`);
     if (S.time) parts.push(`<button type="button" data-edit="time" aria-label="Uhrzeit ändern">${S.time} Uhr</button>`);
@@ -778,6 +824,7 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
     bk.style.setProperty('--dir', ix(id) < ix(step) ? -1 : 1);
     step = id;
     if (id !== 'you' && id !== 'done') render(id);
+    if (id === 'service') tot();
     $$('.st').forEach((el) => {
       const on = el.dataset.step === id;
       el.hidden = !on;
@@ -807,6 +854,13 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
   }
   $('#bk').addEventListener('click', (e) => {
     const p = e.target.closest('[data-pick]');
+    if (p && !p.disabled && p.dataset.pick === 'service') {
+      // Leistungen sind an-/abwählbar; weiter geht es erst mit "Weiter"
+      const on = p.getAttribute('aria-pressed') !== 'true';
+      err('');
+      return setSvc(on ? [...ids(), p.dataset.v] : ids().filter((x) => x !== p.dataset.v));
+    }
+    if (e.target.closest('#svc-next')) return S.service && go(S.master ? 'day' : 'master');
     if (p && !p.disabled) {
       // Auswahl erst sichtbar umschalten, dann zum nächsten Schritt
       if (RM.matches) return pick(p.dataset.pick, p.dataset.v);
@@ -844,7 +898,8 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
       return;
     }
     if (a.dataset.master) { Object.assign(S, { master: a.dataset.master, service: null, date: null, time: null }); go('service', false); }
-    if (a.dataset.service) { S.service = a.dataset.service; S.date = S.time = null; if (S.master && !B.mastersFor(S.service).some((m) => m.id === S.master)) S.master = null; go(S.master ? 'day' : 'master', false); }
+    // Preisliste: Leistung kommt zur Auswahl dazu; man landet bei der Leistungswahl und kann noch mehr dazunehmen
+    if (a.dataset.service) { setSvc([...ids(), a.dataset.service]); go('service', false); }
   });
 
   $('#bk-form').addEventListener('submit', async (e) => {
@@ -865,8 +920,11 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
     const b = r.booking, s = B.service(b.service), m = B.master(b.master);
     $('#dn-name').textContent = b.name.split(/\s+/)[0];
     $('#dn-when').textContent = `${B.formatDate(b.date)}, ${b.time} Uhr`;
-    $('#dn-text').textContent = `${s.name} bei ${m.name}, plan etwa ${dur(s.min)} ein. Falls etwas dazwischenkommt: „Mein Termin“ oben auf der Seite oder kurz anrufen.`;
+    $('#dn-text').textContent = `${s.name} bei ${m.name}, ${B.price(s)} – plan etwa ${dur(s.min)} ein. Falls etwas dazwischenkommt: „Mein Termin“ oben auf der Seite oder kurz anrufen.`;
+    const rm = b.reminders || [], ch = [b.phone && 'SMS', b.email && 'E-Mail'].filter(Boolean).join(' und ');
+    $('#dn-rem').textContent = rm.length && ch ? `Wir erinnern dich per ${ch} – ${rm.length > 1 ? '2 Stunden und 1,5 Stunden' : '1,5 Stunden'} vorher.` : 'Bis dahin ist es ja nicht mehr lang – wir sehen uns gleich!';
     $('#dn-ics').href = B.icsUrl(b);
+    $('#dn-g').href = B.googleUrl(b);
     go('done');
     refresh();
   });

@@ -204,6 +204,35 @@ p { margin: 0 0 1em; }
 .time[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 @media (hover: hover) and (pointer: fine) { .opt:hover { border-color: var(--ink); } }
 .opt:disabled { opacity: .5; cursor: not-allowed; }
+/* Mehrfachwahl: Leistungen als Checkboxen */
+.opt.ck { grid-template-columns: 18px minmax(0, 1fr) auto; gap: 4px 16px; }
+.opt.ck input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.opt.ck .bx { width: 18px; height: 18px; border: 1px solid rgba(20, 22, 23, .4); border-radius: 2px; display: grid; place-items: center; transition: background-color 200ms ease, border-color 200ms ease; }
+.opt.ck .bx svg { width: 12px; height: 12px; fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; clip-path: inset(0 100% 0 0); transition: clip-path 260ms var(--ease); }
+.opt.ck:has(input:checked) { border-color: var(--ink); background: var(--paper); }
+.opt.ck:has(input:checked)::before { transform: none; }
+.opt.ck:has(input:checked) .bx { background: var(--ink); border-color: var(--ink); }
+.opt.ck:has(input:checked) .bx svg { clip-path: inset(0); }
+.opt.ck:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.svc-f { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 20px; min-height: 52px; }
+.svc-f [hidden] { display: none; }
+.tot { margin: 0; color: var(--ink-2); }
+.tot:empty::before { content: 'Sie können auch mehreres wählen.'; color: var(--muted); }
+.tot b { display: inline-block; font-family: var(--serif); font-weight: 400; font-size: 1.3rem; }
+/* Meister als Fotokarten */
+.opts.mst { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts.mst .none { grid-column: 1 / -1; }
+.opt.who { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; min-height: 0; min-width: 0; animation: whoIn 640ms var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes whoIn { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(16px); } to { opacity: 1; clip-path: inset(-2px); transform: none; } }
+.who .pf { display: block; aspect-ratio: 1; overflow: hidden; background: var(--stone); }
+.who .pf img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease); }
+.who[aria-pressed="true"] .pf img { transform: scale(1.06); }
+.who .mg { display: grid; place-items: center; height: 100%; font-family: var(--serif); font-size: clamp(2.4rem, 9vw, 3.6rem); color: var(--ink); }
+.who .t { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 14px; min-width: 0; }
+.who .on { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; line-height: 1.2; overflow-wrap: anywhere; }
+.opt.who .om, .opt.who .os { white-space: normal; font-size: .8125rem; line-height: 1.35; hyphens: auto; overflow-wrap: anywhere; }
+.opt.who .os { color: var(--ink-2); margin-top: 4px; }
+@media (min-width: 600px) { .who .t { padding: 12px 16px 16px; } .opt.who .om, .opt.who .os { font-size: .9rem; } }
 .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin: 20px -2px 0; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .day { flex: 0 0 auto; width: 68px; min-height: 80px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: transparent; border: 1px solid var(--line); border-radius: 2px; cursor: pointer; transition: transform 160ms var(--ease), background-color 200ms ease, color 200ms ease; }
 .day:active { transform: scale(.96); }
@@ -244,6 +273,12 @@ p { margin: 0 0 1em; }
 @keyframes scOut { to { opacity: 0; transform: translateX(10px); } }
 .done .what { font-size: 1.08rem; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.done .rem { margin: 14px 0 0; max-width: 46ch; }
+.acts.cal2 .btn { flex: 1 1 230px; animation: calIn 620ms var(--ease) both; animation-delay: 1.1s; }
+.acts.cal2 .btn + .btn { animation-delay: 1.18s; }
+.acts + .acts { margin-top: 12px; }
+.done .acts + .muted { margin-top: 18px; }
+@keyframes calIn { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(10px); } to { opacity: 1; clip-path: inset(0); transform: none; } }
 @media (max-width: 860px) {
   .panel { margin-inline: calc(var(--pad) * -1); min-height: 0; }
 }
@@ -601,11 +636,11 @@ html.js .mk.in .ln > span, html.js .in .mk .ln > span { transform: none; }
       "desc": "Farbe mit Tiefe und ein Glossing für Glanz. Ton und Pflege besprechen wir vorher in Ruhe." }
   ],
   "masters": [
-    { "id": "katharina", "name": "Katharina", "role": "Creative Director", "services": ["signature", "damen", "hoch", "colour", "pony"],
+    { "id": "katharina", "photo": "img/team-katharina.webp", "name": "Katharina", "role": "Creative Director", "services": ["signature", "damen", "hoch", "colour", "pony"],
       "bio": "Leitet das Studio. Ihre Stärke ist das erste Gespräch: Sie hört zu, bevor sie einen Vorschlag macht – und färbt am liebsten selbst." },
-    { "id": "paula", "name": "Paula", "role": "Stylistin", "services": ["damen", "hoch", "pony", "herren"],
+    { "id": "paula", "photo": "img/team-paula.webp", "name": "Paula", "role": "Stylistin", "services": ["damen", "hoch", "pony", "herren"],
       "bio": "Föhnen, Hochstecken, Herrenschnitt: Paula macht Alltägliches festlich und Festliches alltagstauglich." },
-    { "id": "noah", "name": "Noah", "role": "Stylist", "services": ["signature", "herren", "colour", "pony"],
+    { "id": "noah", "photo": "img/team-noah.webp", "name": "Noah", "role": "Stylist", "services": ["signature", "herren", "colour", "pony"],
       "bio": "Signature, Colour und präzise Herrenschnitte. Noah denkt in Linien und erklärt Ihnen, warum die Kante genau dort sitzt." }
   ] }
 </script>
@@ -618,10 +653,12 @@ const T = {
   qService: 'Was dürfen wir für Sie tun?', qMaster: 'Bei wem möchten Sie sitzen?', qWhen: 'Wann passt es Ihnen?', qData: 'Fast geschafft.',
   dataNote: 'Wir brauchen nur Ihren Namen und eine Telefonnummer, falls sich etwas ändert.',
   next: 'Nächster freier Termin:', booked: 'ausgebucht', none: (m) => `An diesem Tag ist bei ${m} nichts mehr frei. Versuchen Sie einen anderen Tag.`,
-  name: 'Ihr Name', phone: 'Telefon', email: 'E-Mail', emailOpt: '(optional)', consent: 'Ich bin einverstanden, dass meine Angaben zur Terminvergabe gespeichert werden.',
+  name: 'Ihr Name', phone: 'Telefon', email: 'E-Mail', emailOpt: '(optional – dorthin geht auch Ihre Erinnerung)', consent: 'Ich bin einverstanden, dass meine Angaben zur Terminvergabe gespeichert werden.',
   submit: 'Termin verbindlich buchen', busy: 'Einen Moment', doneH: (n) => `Danke, ${n}. Wir freuen uns auf Sie.`,
-  doneNote: 'Eine Erinnerung legen Sie am besten direkt in Ihren Kalender. Absagen können Sie jederzeit über „Mein Termin“.',
-  again: 'Noch einen Termin buchen', cal: 'In Kalender eintragen', at: 'bei',
+  doneNote: 'Absagen können Sie jederzeit über „Mein Termin“.',
+  rem: (rm) => { const ch = rm.length ? [rm[0].sms && 'SMS', rm[0].email && 'E-Mail'].filter(Boolean).join(' und ') : ''; return rm.length > 1 ? `Wir erinnern Sie per ${ch} – 2 Stunden und 1,5 Stunden vorher.` : rm.length ? `Wir erinnern Sie per ${ch} – 1,5 Stunden vorher.` : 'Bis gleich – Ihr Termin beginnt ja schon in Kürze.'; },
+  noCombo: 'Diese Kombination bietet bei uns niemand am Stück an. Nehmen Sie eine Leistung heraus – den Rest buchen Sie einfach als zweiten Termin.',
+  again: 'Noch einen Termin buchen', calA: 'In Apple-/Outlook-Kalender', calG: 'In Google Kalender', go: 'Weiter', at: 'bei',
   mineEmpty: 'Hier erscheinen die Termine, die Sie auf diesem Gerät gebucht haben. Im Moment ist keiner geplant.',
   ask: 'Diesen Termin wirklich absagen?', yes: 'Ja, absagen', no: 'Behalten', cancelled: 'Der Termin ist abgesagt. Schade – bis bald.',
   vFor: 'Für jemanden Besonderen', vMsg: 'Ein paar Worte von Ihnen.', gErr: 'Bitte sagen Sie uns, für wen der Gutschein ist.',
@@ -661,13 +698,17 @@ const T = {
   const ORDER = ['service', 'master', 'when', 'data', 'done'], PREV = { master: 'service', when: 'master', data: 'when' };
   const sum = () => { const p = []; if (st.s) p.push(esc(B.service(st.s).name)); if (st.m && st.step !== 'master') p.push(T.at + ' ' + esc(B.master(st.m).name)); if (st.t && st.step === 'data') p.push(B.formatDate(st.d) + ', ' + st.t + ' Uhr'); return p.length && st.step !== 'service' && st.step !== 'done' ? `<p class="sum">${p.join(' · ')}</p>` : ''; };
   let lastK = 0, lock = false;
+  const totTxt = () => { const s = st.s && B.service(st.s), n = st.s ? st.s.split('+').length : 0; return s ? `${n > 1 ? n + ' Leistungen · ' : ''}${s.min} Min. · <b>${B.price(s)}</b>` : ''; };
+  const face = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="800" height="800" loading="lazy" decoding="async">` : `<span class="mg" aria-hidden="true">${esc(m.name[0])}</span>`;
+  /* Neue Auswahl: Tag und Zeit zurück, die Person bleibt, wenn sie alles Gewählte anbietet */
+  const setS = (v) => { if (v === st.s) return; st.s = v; st.d = st.t = null; if (st.m && !(v && B.mastersFor(v).some((m) => m.id === st.m))) st.m = null; };
   /* Höhe weich: die Panel-Fläche (::before) skaliert von alter auf neue Höhe */
   const morph = (h0) => { const h1 = panel.offsetHeight; if (!reduce.matches && h0 && Math.abs(h1 - h0) > 4) panel.animate({ transform: [`scaleY(${h0 / h1})`, 'none'] }, { duration: 460, easing: 'cubic-bezier(.23,1,.32,1)', pseudoElement: '::before' }); };
   function render(step, focus = true) {
     const h0 = panel.offsetHeight;
     st.step = step; let h = '';
-    if (step === 'service') h = `<h3 tabindex="-1">${T.qService}</h3><div class="opts">` + C.services.map((s) => `<button type="button" class="opt" data-s="${s.id}" aria-pressed="${st.s === s.id}"><span class="on">${esc(s.name)}</span><span class="om">${s.min} Min. · ${B.price(s)}</span></button>`).join('') + '</div>';
-    if (step === 'master') h = `<h3 tabindex="-1">${T.qMaster}</h3><div class="opts">` + B.mastersFor(st.s).map((m) => { const n = B.nextFree(m.id, st.s); return `<button type="button" class="opt" data-m="${m.id}" aria-pressed="${st.m === m.id}" ${n ? '' : 'disabled'}><span class="on">${esc(m.name)}</span><span class="om">${esc(m.role)}</span><span class="os">${n ? 'frei ab ' + rel(n.date) + ', ' + n.time + ' Uhr' : T.booked}</span></button>`; }).join('') + '</div>';
+    if (step === 'service') { const sel = (st.s || '').split('+'); h = `<h3 tabindex="-1">${T.qService}</h3><div class="opts" role="group" aria-label="Leistungen">` + C.services.map((s) => `<label class="opt ck"><input type="checkbox" name="svc" value="${s.id}"${sel.includes(s.id) ? ' checked' : ''}><span class="bx" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span><span class="on">${esc(s.name)}</span><span class="om">${s.min} Min. · ${B.price(s)}</span></label>`).join('') + `</div><div class="svc-f"><p class="tot" id="bkTot" aria-live="polite">${totTxt()}</p><button type="button" class="btn" data-next${st.s ? '' : ' hidden'}>${T.go}</button></div>`; }
+    if (step === 'master') { const ms = B.mastersFor(st.s); h = `<h3 tabindex="-1">${T.qMaster}</h3><div class="opts mst">` + (ms.length ? ms.map((m, i) => { const n = B.nextFree(m.id, st.s); return `<button type="button" class="opt who" style="--i:${i}" data-m="${m.id}" aria-pressed="${st.m === m.id}" ${n ? '' : 'disabled'}><span class="pf">${face(m)}</span><span class="t"><span class="on">${esc(m.name)}</span><span class="om">${esc(m.role)}</span><span class="os">${n ? 'Frei: ' + rel(n.date) + ', ' + n.time + ' Uhr' : T.booked}</span></span></button>`; }).join('') : `<p class="none">${T.noCombo}</p>`) + '</div>'; }
     if (step === 'when') h = `<h3 tabindex="-1">${T.qWhen}</h3><div class="days" role="group" aria-label="Tag wählen">` + DAYS.map((d) => { const ok = d.open && B.slots(st.m, st.s, d.date).length; return `<button type="button" class="day" data-d="${d.date}" aria-pressed="${d.date === st.d}" aria-label="${B.formatDate(d.date)}${ok ? '' : ', nichts frei'}" ${ok ? '' : 'disabled'}><span>${d.day.toLocaleDateString('de-DE', { weekday: 'short' })}</span><b>${d.day.getDate()}</b><span>${d.day.toLocaleDateString('de-DE', { month: 'short' })}</span></button>`; }).join('') + '</div><div id="bkTimes"></div>';
     if (step === 'data') h = `<h3 tabindex="-1">${T.qData}</h3><p class="muted">${T.dataNote}</p><form class="form" id="bkForm" novalidate>
       <div class="field"><label for="fName">${T.name}</label><input id="fName" name="name" autocomplete="name" required value="${esc(st.f?.name || '')}"></div>
@@ -677,7 +718,7 @@ const T = {
       <p class="err" id="bkErr" role="alert"></p>
       <div><button class="btn" type="submit">${T.submit}</button></div></form>`;
     if (step === 'done') { const b = st.last, s = B.service(b.service), m = B.master(b.master);
-      h = `<div class="done"><h3 tabindex="-1">${T.doneH(esc(b.name.split(' ')[0]))}</h3><p class="when"><span class="ln"><span>${B.formatDate(b.date)}</span></span><span class="ln"><span style="--li:1">${b.time} Uhr</span></span></p><div class="cut" aria-hidden="true"><span class="sc"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="6.5" r="3"/><circle cx="5.5" cy="17.5" r="3"/><path d="M8.2 8 21 16.5M8.2 16 21 7.5"/></svg></span></div><p class="what">${esc(s.name)} ${T.at} ${esc(m.name)} · ${s.min} Min. · ${B.price(s)}</p><p class="muted">${T.doneNote}</p><div class="acts"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">${T.cal}</a><button type="button" class="btn ghost" data-again>${T.again}</button></div></div>`; }
+      h = `<div class="done"><h3 tabindex="-1">${T.doneH(esc(b.name.split(' ')[0]))}</h3><p class="when"><span class="ln"><span>${B.formatDate(b.date)}</span></span><span class="ln"><span style="--li:1">${b.time} Uhr</span></span></p><div class="cut" aria-hidden="true"><span class="sc"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="6.5" r="3"/><circle cx="5.5" cy="17.5" r="3"/><path d="M8.2 8 21 16.5M8.2 16 21 7.5"/></svg></span></div><p class="what">${esc(s.name)} ${T.at} ${esc(m.name)} · ${s.min} Min. · ${B.price(s)}</p><p class="muted rem">${T.rem(b.reminders || [])}</p><div class="acts cal2"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">${T.calA}</a><a class="btn" target="_blank" rel="noopener" href="${esc(B.googleUrl(b))}">${T.calG}</a></div><div class="acts"><button type="button" class="btn ghost" data-again>${T.again}</button></div><p class="muted">${T.doneNote}</p></div>`; }
     const k = ORDER.indexOf(step); panel.dataset.dir = k < lastK ? 'b' : 'f'; lastK = k; panel.classList.remove('wait');
     panel.innerHTML = `<div class="prog" aria-hidden="true"><i style="transform:scaleX(${(k + 1) / ORDER.length})"></i></div><div class="step">${PREV[step] ? `<div class="step-top"><button type="button" class="back" data-back>← Zurück</button></div>` : ''}${sum()}${h}</div>`;
     if (step === 'when') { times(); const sel = $('.day[aria-pressed="true"]', panel); if (sel) sel.parentNode.scrollLeft = sel.offsetLeft - sel.parentNode.offsetLeft - 8; }
@@ -694,11 +735,17 @@ const T = {
     /* Auswahl kurz zeigen, dann weiter */
     if ((b.dataset.s || b.dataset.m || b.dataset.t) && !reduce.matches && b.getAttribute('aria-pressed') !== 'true') { $$('[aria-pressed]', b.parentNode).forEach((x) => x.setAttribute('aria-pressed', false)); b.setAttribute('aria-pressed', true); lock = true; return setTimeout(() => { lock = false; b.click(); }, 170); }
     if (b.hasAttribute('data-back')) return render(PREV[st.step]);
-    if (b.dataset.s) { st.s = b.dataset.s; st.t = null; if (st.m && B.master(st.m).services.includes(st.s)) { st.d = firstDay(); return render('when'); } st.m = null; return render('master'); }
+    if (b.hasAttribute('data-next')) { if (st.m) { st.d = firstDay(); return render('when'); } return render('master'); }
     if (b.dataset.m) { st.m = b.dataset.m; st.d = firstDay(); st.t = null; return render('when'); }
     if (b.dataset.d) { const h0 = panel.offsetHeight; st.d = b.dataset.d; st.t = null; $$('.day', panel).forEach((x) => x.setAttribute('aria-pressed', x === b)); times(); return morph(h0); }
     if (b.dataset.t) { st.t = b.dataset.t; return render('data'); }
     if (b.hasAttribute('data-again')) { Object.assign(st, { s: null, m: null, d: null, t: null }); return render('service'); }
+  });
+  panel.addEventListener('change', (e) => {
+    if (e.target.name !== 'svc') return;
+    setS($$('input[name=svc]:checked', panel).map((c) => c.value).join('+') || null);
+    const t = $('#bkTot'); t.innerHTML = totTxt(); $('[data-next]', panel).hidden = !st.s;
+    const p = $('b', t); if (p && !reduce.matches) p.animate([{ opacity: 0, transform: 'translateY(.35em)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' });
   });
   panel.addEventListener('input', (e) => { if (e.target.form?.id === 'bkForm') st.f = Object.fromEntries(new FormData(e.target.form)); });
   panel.addEventListener('submit', async (e) => {
@@ -719,7 +766,7 @@ const T = {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-pre],[data-book-s],[data-book-m]'); if (!b) return;
     if (b.dataset.pre) { const [m, s, d, t] = b.dataset.pre.split('|'); if (B.slots(m, s, d).includes(t)) return open({ m, s, d, t }); return open({ m, s, d }); }
-    if (b.dataset.bookS) return open({ s: b.dataset.bookS });
+    if (b.dataset.bookS) { const s = st.s && st.step !== 'done' ? [...new Set([...st.s.split('+'), b.dataset.bookS])].join('+') : b.dataset.bookS; const m = st.m && st.step !== 'done' && B.mastersFor(s).some((x) => x.id === st.m) ? st.m : null; return open({ s, m, d: m ? (B.nextFree(m, s) || {}).date : null }); }
     if (b.dataset.bookM) return open({ m: b.dataset.bookM });
   });
   function soonRefresh() { $$('.mem-next').forEach((p, i) => (p.textContent = nextTxt(C.masters[i]))); }

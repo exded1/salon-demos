@@ -404,6 +404,37 @@ dialog::backdrop{background:rgba(10,11,12,.55)}
 .js .opt input:checked+.box{background:var(--bx)}
 .opt input:checked+.box::before{clip-path:inset(0)}
 .ask,.gift-ok:not([hidden]){animation:stepIn 240ms var(--ease) backwards}
+/* Mehrfachwahl: Kästchen rechts, Summe mit Gelb-Marker */
+.opt.chk .box{padding-right:3.4rem}
+.opt.chk .box::after{content:"";position:absolute;right:1rem;top:calc(50% - 12px);width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 2px currentColor;transition:background-color 140ms ease,box-shadow 140ms ease,transform 180ms var(--ease)}
+.opt.chk input:checked+.box::after{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23111214' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:none;transform:scale(1.06)}
+.svc-tot{margin-top:1rem;min-height:1.6em;font-weight:500;color:var(--ink-2)}
+.svc-tot b{position:relative;isolation:isolate;display:inline-block;padding:0 .25em;font-weight:800;color:var(--ink)}
+.svc-tot b::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:5px;background:var(--accent)}
+.svc-tot b.hit::before{animation:wipe 220ms var(--ease-io) both}
+.step.done .svc-tot{display:none}
+/* Bei wem: Fotokarten */
+.opts-m{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt.who .box{justify-content:flex-start;gap:0;padding:0 0 .85rem;overflow:hidden;overflow:clip;animation-duration:260ms;animation-delay:calc(var(--i,0) * 50ms)}
+.who .pic{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;margin-bottom:.65rem;background:var(--gray-2)}
+.who .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 240ms var(--ease)}
+.who .mono{font:800 clamp(3rem,11vw,5.5rem)/1 var(--font);letter-spacing:-.05em;transition:transform 240ms var(--ease)}
+.opt.who input:checked+.box .pic img,.opt.who input:checked+.box .mono{transform:scale(1.06)}
+.opt.who input:checked+.box .pic{background:var(--accent)}
+.who .nm,.who .rl,.who .mt{padding:0 .85rem;overflow-wrap:break-word;hyphens:auto}
+.who .rl{font-size:.875rem;line-height:1.3;color:var(--ink-2)}
+.who .mt{font-size:.875rem;line-height:1.3;margin-top:.3rem;font-variant-numeric:tabular-nums}
+.opt.who input:checked+.box .rl{color:#c4c6c9}
+@media (max-width:560px){.opts-m{gap:.4rem}.who .nm,.who .rl,.who .mt{padding:0 .5rem}.who .nm{font-size:1rem}.who .rl,.who .mt{font-size:.8125rem}}
+.field small{display:block;margin-top:.35rem;font-size:.875rem;color:var(--ink-2)}
+/* Bestätigung: Erinnerung + Kalender als Höhepunkt */
+.done .rem{font-weight:700;max-width:46ch}
+.done .cta.cal .btn{flex:1 1 240px;max-width:320px}
+.done:not([hidden]) .cta.cal .btn{animation:calIn 260ms var(--ease-io) 620ms backwards}
+.done:not([hidden]) .cta.cal .btn+.btn{animation-delay:700ms}
+@keyframes calIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.done .cta.again{margin-top:0}
+.done .done-t{grid-column:1/-1}
 /* Dialoge: Desktop Scale + Fade, Handy als Sheet */
 @keyframes dlgIn{from{opacity:0;transform:scale(.96)}}
 @keyframes dlgOut{to{opacity:0;transform:scale(.97)}}
@@ -452,9 +483,9 @@ dialog::backdrop{background:rgba(10,11,12,.55)}
     { "id": "kids", "name": "Kids-Schnitt", "min": 15, "price": 16, "desc": "Für Kinder bis 12. Eine Viertelstunde stillsitzen reicht." }
   ],
   "masters": [
-    { "id": "tarek", "name": "Tarek", "role": "Barber", "gate": "A", "services": ["express", "herren", "fade", "bart", "combo", "kids"] },
-    { "id": "jonas", "name": "Jonas", "role": "Barber", "gate": "B", "services": ["express", "herren", "fade", "bart", "combo"] },
-    { "id": "selin", "name": "Selin", "role": "Barberin", "gate": "C", "services": ["express", "herren", "bart", "kids", "combo"] }
+    { "id": "tarek", "photo": "img/team-tarek.webp", "name": "Tarek", "role": "Barber", "gate": "A", "services": ["express", "herren", "fade", "bart", "combo", "kids"] },
+    { "id": "jonas", "photo": "img/team-jonas.webp", "name": "Jonas", "role": "Barber", "gate": "B", "services": ["express", "herren", "fade", "bart", "combo"] },
+    { "id": "selin", "photo": "img/team-selin.webp", "name": "Selin", "role": "Barberin", "gate": "C", "services": ["express", "herren", "bart", "kids", "combo"] }
   ] }
 </script>
 </head>
@@ -508,6 +539,7 @@ dialog::backdrop{background:rgba(10,11,12,.55)}
         <legend><span class="n" aria-hidden="true">1</span>Was soll's sein?</legend>
         <div class="sum"><span></span><button type="button" class="chg">ändern</button></div>
         <div class="opts opts-svc"></div>
+        <p class="svc-tot" aria-live="polite"></p>
       </fieldset>
       <fieldset class="step" id="st-quick" hidden>
         <legend><span class="n" aria-hidden="true">2</span>Wann?</legend>
@@ -534,7 +566,7 @@ dialog::backdrop{background:rgba(10,11,12,.55)}
         <div class="fields">
           <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
           <label class="field"><span>Telefon</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-          <label class="field wide"><span>E-Mail <em>(optional)</em></span><input name="email" type="email" autocomplete="email"></label>
+          <label class="field wide"><span>E-Mail <em>(optional)</em></span><input name="email" type="email" autocomplete="email" aria-describedby="mail-h"><small id="mail-h">Dahin schicken wir dir die Erinnerung.</small></label>
           <label class="check wide"><input type="checkbox" name="consent"><span>Ich bin einverstanden, dass TERMINAL meinen Namen und meine Telefonnummer speichert, um den Termin zu verwalten.</span></label>
         </div>
       </fieldset>
@@ -550,8 +582,10 @@ dialog::backdrop{background:rgba(10,11,12,.55)}
     <div class="done" id="done" hidden tabindex="-1">
       <p class="done-time" id="done-time"></p>
       <p class="done-line" id="done-line"></p>
+      <p class="rem" id="done-rem"></p>
+      <div class="cta cal"><a class="btn" id="ics" href="#" download="termin.ics">In Apple-/Outlook-Kalender</a><a class="btn" id="gcal" href="#" target="_blank" rel="noopener">In Google Kalender</a></div>
+      <div class="cta again"><button type="button" class="btn btn-soft" id="again">Noch einen Termin buchen</button></div>
       <p class="done-t" id="done-t"></p>
-      <div class="cta"><a class="btn btn-ink" id="ics" href="#" download="termin.ics">In Kalender eintragen</a><button type="button" class="btn btn-soft" id="again">Noch einen Termin buchen</button></div>
     </div>
   </div>
 </section>
@@ -764,24 +798,34 @@ const form = $('#bk'), KEYS = ['service', 'master', 'date', 'time'];
 const st = { service: $('#st-service'), quick: $('#st-quick'), master: $('#st-master'), date: $('#st-date'), time: $('#st-time'), you: $('#st-you') };
 const state = {};
 let mode = 'quick', viaPointer = false;
-const opt = (name, value, inner, extra = '', cls = '') => `<label class="opt ${cls}"><input type="radio" name="${name}" value="${value}" ${extra}><span class="box">${inner}</span></label>`;
+const opt = (name, value, inner, extra = '', cls = '', type = 'radio') => `<label class="opt ${cls}"><input type="${type}" name="${name}" value="${value}" ${extra}><span class="box">${inner}</span></label>`;
+const ids = () => (state.service ? state.service.split('+') : []);
+const pic = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="800" height="800" loading="lazy" decoding="async">` : `<span class="mono" aria-hidden="true">${esc(m.gate || m.name[0])}</span>`;
+const offers = (m, s) => !!m && !!s && B.mastersFor(s).some((x) => x.id === m);
+// Summe der Auswahl; bei Änderung wischt der Gelb-Marker kurz neu drüber
+function renderTot(hit) {
+  const t = $('.svc-tot', st.service), s = state.service && B.service(state.service), n = ids().length;
+  t.innerHTML = s ? `${n > 1 ? n + ' Leistungen · ' : ''}${dur(s.min)} · <b>${B.price(s)}</b>` : 'Mehrere gehen auch – z. B. Fade und Bart.';
+  if (hit && !rm()) $('b', t)?.classList.add('hit');
+}
 const stag = (box) => $$('.box', box).forEach((l, i) => l.style.setProperty('--i', Math.min(i, 14)));
 function renderServices() {
-  $('.opts', st.service).innerHTML = cfg.services.map((s) => opt('service', s.id, `<span class="nm">${esc(s.name)}</span><span class="mt">${dur(s.min)} · ${B.price(s)}</span>`)).join('');
-  stag(st.service);
+  $('.opts', st.service).innerHTML = cfg.services.map((s) => opt('service', s.id, `<span class="nm">${esc(s.name)}</span><span class="mt">${dur(s.min)} · ${B.price(s)}</span>`, '', 'chk', 'checkbox')).join('');
+  stag(st.service); renderTot();
 }
 function renderQuick() {
   if (!state.service) return;
   const q = quickSlots(state.service);
-  $('.opts-q', st.quick).innerHTML = q.length ? q.map((x) => opt('quick', `${x.m}|${x.d}|${x.t}`, `<span class="big">${x.t}</span><span class="mt">${rel(x.d)} bei ${esc(B.master(x.m).name)}</span>`, `aria-label="${rel(x.d)}, ${x.t} Uhr bei ${esc(B.master(x.m).name)}"`)).join('') : '<p class="livetxt">Gerade ist nichts frei. Wähl bitte unten einen Tag.</p>';
+  $('.opts-q', st.quick).innerHTML = !B.mastersFor(state.service).length ? '<p class="livetxt">Die Kombi macht bei uns keiner allein. Nimm eine Leistung raus – den Rest buchst du als zweiten Termin.</p>' : q.length ? q.map((x) => opt('quick', `${x.m}|${x.d}|${x.t}`, `<span class="big">${x.t}</span><span class="mt">${rel(x.d)} bei ${esc(B.master(x.m).name)}</span>`, `aria-label="${rel(x.d)}, ${x.t} Uhr bei ${esc(B.master(x.m).name)}"`)).join('') : '<p class="livetxt">Gerade ist nichts frei. Wähl bitte unten einen Tag.</p>';
   stag(st.quick);
 }
 function renderMasters() {
   if (!state.service) return;
-  $('.opts-m', st.master).innerHTML = B.mastersFor(state.service).map((m) => {
+  const ms = B.mastersFor(state.service);
+  $('.opts-m', st.master).innerHTML = ms.length ? ms.map((m) => {
     const nf = B.nextFree(m.id, state.service);
-    return opt('master', m.id, `<span class="nm">${esc(m.name)}</span><span class="mt">${nf ? `frei ${rel(nf.date)}, ${nf.time} Uhr` : 'gerade ausgebucht'}</span>`);
-  }).join('');
+    return opt('master', m.id, `<span class="pic">${pic(m)}</span><span class="nm">${esc(m.name)}</span><span class="rl">${esc(m.role)}</span><span class="mt">${nf ? `Frei: ${rel(nf.date)} ${nf.time}` : 'gerade ausgebucht'}</span>`, '', 'who');
+  }).join('') : '<p class="livetxt" style="grid-column:1/-1">Die Kombi macht bei uns keiner allein. Nimm eine Leistung raus – den Rest buchst du als zweiten Termin.</p>';
   stag(st.master);
 }
 function renderDays() {
@@ -818,7 +862,7 @@ function label(key) {
 const whenLabel = () => (state.time ? `${rel(state.date)}, ${state.time} Uhr bei ${B.master(state.master).name}` : '');
 function renderSlip() {
   const s = state.service && B.service(state.service);
-  const parts = [s ? s.name : null, state.time ? whenLabel() : null, s ? B.price(s) : null];
+  const parts = [s ? `${s.name} · ${dur(s.min)}` : null, state.time ? whenLabel() : null, s ? B.price(s) : null];
   $('#slip-line').innerHTML = parts.some(Boolean) ? parts.map((p) => (p ? esc(p) : '<span class="off">–</span>')).join(' · ') : '<span class="off">Noch nichts gewählt</span>';
   const open = [['Leistung', state.service], ['Uhrzeit', state.time]].filter(([, v]) => !v).map(([n]) => n);
   $('#todo').textContent = open.length ? 'Noch offen: ' + open.join(', ') + '.' : 'Fehlen nur noch Name und Telefon.';
@@ -835,11 +879,15 @@ function sync() {
   renderSlip();
 }
 function choose(key, val, advance) {
+  const keep = mode === 'manual' && state.master; // im ausführlichen Weg bleibt der Barber, solange er alles anbietet
+  if (key === 'service') { val = val || null; advance = false; } // mehrere wählbar: nicht automatisch weiter
+  if (key === 'master' && advance) st.service.classList.add('done');
   state[key] = val;
   KEYS.slice(KEYS.indexOf(key) + 1).forEach((k) => (state[k] = null));
   ({ service: () => { renderMasters(); renderQuick(); }, master: renderDays, date: renderTimes, time: () => {} })[key]();
   $('#err').textContent = '';
   sync();
+  if (key === 'service') { renderTot(true); if (offers(keep, val)) { $(`input[value="${keep}"]`, st.master).checked = true; choose('master', keep, false); } return; }
   if (advance) {
     st[key].classList.add('done');
     const next = key === 'service' ? (mode === 'quick' ? st.quick : st.master) : st[KEYS[KEYS.indexOf(key) + 1] || 'you'];
@@ -848,9 +896,11 @@ function choose(key, val, advance) {
   }
 }
 function pick(key, val) {
-  const i = $(`input[name="${key}"][value="${val}"]`, st[key]);
-  if (!i || i.disabled) return false;
-  i.checked = true; choose(key, val, false); st[key].classList.add('done'); return true;
+  const vs = key === 'service' ? val.split('+') : [val], ins = vs.map((v) => $(`input[name="${key}"][value="${v}"]`, st[key]));
+  if (ins.some((i) => !i || i.disabled)) return false;
+  if (key === 'service') $$('input', st.service).forEach((c) => (c.checked = vs.includes(c.value)));
+  else ins[0].checked = true;
+  choose(key, val, false); st[key].classList.add('done'); return true;
 }
 // Zeit aus der Schnellwahl: Barber, Tag und Uhrzeit in einem Tipp
 const takeQuick = (m, d, t) => pick('master', m) && pick('date', d) && pick('time', t);
@@ -872,15 +922,16 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-pre],[data-book]');
   if (!a) return;
   e.preventDefault();
-  if (a.dataset.book) return preselect(a.dataset.book);
+  if (a.dataset.book) return preselect([...new Set([...(form.hidden ? [] : ids()), a.dataset.book])].join('+'));
   preselect(...a.dataset.pre.split('|'));
 });
 form.addEventListener('pointerdown', () => (viaPointer = true));
 form.addEventListener('keydown', () => (viaPointer = false));
 form.addEventListener('change', (e) => {
   if (e.target.name === 'quick') {
-    if (takeQuick(...e.target.value.split('|'))) { st.quick.classList.add('done'); sync(); if (viaPointer) { const r = st.you.getBoundingClientRect(); if (r.top > innerHeight * 0.62 || r.top < 0) go(st.you); } }
-  } else if (KEYS.includes(e.target.name)) choose(e.target.name, e.target.value, viaPointer);
+    if (takeQuick(...e.target.value.split('|'))) { st.quick.classList.add('done'); st.service.classList.add('done'); sync(); if (viaPointer) { const r = st.you.getBoundingClientRect(); if (r.top > innerHeight * 0.62 || r.top < 0) go(st.you); } }
+  } else if (e.target.name === 'service') choose('service', $$('input[name=service]:checked', form).map((c) => c.value).join('+'), false);
+  else if (KEYS.includes(e.target.name)) choose(e.target.name, e.target.value, viaPointer);
 });
 form.addEventListener('click', (e) => {
   const c = e.target.closest('.chg');
@@ -904,7 +955,10 @@ form.addEventListener('submit', async (e) => {
   }
   const b = res.booking, m = B.master(b.master), s = B.service(b.service);
   $('#done-time').innerHTML = [...b.time].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('') + '<span class="vh"> Uhr</span>';
-  $('#done-line').innerHTML = `<mark>${esc(rel(b.date))}</mark> · ${esc(B.formatDate(b.date))}<br>${esc(s.name)} bei ${esc(m.name)}`;
+  $('#done-line').innerHTML = `<mark>${esc(rel(b.date))}</mark> · ${esc(B.formatDate(b.date))}<br>${esc(s.name)} bei ${esc(m.name)} · ${dur(s.min)} · ${B.price(s)}`;
+  const rr = b.reminders || [], ch = [rr[0]?.sms && 'SMS', rr[0]?.email && 'E-Mail'].filter(Boolean).join(' und ');
+  $('#done-rem').textContent = rr.length && ch ? `Wir erinnern dich per ${ch} – ${rr.map((r) => (r.min === 120 ? '2 Stunden' : '1,5 Stunden')).join(' und ')} vorher.` : 'Ist ja gleich so weit – bis gleich im Laden!';
+  $('#gcal').href = B.googleUrl(b);
   $('#done-t').textContent = `Dein Stuhl ist reserviert, ${b.name}. Komm fünf Minuten vorher, dann geht's pünktlich los. Absagen oder nachsehen kannst du oben unter „Mein Termin“.`;
   $('#ics').href = B.icsUrl(b);
   form.hidden = true; $('#done').hidden = false;
@@ -915,7 +969,8 @@ form.addEventListener('submit', async (e) => {
 function resetForm() {
   KEYS.forEach((k) => (state[k] = null));
   mode = 'quick';
-  $$('input[type=radio]', form).forEach((i) => (i.checked = false));
+  $$('input[type=radio], input[name=service]', form).forEach((i) => (i.checked = false));
+  renderTot();
   [...KEYS, 'quick'].forEach((k) => st[k].classList.remove('done'));
   $('#err').textContent = '';
   sync();
@@ -933,7 +988,7 @@ function renderMine() {
   if (!list.length) { mineList.innerHTML = `<div class="empty"><p>Auf diesem Gerät ist gerade kein Termin gespeichert. Sobald du hier buchst, findest du ihn an dieser Stelle.</p><a class="btn" href="#buchen" data-close>Termin buchen</a></div>`; return; }
   mineList.innerHTML = list.map((b) => {
     const s = B.service(b.service), m = B.master(b.master);
-    return `<div class="appt" data-id="${esc(b.id)}"><p class="t">${b.time}</p><p class="d">${B.formatDate(b.date)}</p><p class="s">${esc(s ? s.name : '')} bei ${esc(m ? m.name : '')}</p><div class="acts"><a class="link" href="${B.icsUrl(b)}" download="termin.ics">In Kalender</a><button type="button" class="textbtn" data-ask>Absagen</button></div></div>`;
+    return `<div class="appt" data-id="${esc(b.id)}"><p class="t">${b.time}</p><p class="d">${B.formatDate(b.date)}</p><p class="s">${esc(s ? s.name : '')} bei ${esc(m ? m.name : '')}${s ? ` · ${dur(s.min)} · ${B.price(s)}` : ''}</p><div class="acts"><a class="link" href="${B.icsUrl(b)}" download="termin.ics">In Kalender</a><button type="button" class="textbtn" data-ask>Absagen</button></div></div>`;
   }).join('');
 }
 mineList.addEventListener('click', (e) => {

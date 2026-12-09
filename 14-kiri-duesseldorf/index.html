@@ -238,6 +238,29 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
 .err{color:#9b2c1c;font-weight:500;margin-top:.6rem}
 .err:empty{display:none}
 .slip .btn{width:min(100%,360px);margin-top:1.2rem}
+/* Mehrere Behandlungen: Kästchen, ruhige Summe */
+.opt.chk .box{padding-right:3.2rem}
+.opt.chk .box::after{content:"";position:absolute;right:1.1rem;top:calc(50% - 10px);width:20px;height:20px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(38,35,32,.45);transition:box-shadow 500ms var(--slow)}
+.opt.chk .box::before{content:"";position:absolute;right:calc(1.1rem + 7px);top:calc(50% - 6px);width:6px;height:10px;border:solid var(--stone);border-width:0 1.5px 1.5px 0;rotate:45deg;opacity:0;transform:scale(.6);transition:opacity 500ms var(--slow),transform 700ms var(--slow)}
+.opt.chk input:checked+.box::after{box-shadow:inset 0 0 0 1px var(--stone)}
+.opt.chk input:checked+.box::before{opacity:1;transform:none}
+.svc-tot{margin-top:1.2rem;text-align:center;color:var(--ink-2);min-height:1.8em}
+.svc-tot b{display:inline-block;font-weight:500;color:var(--ink)}
+.step.done .svc-tot{display:none}
+/* Bei wem: Fotokarten */
+.opts-m{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt.who .box{justify-content:flex-start;padding:0 0 .9rem;overflow:hidden;gap:0;animation-duration:1.1s;animation-delay:calc(var(--i,0) * 110ms)}
+.who .pic{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;margin-bottom:.7rem;background:var(--stone-3)}
+.who .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--slow)}
+.who .mono{font:400 clamp(1.4rem,4.5vw,2.4rem)/1 var(--serif);letter-spacing:.08em;color:var(--ink-2);transition:transform 1.4s var(--slow)}
+.opt.who input:checked+.box .pic img,.opt.who input:checked+.box .mono{transform:scale(1.06)}
+.opt.who input:checked+.box .mono{color:var(--ink)}
+.who .nm,.who .rl,.who .mt{padding:0 .8rem;overflow-wrap:break-word;hyphens:auto}
+.who .rl{font-size:.875rem;line-height:1.35;color:var(--ink-2)}
+.who .mt{font-size:.875rem;line-height:1.35;margin-top:.35rem}
+.opt.who input:checked+.box .rl{color:#d3cdc3}
+@media (max-width:560px){.opts-m{gap:.4rem}.who .nm,.who .rl,.who .mt{padding:0 .5rem}.who .nm{font-size:1rem;line-height:1.35}.who .rl,.who .mt{font-size:.8125rem}}
+.field small{display:block;margin-top:.35rem;font-size:.875rem;color:var(--ink-2)}
 .btn[aria-disabled=true]{opacity:.5}
 .btn.busy{pointer-events:none}
 .btn.busy::after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin 800ms linear infinite}
@@ -253,6 +276,16 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
 .done:not([hidden]) > :nth-child(3){animation-delay:400ms}
 .done:not([hidden]) > :nth-child(4){animation-delay:550ms}
 .done:not([hidden]) > :nth-child(5){animation-delay:700ms}
+.done:not([hidden]) > :nth-child(6){animation-delay:1250ms}
+.done:not([hidden]) > :nth-child(7){animation-delay:1400ms}
+.done .rem{margin:1.2rem auto 0;max-width:46ch;font-weight:500}
+.done .cta.cal{margin-top:1.6rem}
+.done .cta.cal .btn{flex:1 1 230px;max-width:300px}
+.done:not([hidden]) > .cta.cal{animation:none}
+.done:not([hidden]) > .cta.cal .btn{animation:calIn 1.6s var(--slow) 850ms both}
+.done:not([hidden]) > .cta.cal .btn+.btn{animation-delay:1000ms}
+@keyframes calIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.done .cta.again{margin-top:1rem}
 @keyframes doneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .ripple{width:84px;height:84px;margin:0 auto 1.8rem;color:var(--copper);display:block;rotate:-90deg}
 .ripple circle{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:1;transform-origin:center;animation:rip 2.6s var(--slow) both}
@@ -417,9 +450,9 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
     { "id": "glatt", "name": "Japanische Glättung", "min": 180, "price": 189, "from": true, "group": "haar", "desc": "Dauerhaft glattes, glänzendes Haar, bis es herauswächst. Der Preis richtet sich nach Länge und Dichte – wir nennen ihn Ihnen vorher." }
   ],
   "masters": [
-    { "id": "aiko", "name": "Aiko", "kana": "アイコ", "role": "Head-Spa-Therapeutin & Inhaberin", "services": ["classic", "deluxe", "kombi", "glatt"] },
-    { "id": "kenji", "name": "Kenji", "kana": "ケンジ", "role": "Stylist", "services": ["praezision", "herren", "kombi", "glatt"] },
-    { "id": "yuna", "name": "Yuna", "kana": "ユナ", "role": "Stylistin", "services": ["praezision", "herren", "classic", "kombi"] }
+    { "id": "aiko", "photo": "img/team-aiko.webp", "name": "Aiko", "kana": "アイコ", "role": "Head-Spa-Therapeutin & Inhaberin", "services": ["classic", "deluxe", "kombi", "glatt"] },
+    { "id": "kenji", "photo": "img/team-kenji.webp", "name": "Kenji", "kana": "ケンジ", "role": "Stylist", "services": ["praezision", "herren", "kombi", "glatt"] },
+    { "id": "yuna", "photo": "img/team-yuna.webp", "name": "Yuna", "kana": "ユナ", "role": "Stylistin", "services": ["praezision", "herren", "classic", "kombi"] }
   ] }
 </script>
 </head>
@@ -510,6 +543,7 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
           <legend>Behandlung</legend>
           <div class="sum"><span></span><button type="button" class="chg">ändern</button></div>
           <div class="opts opts-svc"></div>
+          <p class="svc-tot" aria-live="polite"></p>
         </fieldset>
         <fieldset class="step" id="st-master" hidden>
           <legend>Bei wem?</legend>
@@ -531,7 +565,7 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
           <div class="fields">
             <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
             <label class="field"><span>Telefon</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-            <label class="field"><span>E-Mail <em>(optional)</em></span><input name="email" type="email" autocomplete="email"></label>
+            <label class="field"><span>E-Mail <em>(optional)</em></span><input name="email" type="email" autocomplete="email" aria-describedby="mail-h"><small id="mail-h">Dorthin schicken wir Ihnen die Erinnerung.</small></label>
             <label class="check"><input type="checkbox" name="consent"><span>Ich bin einverstanden, dass KIRI meine Angaben speichert, um diesen Termin zu verwalten und mich bei Rückfragen zu erreichen.</span></label>
           </div>
         </fieldset>
@@ -555,8 +589,10 @@ dialog::backdrop{background:rgba(30,27,24,.55)}
       <svg class="ripple" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="12" pathLength="1"/><circle cx="36" cy="36" r="23" pathLength="1"/><circle cx="36" cy="36" r="34" pathLength="1"/></svg>
       <p class="done-date" id="done-date"></p>
       <p class="done-line" id="done-line"></p>
+      <p class="rem" id="done-rem"></p>
+      <div class="cta cal"><a class="btn" id="ics" href="#" download="termin.ics">In Apple-/Outlook-Kalender</a><a class="btn" id="gcal" href="#" target="_blank" rel="noopener">In Google Kalender</a></div>
+      <div class="cta again"><button type="button" class="btn btn-soft" id="again">Noch einen Termin buchen</button></div>
       <p class="muted" id="done-t"></p>
-      <div class="cta"><a class="btn" id="ics" href="#" download="termin.ics">In Kalender eintragen</a><button type="button" class="btn btn-soft" id="again">Noch einen Termin buchen</button></div>
     </div>
   </div>
 </section>
@@ -655,7 +691,7 @@ const go = (el, block = 'start') => el.scrollIntoView({ behavior: rm() ? 'auto' 
 const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
 const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const WD = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-const dur = (m) => (m < 60 ? m + ' Min.' : String(m / 60).replace('.5', ',5') + ' Std.');
+const dur = (m) => (m < 60 ? m + ' Min.' : m % 30 ? Math.floor(m / 60) + '\u00a0Std.\u00a0' + (m % 60) + '\u00a0Min.' : String(m / 60).replace('.5', ',5') + ' Std.');
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const rel = (date) => {
   const diff = Math.round((new Date(date + 'T00:00') - new Date(iso(new Date()) + 'T00:00')) / 864e5);
@@ -704,18 +740,29 @@ const form = $('#bk'), KEYS = ['service', 'master', 'date', 'time'];
 const st = { service: $('#st-service'), master: $('#st-master'), date: $('#st-date'), time: $('#st-time'), you: $('#st-you') };
 const state = {};
 let viaPointer = false;
-const opt = (name, value, inner, extra = '', cls = '') => `<label class="opt ${cls}"><input type="radio" name="${name}" value="${value}" ${extra}><span class="box">${inner}</span></label>`;
+const opt = (name, value, inner, extra = '', cls = '', type = 'radio') => `<label class="opt ${cls}"><input type="${type}" name="${name}" value="${value}" ${extra}><span class="box">${inner}</span></label>`;
+const ids = () => (state.service ? state.service.split('+') : []);
+const pic = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="800" height="800" loading="lazy" decoding="async">` : `<span class="mono" aria-hidden="true">${esc(m.kana || m.name[0])}</span>`;
+const offers = (m, s) => !!m && !!s && B.mastersFor(s).some((x) => x.id === m);
+// Summe der gewählten Behandlungen; bei Änderung atmet sie einmal ruhig ein
+function renderTot(breathe) {
+  const t = $('.svc-tot', st.service), s = state.service && B.service(state.service), n = ids().length;
+  t.innerHTML = s ? `${n > 1 ? n + ' Behandlungen · ' : ''}${dur(s.min)} · <b>${B.price(s)}</b>` : 'Gern auch mehrere – wählen Sie in Ruhe.';
+  const b = $('b', t);
+  if (breathe && b && !rm()) b.animate([{ opacity: .35, transform: 'translateY(4px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.16,1,.3,1)' });
+}
 const stag = (box) => $$('.box', box).forEach((l, i) => l.style.setProperty('--i', Math.min(i, 14)));
 function renderServices() {
-  $('.opts', st.service).innerHTML = cfg.services.map((s) => opt('service', s.id, `<span class="nm">${esc(s.name)}</span><span class="mt">${dur(s.min)} · ${B.price(s)}</span>`)).join('');
-  stag(st.service);
+  $('.opts', st.service).innerHTML = cfg.services.map((s) => opt('service', s.id, `<span class="nm">${esc(s.name)}</span><span class="mt">${dur(s.min)} · ${B.price(s)}</span>`, '', 'chk', 'checkbox')).join('');
+  stag(st.service); renderTot();
 }
 function renderMasters() {
   if (!state.service) return;
-  $('.opts', st.master).innerHTML = B.mastersFor(state.service).map((m) => {
+  const ms = B.mastersFor(state.service);
+  $('.opts', st.master).innerHTML = ms.length ? ms.map((m) => {
     const nf = B.nextFree(m.id, state.service);
-    return opt('master', m.id, `<span class="nm">${esc(m.name)}</span><span class="mt">${nf ? `frei ab ${rel(nf.date)}, ${nf.time} Uhr` : 'gerade ausgebucht'}</span>`);
-  }).join('');
+    return opt('master', m.id, `<span class="pic">${pic(m)}</span><span class="nm">${esc(m.name)}</span><span class="rl">${esc(m.role)}</span><span class="mt">${nf ? `Frei: ${rel(nf.date)} ${nf.time}` : 'gerade ausgebucht'}</span>`, '', 'who');
+  }).join('') : '<p class="live" style="grid-column:1/-1">Diese Kombination bietet bei uns niemand allein an. Nehmen Sie eine Behandlung heraus – die andere buchen wir gern als zweiten Termin.</p>';
   stag(st.master);
 }
 function renderDays() {
@@ -744,14 +791,14 @@ function renderTimes() {
 function label(key) {
   const v = state[key];
   if (!v) return '';
-  if (key === 'service') { const s = B.service(v); return `${s.name} · ${dur(s.min)}`; }
+  if (key === 'service') { const s = B.service(v); return `${s.name} · ${dur(s.min)} · ${B.price(s)}`; }
   if (key === 'master') return B.master(v).name;
   if (key === 'date') return B.formatDate(v);
   return `${v} – ${hhmm(toMin(v) + B.service(state.service).min)} Uhr`;
 }
 function renderSlip() {
   const s = state.service && B.service(state.service);
-  const vals = { service: s && s.name, master: label('master'), date: label('date'), time: label('time'), price: s && B.price(s) };
+  const vals = { service: s && `${s.name} · ${dur(s.min)}`, master: label('master'), date: label('date'), time: label('time'), price: s && B.price(s) };
   $$('[data-s]').forEach((dd) => { const v = vals[dd.dataset.s]; dd.textContent = v || '–'; dd.classList.toggle('off', !v); });
   const open = ['Behandlung', 'Person', 'Tag', 'Uhrzeit'].filter((_, i) => !state[KEYS[i]]);
   $('#todo').textContent = open.length ? 'Noch offen: ' + open.join(', ') + '.' : 'Alles ausgewählt. Jetzt nur noch Ihre Angaben.';
@@ -763,6 +810,9 @@ function sync() {
   renderSlip();
 }
 function choose(key, val, advance) {
+  const keep = state.master; // gewählte Person bleibt, solange sie alles Gewählte anbietet
+  if (key === 'service') { val = val || null; advance = false; } // mehrere wählbar: nicht automatisch zuklappen
+  if (key === 'master' && advance) st.service.classList.add('done');
   state[key] = val;
   KEYS.slice(KEYS.indexOf(key) + 1).forEach((k) => (state[k] = null));
   ({ service: renderMasters, master: renderDays, date: renderTimes, time: () => {} })[key]();
@@ -774,12 +824,19 @@ function choose(key, val, advance) {
     const r = next.getBoundingClientRect();
     if (r.top > innerHeight * 0.62 || r.top < 0) go(key === 'service' ? st.service : next);
   }
-  if (key === 'service') { const ms = B.mastersFor(val); if (ms.length === 1) { $(`input[value="${ms[0].id}"]`, st.master).checked = true; choose('master', ms[0].id, advance); } }
+  if (key === 'service') {
+    renderTot(true);
+    if (!val) return;
+    const ms = B.mastersFor(val), m = offers(keep, val) ? keep : ms.length === 1 ? ms[0].id : null;
+    if (m) { $(`input[value="${m}"]`, st.master).checked = true; choose('master', m, false); }
+  }
 }
 function pick(key, val) {
-  const i = $(`input[name="${key}"][value="${val}"]`, st[key]);
-  if (!i || i.disabled) return false;
-  i.checked = true; choose(key, val, false); st[key].classList.add('done'); return true;
+  const vs = key === 'service' ? val.split('+') : [val], ins = vs.map((v) => $(`input[name="${key}"][value="${v}"]`, st[key]));
+  if (ins.some((i) => !i || i.disabled)) return false;
+  if (key === 'service') $$('input', st.service).forEach((c) => (c.checked = vs.includes(c.value)));
+  else ins[0].checked = true;
+  choose(key, val, false); st[key].classList.add('done'); return true;
 }
 // Vorauswahl aus "Als Nächstes frei", Team und Preisliste
 function preselect(s, m, d, t) {
@@ -794,12 +851,15 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-pre],[data-book]');
   if (!a) return;
   e.preventDefault();
-  if (a.dataset.book) return preselect(a.dataset.book);
+  if (a.dataset.book) return preselect([...new Set([...(form.hidden ? [] : ids()), a.dataset.book])].join('+'));
   preselect(...a.dataset.pre.split('|'));
 });
 form.addEventListener('pointerdown', () => (viaPointer = true));
 form.addEventListener('keydown', () => (viaPointer = false));
-form.addEventListener('change', (e) => { if (KEYS.includes(e.target.name)) choose(e.target.name, e.target.value, viaPointer); });
+form.addEventListener('change', (e) => {
+  if (e.target.name === 'service') return choose('service', $$('input[name=service]:checked', form).map((c) => c.value).join('+'), false);
+  if (KEYS.includes(e.target.name)) choose(e.target.name, e.target.value, viaPointer);
+});
 form.addEventListener('click', (e) => {
   const c = e.target.closest('.chg');
   if (c) { const f = c.closest('.step'); f.classList.remove('done'); ($('input:checked', f) || $('input:not(:disabled)', f))?.focus({ preventScroll: true }); }
@@ -820,7 +880,10 @@ form.addEventListener('submit', async (e) => {
   }
   const b = res.booking, m = B.master(b.master), s = B.service(b.service);
   $('#done-date').textContent = B.formatDate(b.date) + ', ' + b.time + ' Uhr';
-  $('#done-line').textContent = `${s.name} bei ${m.name}`;
+  $('#done-line').textContent = `${s.name} bei ${m.name} · ${dur(s.min)} · ${B.price(s)}`;
+  const rr = b.reminders || [], ch = [rr[0]?.sms && 'SMS', rr[0]?.email && 'E-Mail'].filter(Boolean).join(' und ');
+  $('#done-rem').textContent = rr.length && ch ? `Wir erinnern Sie per ${ch} – ${rr.map((r) => (r.min === 120 ? '2 Stunden' : '1,5 Stunden')).join(' und ')} vorher.` : 'Es ist ja gleich so weit – wir freuen uns auf Sie.';
+  $('#gcal').href = B.googleUrl(b);
   $('#done-t').textContent = `Danke, ${b.name}. Kommen Sie gern zehn Minuten früher – dann ist der Tee schon warm. Ihren Termin finden Sie jederzeit oben unter „Mein Termin“.`;
   $('#ics').href = B.icsUrl(b);
   form.hidden = true; $('#done').hidden = false;
@@ -831,7 +894,8 @@ form.addEventListener('submit', async (e) => {
 });
 function resetForm() {
   KEYS.forEach((k) => (state[k] = null));
-  $$('input[type=radio]', form).forEach((i) => (i.checked = false));
+  $$('input[type=radio], input[name=service]', form).forEach((i) => (i.checked = false));
+  renderTot();
   KEYS.forEach((k) => st[k].classList.remove('done'));
   $('#err').textContent = '';
   sync();
@@ -849,7 +913,7 @@ function renderMine() {
   if (!list.length) { mineList.innerHTML = `<div class="empty"><p>Auf diesem Gerät ist gerade kein Termin gespeichert. Wenn Sie hier buchen, finden Sie ihn an dieser Stelle wieder.</p><a class="btn" href="#buchen" data-close>Termin buchen</a></div>`; return; }
   mineList.innerHTML = list.map((b) => {
     const s = B.service(b.service), m = B.master(b.master);
-    return `<div class="appt" data-id="${esc(b.id)}"><p class="d">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="s">${esc(s ? s.name : '')} bei ${esc(m ? m.name : '')}</p><div class="acts"><a class="link" href="${B.icsUrl(b)}" download="termin.ics">In Kalender</a><button type="button" class="textbtn" data-ask>Absagen</button></div></div>`;
+    return `<div class="appt" data-id="${esc(b.id)}"><p class="d">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="s">${esc(s ? s.name : '')} bei ${esc(m ? m.name : '')}${s ? ` · ${dur(s.min)} · ${B.price(s)}` : ''}</p><div class="acts"><a class="link" href="${B.icsUrl(b)}" download="termin.ics">In Kalender</a><button type="button" class="textbtn" data-ask>Absagen</button></div></div>`;
   }).join('');
 }
 mineList.addEventListener('click', (e) => {

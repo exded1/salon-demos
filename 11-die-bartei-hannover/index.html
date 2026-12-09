@@ -195,6 +195,35 @@ p{margin:0}
 @media (hover:hover) and (pointer:fine){.opt:hover{background:var(--clay)}}
 .opt[aria-pressed=true]{background:var(--henna);color:var(--on-henna)}
 .opt[aria-pressed=true] .x{color:rgb(247 233 220/.8)}
+.opt.ck{position:relative;grid-template-columns:22px 1fr auto;gap:2px 16px}
+.opt.ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.opt.ck .bx{grid-row:1/3;align-self:center;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1.5px rgb(43 29 22/.35);display:grid;place-items:center}
+.opt.ck .bx svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .16s,transform .22s var(--eo)}
+.opt.ck b,.opt.ck .x{grid-column:2}
+.opt.ck .p{grid-column:3}
+.opt.ck:has(input:checked){background:var(--henna);color:var(--on-henna)}
+.opt.ck:has(input:checked) .x{color:rgb(255 255 255/.8)}
+.opt.ck:has(input:checked) .bx{box-shadow:inset 0 0 0 1.5px currentColor}
+.opt.ck:has(input:checked) .bx svg{opacity:1;transform:none}
+.opt.ck:has(input:focus-visible){outline:2px solid var(--indigo);outline-offset:2px}
+.svc-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:22px;min-height:52px}
+.tot{margin:0;font-weight:500}
+.tot:empty::before{content:'Gern auch mehreres ankreuzen.';color:var(--soft);font-weight:400}
+.tot b{display:inline-block;font-family:var(--serif);font-weight:700;font-size:1.25rem}
+#o-m{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#o-m .none{grid-column:1/-1}
+.opt.who{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;overflow:hidden;min-width:0}
+.who .ph{display:block;aspect-ratio:1;overflow:hidden;background:var(--clay)}
+.who .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--io)}
+.who[aria-pressed=true] .ph img{transform:scale(1.06)}
+.who .mg{display:grid;place-items:center;width:100%;height:100%;font-family:var(--serif);font-weight:800;letter-spacing:-.04em;font-size:clamp(2.6rem,10vw,4rem);color:var(--henna)}
+.who .t{display:flex;flex-direction:column;padding:10px 12px 14px;min-width:0}
+.who b{font-family:var(--serif);font-weight:700;font-size:1.0625rem;line-height:1.2;overflow-wrap:anywhere}
+.who .r,.who .nf{font-size:.8125rem;line-height:1.35;hyphens:auto;overflow-wrap:anywhere}
+.who .r{color:var(--soft)}
+.who .nf{font-weight:600;margin-top:6px}
+.who[aria-pressed=true] .r{color:rgb(255 255 255/.85)}
+@media (min-width:600px){.who .t{padding:12px 16px 16px}.who b{font-size:1.0625rem}.who .r,.who .nf{font-size:.875rem}}
 .days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .day{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 74px;scroll-snap-align:start;text-align:center;padding:12px 4px;border-radius:14px;background:var(--ground);min-height:76px;transition:transform .16s var(--eo),background-color .2s}
 .day:active{transform:scale(.96)}
@@ -240,6 +269,9 @@ p{margin:0}
 .done dt{color:var(--soft)}
 .done dd{margin:0;font-weight:500}
 .done .cta{animation:none;margin-top:0}
+.done .rem{margin:-14px 0 20px;max-width:42ch;color:var(--soft)}
+.done .cal2 .btn{flex:1 1 230px}
+.done .cta+.cta{margin-top:16px}
 @media (max-width:899px){.bk-g{grid-template-columns:1fr}.sum{margin-top:24px}}
 
 .buchen{background:var(--tint)}
@@ -458,7 +490,13 @@ img[src="img/interior.webp"]{view-transition-name:hero}
 .mo .done .seal path{animation-delay:.5s}
 .mo .done h3{animation:fade .6s var(--eo) .2s both}
 .mo .done h3::after{content:'';display:block;width:84px;height:6px;margin-top:18px;background:var(--copper);transform-origin:0 50%;animation:band .7s var(--io) .45s both}
-.mo .done .cta{animation:fade .5s var(--eo) .9s both}
+.mo .done .cta{animation:fade .5s var(--eo) 1.15s both}
+.mo .done .cal2{animation:none}
+.mo .done .cal2 .btn{animation:wipe .55s var(--io) .9s both}
+.mo .done .cal2 .btn+.btn{animation-delay:.98s}
+.mo .tot b.bump{animation:wipe .35s var(--io)}
+.mo .who{animation:wipe .5s var(--io) both;animation-delay:calc(var(--i,0)*70ms)}
+.mo .who[aria-pressed=true]{animation:pick .38s var(--eo)}
 .mo .lb::backdrop{background:#061e1e}
 </style>
 </head>
@@ -547,7 +585,8 @@ img[src="img/interior.webp"]{view-transition-name:hero}
     <div id="bk" aria-live="polite">
       <div class="pane" data-step="svc">
         <h3 tabindex="-1">Was dürfen wir machen?</h3>
-        <div class="opts" id="o-svc"></div>
+        <div class="opts" id="o-svc" role="group" aria-label="Leistungen"></div>
+        <div class="svc-f"><p class="tot" id="svc-tot" aria-live="polite"></p><button class="btn" type="button" id="svc-go" hidden>Weiter</button></div>
       </div>
       <div class="pane" data-step="m" hidden>
         <button class="back" type="button" data-go="svc">← Andere Leistung</button>
@@ -569,7 +608,7 @@ img[src="img/interior.webp"]{view-transition-name:hero}
             <div class="fld"><label for="f-name">Dein Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
             <div class="fld"><label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
           </div>
-          <div class="fld"><label for="f-email">E-Mail <small>(optional, für die Bestätigung)</small></label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+          <div class="fld"><label for="f-email">E-Mail <small>(optional – dorthin schicken wir auch die Erinnerung)</small></label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
           <label class="cb"><input type="checkbox" name="consent" aria-describedby="e-consent"><span>Ich bin einverstanden, dass die Bartei meine Angaben speichert, um den Termin zu verwalten.</span></label>
           <p class="err" id="e-consent"></p>
           <p class="err" id="e-form"></p>
@@ -580,7 +619,9 @@ img[src="img/interior.webp"]{view-transition-name:hero}
         <svg class="seal" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38"/><path pathLength="1" d="M24 39.5l9.5 9L53 28"/></svg>
         <h3 tabindex="-1" id="d-h">Bis bald.</h3>
         <dl id="d-dl"></dl>
-        <div class="cta"><a class="btn" id="d-ics" download="termin.ics" href="#">In Kalender eintragen</a><button class="btn ghost" type="button" id="d-again">Noch einen Termin buchen</button></div>
+        <p class="rem" id="d-rem"></p>
+        <div class="cta cal2"><a class="btn" id="d-ics" download="termin.ics" href="#">In Apple-/Outlook-Kalender</a><a class="btn" id="d-g" href="#" target="_blank" rel="noopener">In Google Kalender</a></div>
+        <div class="cta"><button class="btn ghost" type="button" id="d-again">Noch einen Termin buchen</button></div>
       </div>
     </div>
   </div>
@@ -672,9 +713,9 @@ img[src="img/interior.webp"]{view-transition-name:hero}
     { "id": "koalition", "name": "Schnitt & Bart", "min": 60, "price": 45, "group": "kopf", "desc": "Herrenschnitt und Bart in einem Termin – eine Stunde, und günstiger als beides einzeln." }
   ],
   "masters": [
-    { "id": "ole", "name": "Ole", "role": "Barbiermeister & Inhaber", "services": ["trimmen", "konturen", "form", "rasur", "herren", "koalition"] },
-    { "id": "sven", "name": "Sven", "role": "Barber", "services": ["trimmen", "konturen", "form", "herren", "koalition"] },
-    { "id": "dilan", "name": "Dilan", "role": "Barberin", "services": ["trimmen", "konturen", "rasur", "herren", "koalition"] }
+    { "id": "ole", "photo": "img/team-ole.webp", "name": "Ole", "role": "Barbiermeister & Inhaber", "services": ["trimmen", "konturen", "form", "rasur", "herren", "koalition"] },
+    { "id": "sven", "photo": "img/team-sven.webp", "name": "Sven", "role": "Barber", "services": ["trimmen", "konturen", "form", "herren", "koalition"] },
+    { "id": "dilan", "photo": "img/team-dilan.webp", "name": "Dilan", "role": "Barberin", "services": ["trimmen", "konturen", "rasur", "herren", "koalition"] }
   ] }
 </script>
 <script src="booking.js"></script>
@@ -744,15 +785,33 @@ function sum() {
   $$('.sum button').forEach((b) => { const k = b.dataset.go; b.disabled = done || (k === 'svc' ? !s : k === 'm' ? !m : !st.time) || k === cur; });
 }
 const opt = (attrs, b, x, p) => `<button type="button" class="opt" ${attrs}><b>${b}</b>${x ? `<span class="x">${x}</span>` : ''}${p ? `<span class="p">${p}</span>` : ''}</button>`;
+const CK = '<span class="bx" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span>';
 function renderSvc() {
+  const sel = (st.svc || '').split('+');
   const pm = st.pm && B.master(st.pm);
-  $('#o-svc').innerHTML = cfg.services.filter((s) => !pm || pm.services.includes(s.id)).map((s) => opt(`data-s="${s.id}" aria-pressed="${st.svc === s.id}"`, esc(s.name), s.min + ' Min.', B.price(s))).join('');
+  $('#o-svc').innerHTML = cfg.services.filter((s) => !pm || pm.services.includes(s.id)).map((s) => `<label class="opt ck"><input type="checkbox" name="svc" value="${s.id}"${sel.includes(s.id) ? ' checked' : ''}>${CK}<b>${esc(s.name)}</b><span class="x">${s.min} Min.</span><span class="p">${B.price(s)}</span></label>`).join('');
+  renderTot();
 }
+function renderTot(pulse) {
+  const s = st.svc && B.service(st.svc), n = st.svc ? st.svc.split('+').length : 0, t = $('#svc-tot');
+  t.innerHTML = s ? `${n > 1 ? n + ' Leistungen · ' : ''}${s.min} Min. · <b${pulse ? ' class="bump"' : ''}>${B.price(s)}</b>` : '';
+  $('#svc-go').hidden = !s;
+}
+// Neue Auswahl: Tag und Zeit zurück, die Person bleibt, wenn sie alles Gewählte anbietet
+function setSvc(v) {
+  if (v === st.svc) return;
+  const keep = v && st.m && B.mastersFor(v).some((m) => m.id === st.m) ? st.m : null;
+  Object.assign(st, { svc: v, m: keep, date: null, time: null });
+}
+function goM() { if (st.pm && st.svc) { st.m = st.pm; st.pm = null; show('when'); return; } const ms = B.mastersFor(st.svc); if (ms.length === 1) { st.m = ms[0].id; show('when'); } else show('m'); }
+$('#o-svc').addEventListener('change', () => { setSvc($$('#o-svc input:checked').map((c) => c.value).join('+') || null); renderTot(true); sum(); });
+const face = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="800" height="800" loading="lazy" decoding="async">` : `<span class="mg" aria-hidden="true">${esc(m.name[0])}</span>`;
 function renderM() {
-  $('#o-m').innerHTML = B.mastersFor(st.svc).map((m) => {
+  const ms = B.mastersFor(st.svc);
+  $('#o-m').innerHTML = ms.length ? ms.map((m, i) => {
     const nf = B.nextFree(m.id, st.svc);
-    return opt(`data-m="${m.id}" aria-pressed="${st.m === m.id}"`, esc(m.name), esc(m.role) + (nf ? ` · frei ab ${rel(nf.date)}, ${clock(nf.time)}` : ' · gerade ausgebucht'));
-  }).join('');
+    return `<button type="button" class="opt who" style="--i:${i}" data-m="${m.id}" aria-pressed="${st.m === m.id}"><span class="ph">${face(m)}</span><span class="t"><b>${esc(m.name)}</b><span class="r">${esc(m.role)}</span><span class="nf">${nf ? `Frei: ${rel(nf.date)}, ${clock(nf.time)}` : 'Gerade ausgebucht'}</span></span></button>`;
+  }).join('') : '<p class="none">Die Kombi macht bei uns keiner am Stück. Nimm eine Leistung heraus – den Rest buchst du einfach als zweiten Termin.</p>';
 }
 function renderWhen() {
   if (!st.date || !B.slots(st.m, st.svc, st.date).length) st.date = (B.nextFree(st.m, st.svc) || {}).date || null;
@@ -772,7 +831,7 @@ function renderTimes() {
 }
 $('#bk').addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.s) { if (st.svc !== t.dataset.s) Object.assign(st, { svc: t.dataset.s, m: null, date: null, time: null }); if (st.pm) { st.m = st.pm; st.pm = null; show('when'); return; } const ms = B.mastersFor(st.svc); if (ms.length === 1) { st.m = ms[0].id; show('when'); } else show('m'); }
+  if (t.id === 'svc-go') goM();
   else if (t.dataset.m) { if (st.m !== t.dataset.m) Object.assign(st, { m: t.dataset.m, time: null }); show('when'); }
   else if (t.dataset.d) { st.date = t.dataset.d; st.time = null; $$('.day').forEach((d) => d.setAttribute('aria-pressed', d === t)); renderTimes(); sum(); }
   else if (t.dataset.t) { st.time = t.dataset.t; show('data'); }
@@ -784,8 +843,8 @@ document.addEventListener('click', (e) => {
   if (q) { e.preventDefault(); Object.assign(st, { svc: null, m: null, date: null, time: null, pm: q.dataset.pm }); show('svc', false); $('#buchen').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
   const a = e.target.closest('a[data-svc]'); if (!a) return; st.pm = null;
   e.preventDefault();
-  Object.assign(st, { svc: a.dataset.svc, m: null, date: null, time: null });
-  const ms = B.mastersFor(st.svc); if (ms.length === 1) { st.m = ms[0].id; show('when'); } else show('m');
+  setSvc(cur !== 'done' && st.svc ? [...new Set([...st.svc.split('+'), a.dataset.svc])].join('+') : a.dataset.svc);
+  goM();
   $('#buchen').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
 });
 
@@ -804,8 +863,11 @@ f.addEventListener('submit', async (e) => {
   }
   const b = r.booking, s = B.service(b.service), m = B.master(b.master);
   $('#d-h').textContent = `Bis ${rel(b.date, true) === 'heute' || rel(b.date, true) === 'morgen' ? rel(b.date, true) : B.formatDate(b.date, { weekday: 'long' })}, ${first(b.name)}.`;
-  $('#d-dl').innerHTML = `<dt>Wann</dt><dd>${B.formatDate(b.date)}, ${clock(b.time)}</dd><dt>Was</dt><dd>${esc(s.name)} · ${B.price(s)}</dd><dt>Bei</dt><dd>${esc(m.name)}</dd><dt>Wo</dt><dd>${esc(cfg.address)}</dd>`;
+  $('#d-dl').innerHTML = `<dt>Wann</dt><dd>${B.formatDate(b.date)}, ${clock(b.time)}</dd><dt>Was</dt><dd>${esc(s.name)}</dd><dt>Dauer</dt><dd>${s.min} Min. · ${B.price(s)}</dd><dt>Bei</dt><dd>${esc(m.name)}</dd><dt>Wo</dt><dd>${esc(cfg.address)}</dd>`;
   $('#d-ics').href = B.icsUrl(b);
+  $('#d-g').href = B.googleUrl(b);
+  const rm = b.reminders || [], ch = rm.length ? [rm[0].sms && 'SMS', rm[0].email && 'E-Mail'].filter(Boolean).join(' und ') : '';
+  $('#d-rem').textContent = rm.length > 1 ? `Wir erinnern dich per ${ch} – 2 Stunden und 1,5 Stunden vorher.` : rm.length ? `Wir erinnern dich per ${ch} – 1,5 Stunden vorher.` : 'Ist ja gleich so weit – bis gleich im Laden.';
   f.reset(); show('done'); mineDot(); soon();
 });
 $('#d-again').addEventListener('click', () => { Object.assign(st, { svc: null, m: null, date: null, time: null, pm: null }); show('svc'); });
@@ -908,7 +970,7 @@ else {
 const bar = $('#mbar'), vis = { hero: true, bk: false, foot: false };
 let typing = false;
 const upd = () => bar.classList.toggle('on', !vis.bk && !vis.foot && !typing);
-const bio = new IntersectionObserver((es) => { es.forEach((e) => (vis[e.target._k] = e.isIntersecting)); upd(); });
+const bio = new IntersectionObserver((es) => { es.forEach((e) => (vis[e.target._k] = e.isIntersecting)); upd(); }, { rootMargin: '-1px 0px' }); // -1px: bloßes Berühren der Kante zählt nicht
 [[$('.hero'), 'hero'], [$('#buchen'), 'bk'], [$('.foot'), 'foot']].forEach(([el, k]) => { el._k = k; bio.observe(el); });
 document.addEventListener('focusin', (e) => { typing = e.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea'); upd(); });
 document.addEventListener('focusout', () => { typing = false; setTimeout(upd, 50); });

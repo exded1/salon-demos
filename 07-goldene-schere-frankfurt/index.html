@@ -181,8 +181,24 @@ h1,h2{text-wrap:balance}
 .o input:disabled{cursor:not-allowed}
 @media (hover:hover){.o input:not(:checked):not(:disabled)+span:hover{background:#fff}}
 @media (min-width:640px){.o-s{grid-template-columns:1fr 1fr}.o-m{grid-template-columns:repeat(3,1fr)}}
-.o-m .o>span{flex-direction:column;gap:2px}
-.o-m b{font-family:var(--serif);font-weight:400;font-size:22px}
+.o-m,.o-m.o-m{grid-template-columns:repeat(3,minmax(0,1fr))}
+.o-m .o{animation:stepIn .5s var(--air) both;animation-delay:calc(var(--i,0)*70ms)}
+.o-m .o>span{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:0;height:100%}
+.o-m .mp{display:block;aspect-ratio:1;overflow:hidden;background:var(--green)}
+.o-m .mp img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--air)}
+.o-m .mp i{display:grid;place-items:center;height:100%;font:400 clamp(34px,8vw,56px)/1 var(--disp);font-style:normal;color:var(--brass)}
+.o-m input:checked+span .mp img{transform:scale(1.06)}
+.o-m .tx{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px;min-width:0}
+.o-m b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+.o-m small{hyphens:auto;overflow-wrap:anywhere;line-height:1.35}
+.o-m small:not(.nf){font-family:var(--serif);font-style:italic}
+.o-m .nf{margin-top:6px;font-size:14px}
+.o-m input:checked+span .mp{box-shadow:inset 0 -2px 0 var(--brass)}
+@media (max-width:560px){.o-m{gap:8px}.o-m .tx{padding:9px 9px 11px}.o-m b{font-size:17px}.o-m small,.o-m .nf{font-size:13px}}
+.o-m .none{grid-column:1/-1;color:var(--pmute);margin:0;padding:18px 20px;border-radius:4px;background:var(--paper2)}
+.tot{margin:14px 0 0;min-height:1.65em;color:var(--pmute)}
+.tot b{display:inline-block;font:400 22px/1 var(--serif);color:var(--ink)}
+.done .rem{color:var(--paper)}
 .o-d{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
 .o-d .o>span{flex-direction:column;align-items:center;justify-content:center;gap:0;padding:10px 4px;min-height:72px;text-align:center}
 .o-d b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15}
@@ -216,7 +232,7 @@ h1,h2{text-wrap:balance}
 @keyframes draw{to{stroke-dashoffset:0}}
 .done h3{font-family:var(--disp);font-size:clamp(34px,3.6vw,50px);margin-top:22px;line-height:1.05}
 .done p{color:#cbbfa9;margin-top:14px;max-width:32em}
-.done .acts{margin-top:28px}
+.done .acts{margin-top:28px;justify-content:flex-start}
 .bk .done .btn{background:var(--paper);color:var(--ink)}
 .done .lnk{text-decoration-color:rgba(239,232,218,.4)}
 .done :focus-visible{outline-color:var(--paper)}
@@ -402,6 +418,9 @@ html.js .ph.in{clip-path:inset(0 0 0 0)}
 .done .now .li{animation-delay:calc(.45s + var(--l,0)*90ms)}
 .done>p,.done>.acts{animation:rise .7s var(--air) .6s both}
 .done>.acts{animation-delay:.72s}
+.done>.acts.kal{animation:none}
+.done .kal .btn{animation:rise .7s var(--air) both;animation-delay:calc(.85s + var(--k,0)*110ms)}
+.done>.acts.kal+.acts{margin-top:18px;animation-delay:1.05s}
 /* Dialoge */
 @media (max-width:640px){.mine{margin:auto 0 0;width:100%;max-width:100%;max-height:88svh;border-radius:var(--sheet-r)}.mine-in{padding-bottom:calc(32px + env(safe-area-inset-bottom))}}
 .mq:not([hidden]){animation:rise .35s var(--air)}
@@ -441,9 +460,9 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
     { "id": "manikuere", "name": "Herren-Maniküre", "min": 30, "price": 35, "note": "Nägel, Nagelhaut, Handpflege. Für Hände, die viele Hände schütteln." }
   ],
   "masters": [
-    { "id": "albrecht", "name": "Herr Albrecht", "role": "Barbiermeister", "services": ["classic", "komplett", "rasur", "bart", "grau", "manikuere"], "note": "Spricht wenig und rasiert viel. Wer bei ihm unter dem heißen Tuch einschläft, ist in guten Händen." },
-    { "id": "konstantin", "name": "Konstantin", "role": "Barbier", "services": ["classic", "komplett", "rasur", "bart", "grau"], "note": "Zieht Scheitel wie mit dem Lineal. Fragen Sie ihn nach Pomade – aber nur, wenn Sie Zeit mitgebracht haben." },
-    { "id": "leonie", "name": "Leonie", "role": "Barbierin", "services": ["classic", "rasur", "bart", "manikuere"], "note": "Bart, Messer, Maniküre. Sieht in fünf Sekunden, was Ihrem Bart seit Wochen fehlt." }
+    { "id": "albrecht", "photo": "img/team-albrecht.webp", "name": "Herr Albrecht", "role": "Barbiermeister", "services": ["classic", "komplett", "rasur", "bart", "grau", "manikuere"], "note": "Spricht wenig und rasiert viel. Wer bei ihm unter dem heißen Tuch einschläft, ist in guten Händen." },
+    { "id": "konstantin", "photo": "img/team-konstantin.webp", "name": "Konstantin", "role": "Barbier", "services": ["classic", "komplett", "rasur", "bart", "grau"], "note": "Zieht Scheitel wie mit dem Lineal. Fragen Sie ihn nach Pomade – aber nur, wenn Sie Zeit mitgebracht haben." },
+    { "id": "leonie", "photo": "img/team-leonie.webp", "name": "Leonie", "role": "Barbierin", "services": ["classic", "rasur", "bart", "manikuere"], "note": "Bart, Messer, Maniküre. Sieht in fünf Sekunden, was Ihrem Bart seit Wochen fehlt." }
   ] }
 </script>
 </head>
@@ -530,7 +549,7 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
       <div>
         <noscript><p>Für die Online-Buchung benötigt Ihr Browser JavaScript. Rufen Sie uns gern an: 069 000 19 27.</p></noscript>
         <form id="bk" novalidate>
-          <fieldset class="step" id="st-1"><legend>Was dürfen wir für Sie tun?</legend><div class="opts o-s" id="o-s"></div></fieldset>
+          <fieldset class="step" id="st-1"><legend>Was dürfen wir für Sie tun?</legend><div class="opts o-s" id="o-s"></div><p class="tot" id="s-tot" aria-live="polite"></p></fieldset>
           <fieldset class="step" id="st-2" hidden><legend>Bei wem?</legend><div class="opts o-m" id="o-m"></div></fieldset>
           <fieldset class="step" id="st-3" hidden><legend>An welchem Tag?</legend><div class="opts o-d" id="o-d"></div></fieldset>
           <fieldset class="step" id="st-4" hidden><legend>Um wie viel Uhr?</legend><p class="info" id="t-info" aria-live="polite"></p><div class="opts o-t" id="o-t"></div></fieldset>
@@ -539,7 +558,7 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
             <div class="fs">
               <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
               <div class="f"><label for="f-phone">Telefon <span>für Rückfragen</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-              <div class="f full"><label for="f-email">E-Mail <span>freiwillig</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+              <div class="f full"><label for="f-email">E-Mail <span>freiwillig – dorthin senden wir Ihre Erinnerung</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
               <label class="ck full"><input type="checkbox" name="consent" id="f-consent"><span>Ich bin einverstanden, dass die Goldene Schere meine Angaben speichert, um den Termin zu verwalten. Ich kann das jederzeit widerrufen.</span></label>
             </div>
             <p class="err" id="err" role="alert"></p>
@@ -790,12 +809,29 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
   const form = $('#bk'), done = $('#done'), KEYS = ['service', 'master', 'date', 'time'];
   const st = { service: null, master: null, date: null, time: null };
   let ptr = false;
-  const opt = (name, val, inner, dis) => `<label class="o"><input type="radio" name="${name}" value="${val}"${st[name] === val ? ' checked' : ''}${dis ? ' disabled' : ''}><span>${inner}</span></label>`;
-  const rS = () => ($('#o-s').innerHTML = C.services.map((s) => opt('service', s.id, `<b>${esc(title(s))}</b><small>${dur(s.min)}</small><em>${B.price(s)}</em>`)).join(''));
-  const rM = () => ($('#o-m').innerHTML = B.mastersFor(st.service).map((m) => {
-    const n = B.nextFree(m.id, st.service);
-    return opt('master', m.id, `<b>${esc(m.name)}</b><small>${esc(m.role)}</small><small>${n ? 'frei ab ' + when(n.date) + ', ' + t9(n.time) + ' Uhr' : T.full}</small>`, !n);
-  }).join(''));
+  const ids = () => (st.service ? st.service.split('+') : []);
+  const opt = (name, val, inner, dis) => {
+    const multi = name === 'service', on = multi ? ids().includes(val) : st[name] === val;
+    return `<label class="o"><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${val}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}><span>${inner}</span></label>`;
+  };
+  const rS = () => { $('#o-s').innerHTML = C.services.map((s) => opt('service', s.id, `<b>${esc(title(s))}</b><small>${dur(s.min)}</small><em>${B.price(s)}</em>`)).join(''); rTot(); };
+  function rTot() {
+    const s = st.service && B.service(st.service), n = ids().length, t = $('#s-tot');
+    t.innerHTML = s ? `${n > 1 ? n + ' Leistungen · ' : ''}${dur(s.min)} · <b>${B.price(s)}</b>` : 'Gern auch mehrere Leistungen – wählen Sie einfach alles Gewünschte.';
+    const b = $('b', t);
+    // Feder zieht nach: Betrag wird von links freigelegt
+    if (b && M && rTot.seen) b.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 480, easing: 'cubic-bezier(.65,0,.35,1)' });
+    rTot.seen = true;
+  }
+  const face = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="400" height="400" loading="lazy" decoding="async">` : `<i aria-hidden="true">${esc(m.name.replace(/^(Herr|Frau) /, '')[0])}</i>`;
+  const rM = () => {
+    const ms = B.mastersFor(st.service);
+    $('#o-m').innerHTML = ms.length ? ms.map((m) => {
+      const n = B.nextFree(m.id, st.service);
+      return opt('master', m.id, `<span class="mp">${face(m)}</span><span class="tx"><b>${esc(m.name)}</b><small>${esc(m.role)}</small><small class="nf">${n ? 'Frei: ' + when(n.date) + ' ' + t9(n.time) : T.full}</small></span>`, !n);
+    }).join('') : '<p class="none">Diese Kombination bietet bei uns leider niemand in einem Termin an. Nehmen Sie bitte eine Leistung heraus – den Rest buchen Sie bequem als zweiten Termin.</p>';
+    $$('#o-m .o').forEach((c, i) => c.style.setProperty('--i', i));
+  };
   const rD = () => ($('#o-d').innerHTML = B.days().map((d, i) => {
     const n = d.open ? B.slots(st.master, st.service, d.date).length : 0;
     const lab = B.formatDate(d.date) + (!d.open ? ', geschlossen' : !n ? ', ausgebucht' : '');
@@ -808,12 +844,13 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
   }
   function summary() {
     const s = st.service && B.service(st.service), m = st.master && B.master(st.master);
-    const rows = [['Leistung', s && title(s)], ['Bei', m && m.name], ['Tag', st.date && B.formatDate(st.date)], ['Uhrzeit', st.time && `${t9(st.time)} – ${hm(toMin(st.time) + s.min)} Uhr`], ['Preis', s && B.price(s)]];
+    const rows = [['Leistung', s && title(s)], ['Bei', m && m.name], ['Tag', st.date && B.formatDate(st.date)], ['Uhrzeit', st.time && `${t9(st.time)} – ${hm(toMin(st.time) + s.min)} Uhr`], ['Dauer', s && dur(s.min)], ['Preis', s && B.price(s)]];
     const html = `<dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd${v ? '' : ' class="e"'}>${v ? esc(v) : '–'}</dd></div>`).join('')}</dl>`;
     $$('.sum').forEach((el) => (el.innerHTML = html));
   }
   function sync(k) {
     const fl = M ? $$('.step:not([hidden])').map((f) => [f, f.getBoundingClientRect().top]) : [];
+    if (k <= 1) rTot();
     if (k <= 1 && st.service) rM();
     if (k <= 2 && st.master) rD();
     if (k <= 3 && st.date) rT();
@@ -837,12 +874,18 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
   form.addEventListener('change', (e) => {
     const i = KEYS.indexOf(e.target.name);
     if (i < 0) return;
-    st[KEYS[i]] = e.target.value;
+    const keep = st.master;
+    st[KEYS[i]] = i ? e.target.value : $$('#o-s input:checked').map((c) => c.value).join('+') || null;
     KEYS.slice(i + 1).forEach((k) => (st[k] = null));
-    if (i === 0 && B.mastersFor(st.service).length === 1 && B.nextFree(B.mastersFor(st.service)[0].id, st.service)) st.master = B.mastersFor(st.service)[0].id;
+    if (i === 0 && st.service) {
+      const ms = B.mastersFor(st.service);
+      // gewählte Person bleibt, solange sie alles Gewählte anbietet
+      if (keep && ms.some((m) => m.id === keep)) st.master = keep;
+      else if (ms.length === 1 && B.nextFree(ms[0].id, st.service)) st.master = ms[0].id;
+    }
     $('#err').textContent = '';
     sync(i + 1);
-    if (ptr) nextStep();
+    if (ptr && i) nextStep(); // nach einer Leistung nicht weiterspringen – man soll noch etwas dazunehmen können
   });
   function prefill(svc, master, date, time) {
     resetDone();
@@ -862,7 +905,7 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
     const a = e.target.closest('[data-pick],[data-soon],[data-pref]');
     if (!a) return;
     e.preventDefault();
-    if (a.dataset.pick) prefill(a.dataset.pick);
+    if (a.dataset.pick) prefill([...new Set([...(form.hidden ? [] : ids()), a.dataset.pick])].join('+'), form.hidden ? null : st.master);
     else if (a.dataset.soon) prefill(...a.dataset.soon.split('|'));
     else prefill(B.master(a.dataset.pref).services[0], a.dataset.pref);
   });
@@ -898,14 +941,21 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
     done.className = 'done';
     done.innerHTML = `<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path pathLength="1" d="M28 3a25 25 0 1 1 0 50a25 25 0 1 1 0-50" /><path pathLength="1" d="M17 29l7.5 7.5L40 21" stroke-width="2"/></svg>
       <h3>Bis ${dayDiff(b.date) < 2 ? when(b.date) : B.formatDate(b.date)} um ${t9(b.time)} Uhr.</h3>
-      <p>${esc(title(s))} ${bei(m)}, ${B.formatDate(b.date)} um ${t9(b.time)} Uhr, ${B.price(s)}. ${T.done(b, m)}</p>
-      <div class="acts"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">In Kalender eintragen</a><button class="lnk" type="button" id="again">Noch einen Termin buchen</button></div>`;
+      <p>${esc(title(s))} ${bei(m)}, ${B.formatDate(b.date)} um ${t9(b.time)} Uhr, ${dur(s.min)}, ${B.price(s)}. ${T.done(b, m)}</p>
+      <p class="rem">${rem(b)}</p>
+      <div class="acts kal"><a class="btn" style="--k:0" download="termin.ics" href="${B.icsUrl(b)}">In Apple-/Outlook-Kalender</a><a class="btn" style="--k:1" target="_blank" rel="noopener" href="${B.googleUrl(b)}">In Google Kalender</a></div>
+      <div class="acts"><button class="lnk" type="button" id="again">Noch einen Termin buchen</button></div>`;
     const dh = $('h3', done);
     if (M) { split(dh); dh.classList.add('in', 'now'); setTimeout(() => unsplit(dh), 1900); }
     go($('#buchen'));
     done.focus({ preventScroll: true });
     refresh();
   });
+  function rem(b) {
+    const r = b.reminders || [], ch = [b.phone && 'SMS', b.email && 'E-Mail'].filter(Boolean).join(' und ');
+    if (!r.length || !ch) return 'Bis dahin ist es nicht mehr lang – wir sind bereit und freuen uns auf Sie.';
+    return `Wir erinnern Sie per ${ch} – ${r.length > 1 ? '2 Stunden und 1,5 Stunden' : '1,5 Stunden'} vorher.`;
+  }
   function resetDone() {
     if (form.hidden) { form.reset(); form.hidden = false; done.hidden = true; done.innerHTML = ''; }
   }

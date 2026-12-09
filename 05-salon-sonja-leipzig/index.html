@@ -189,6 +189,26 @@ html.js .hero-copy>*{animation:rise .9s var(--ease) both;animation-delay:calc(va
 .opt input:disabled+span{opacity:.45;cursor:not-allowed}
 .opt:active span{transform:scale(.985)}
 @media (hover:hover){.opt input:not(:checked):not(:disabled)+span:hover{background:#bd5f36}}
+.tot{margin:14px 0 0;min-height:1.6em;color:var(--on-choc-m);font-variant-numeric:tabular-nums}
+.tot b{display:inline-block;font-family:var(--serif);font-weight:400;font-size:1.4rem;color:var(--on-choc)}
+/* Friseurin als Fotokarte */
+#o-master{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#o-master .hint{grid-column:1/-1}
+.opt.who>span{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:0;overflow:hidden;height:100%}
+.who .ph{display:block;aspect-ratio:1;overflow:hidden;background:var(--olive)}
+.who .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--spring)}
+.who .mono{display:grid;place-items:center;width:100%;height:100%;font:400 clamp(2.4rem,7vw,4.4rem)/1 var(--serif);color:var(--gold);transition:transform .8s var(--spring)}
+.who input:checked+span .ph img,.who input:checked+span .mono{transform:scale(1.06)}
+.opt.who b,.opt.who small,.opt.who em{display:block;padding:0 14px;min-width:0;hyphens:auto;overflow-wrap:anywhere}
+.opt.who b{padding-top:12px;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.1}
+.opt.who small{font-size:.875rem;margin-top:3px}
+.opt.who em{font-style:normal;font-size:.875rem;font-weight:600;padding-top:8px;padding-bottom:14px;margin-top:auto}
+@media (max-width:560px){#o-master{gap:8px}.opt.who b,.opt.who small,.opt.who em{padding-left:9px;padding-right:9px}.opt.who b{font-size:1.1rem}.opt.who small,.opt.who em{font-size:.8125rem}}
+.fld .hint{font-size:.9rem}
+.done .rem{font-size:1.08rem;margin-top:14px}
+.done .acts.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:560px}
+.done .acts.cal .btn{white-space:nowrap}
+.done .acts.cal+.acts{margin-top:14px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .dow{text-align:center;font-size:.9rem;color:var(--on-choc-m);padding-bottom:4px}
 .day span{flex-direction:column;justify-content:center;gap:0;min-height:60px;padding:6px 2px;text-align:center}
@@ -468,6 +488,11 @@ html.js .done:not([hidden]) .sig{animation:sigPop .6s cubic-bezier(.34,1.56,.64,
 @keyframes sigPop{45%{transform:scale(1.12)}}
 html.js .done:not([hidden]) .sig circle{animation:draw .8s var(--ease) both}
 html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
+html.js .done:not([hidden]) .acts.cal .btn{animation:land .8s var(--spring) both;animation-delay:calc(.5s + var(--c,0) * .12s)}
+.done .acts.cal .btn+.btn{--c:1}
+@keyframes land{from{opacity:0;transform:translateY(18px) rotate(-2.5deg) scale(.96)}}
+.tot b.bump{animation:bump .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{40%{transform:scale(1.16)}}
 @media (max-width:900px){.voucher{--rot:0deg}}
 </style>
 <script id="salon-data" type="application/json">
@@ -483,9 +508,9 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
     { "id": "senioren", "name": "Seniorenschnitt ab 65", "min": 30, "price": 18, "note": "Für Damen und Herren ab 65, ohne Eile und gern mit einer Tasse Kaffee." }
   ],
   "masters": [
-    { "id": "sonja", "name": "Sonja", "role": "Friseurmeisterin, seit 1974", "services": ["damen", "welle", "legen", "farbe", "senioren"], "bio": "Hat den Salon 1974 eröffnet und steht noch immer jeden Tag am Stuhl. Eine Wasserwelle legt sie im Schlaf, und trotzdem schaut sie bei jeder Strähne genau hin." },
-    { "id": "kerstin", "name": "Kerstin", "role": "Friseurin, Sonjas Tochter", "services": ["damen", "welle", "legen", "farbe", "senioren", "herren"], "bio": "Ist zwischen den Hauben groß geworden und macht alles, was auf der Preisliste steht, vom Herrenschnitt bis zur Dauerwelle." },
-    { "id": "ronny", "name": "Ronny", "role": "Herrenfriseur", "services": ["herren", "senioren"], "bio": "Herrenschnitt und Seniorenschnitt, schnell und genau. Unterhaltung gibt es auf Wunsch dazu." }
+    { "id": "sonja", "photo": "img/team-sonja.webp", "name": "Sonja", "role": "Friseurmeisterin, seit 1974", "services": ["damen", "welle", "legen", "farbe", "senioren"], "bio": "Hat den Salon 1974 eröffnet und steht noch immer jeden Tag am Stuhl. Eine Wasserwelle legt sie im Schlaf, und trotzdem schaut sie bei jeder Strähne genau hin." },
+    { "id": "kerstin", "photo": "img/team-kerstin.webp", "name": "Kerstin", "role": "Friseurin, Sonjas Tochter", "services": ["damen", "welle", "legen", "farbe", "senioren", "herren"], "bio": "Ist zwischen den Hauben groß geworden und macht alles, was auf der Preisliste steht, vom Herrenschnitt bis zur Dauerwelle." },
+    { "id": "ronny", "photo": "img/team-ronny.webp", "name": "Ronny", "role": "Herrenfriseur", "services": ["herren", "senioren"], "bio": "Herrenschnitt und Seniorenschnitt, schnell und genau. Unterhaltung gibt es auf Wunsch dazu." }
   ] }
 </script>
 </head>
@@ -554,7 +579,7 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
     <noscript><p>Die Online-Buchung braucht JavaScript. Rufen Sie uns gern an: 0341 000 19 74.</p></noscript>
     <form class="bk" id="bk" novalidate>
       <div class="steps">
-        <fieldset class="step" id="st-service"><legend>Was dürfen wir für Sie tun?</legend><div class="opts" id="o-service"></div></fieldset>
+        <fieldset class="step" id="st-service"><legend>Was dürfen wir für Sie tun?</legend><div class="opts" id="o-service"></div><p class="tot" id="svcTot" aria-live="polite"></p></fieldset>
         <fieldset class="step" id="st-master"><legend>Bei wem?</legend><div class="opts" id="o-master"></div></fieldset>
         <fieldset class="step" id="st-day"><legend>An welchem Tag?</legend><div class="opts" id="o-day"></div></fieldset>
         <fieldset class="step" id="st-time"><legend>Um wie viel Uhr?</legend><div class="opts" id="o-time"></div><p class="vh" id="live" aria-live="polite"></p></fieldset>
@@ -562,7 +587,7 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
           <div class="fields">
             <label class="fld"><span>Name</span><input id="f-name" name="name" autocomplete="name" maxlength="80"></label>
             <label class="fld"><span>Telefon</span><input id="f-phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></label>
-            <label class="fld wide"><span>E-Mail <em>(freiwillig)</em></span><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"></label>
+            <label class="fld wide"><span>E-Mail <em>(freiwillig)</em></span><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="f-email-h"><em class="hint" id="f-email-h">Dorthin schicken wir Ihnen die Erinnerung.</em></label>
             <label class="check"><input id="f-consent" type="checkbox" name="consent"><span>Ich bin einverstanden, dass Salon Sonja meine Angaben speichert, um den Termin zu verwalten. In dieser Demo bleibt alles in Ihrem Browser.</span></label>
           </div>
         </fieldset>
@@ -574,6 +599,7 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
           <div><dt>Bei</dt><dd id="s-master">–</dd></div>
           <div><dt>Tag</dt><dd id="s-date">–</dd></div>
           <div><dt>Uhrzeit</dt><dd id="s-time">–</dd></div>
+          <div><dt>Dauer</dt><dd id="s-dur">–</dd></div>
           <div><dt>Preis</dt><dd id="s-price">–</dd></div>
         </dl>
         <p class="err" id="err" role="alert"></p>
@@ -583,7 +609,9 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
         <svg class="sig" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle pathLength="1" cx="32" cy="32" r="29"/><path pathLength="1" d="M20 33l8 8 17-18"/></svg>
         <h3 id="done-h">Wir freuen uns auf Sie.</h3>
         <p id="done-t"></p>
-        <div class="acts"><a class="btn light" id="ics" href="#" download="termin.ics">In Kalender eintragen</a><button class="btn quiet" type="button" id="again">Noch einen Termin buchen</button></div>
+        <p class="rem" id="done-r"></p>
+        <div class="acts cal"><a class="btn light" id="ics" href="#" download="termin.ics">In Apple-/Outlook-Kalender</a><a class="btn light" id="gcal" href="#" target="_blank" rel="noopener">In Google Kalender</a></div>
+        <div class="acts"><button class="btn quiet" type="button" id="again">Noch einen Termin buchen</button></div>
       </div>
     </form>
   </div>
@@ -695,6 +723,8 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
     full: 'An diesem Tag ist leider alles belegt. Bitte wählen Sie einen anderen Tag.',
     miss: ['Bitte wählen Sie zuerst eine Leistung.', 'Bitte wählen Sie noch, wer Sie frisiert.', 'Bitte wählen Sie noch einen Tag.', 'Bitte wählen Sie noch eine Uhrzeit.'],
     busy: 'Wird gebucht', submit: 'Termin verbindlich buchen',
+    noCombo: 'Diese Kombination bietet bei uns leider niemand allein an. Bitte nehmen Sie eine Leistung heraus – den Rest buchen Sie einfach als zweiten Termin.',
+    rem: (b) => { const r = b.reminders || [], ch = [b.phone && 'SMS', b.email && 'E-Mail'].filter(Boolean).join(' und '); return r.length > 1 ? `Wir erinnern Sie per ${ch} – 2 Stunden und 1,5 Stunden vorher.` : r.length ? `Wir erinnern Sie per ${ch} – 1,5 Stunden vorher.` : 'Es ist ja gleich so weit – wir freuen uns auf Sie.'; },
     doneH: () => 'Wir freuen uns auf Sie.',
     doneT: (m, d, t, s, min, p) => `${m} erwartet Sie am ${d} um ${t} Uhr: ${s}, etwa ${min} Minuten, ${p}. Sie finden den Termin jederzeit oben unter „Mein Termin“.`,
     mineEmpty: '<p>Von diesem Gerät aus ist noch kein Termin gebucht.</p><p class="muted" style="margin-top:8px">Termine, die Sie hier online buchen, finden Sie später an dieser Stelle. Telefonisch vereinbarte Termine erscheinen hier nicht.</p><p style="margin-top:20px"><a class="btn" href="#buchen" data-close>Termin buchen</a></p>',
@@ -786,7 +816,10 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
   const set = (id, v) => ($('#' + id).textContent = v);
   const radio = (name, value, inner, cls, dis = false, label = '') =>
     `<label class="opt ${cls || ''}"><input class="vh" type="radio" name="${name}" value="${value}"${dis ? ' disabled' : ''}${label ? ` aria-label="${esc(label)}"` : ''}><span>${inner}</span></label>`;
-  oS.innerHTML = C.services.map((s) => radio('service', s.id, `<b>${esc(s.name)}</b><i>${s.min} Min. · ${B.price(s)}</i>`)).join('');
+  oS.innerHTML = C.services.map((s) => radio('service', s.id, `<b>${esc(s.name)}</b><i>${s.min} Min. · ${B.price(s)}</i>`).replace('type="radio"', 'type="checkbox"')).join('');
+  const picked = () => $$('input:checked', oS).map((i) => i.value).join('+');
+  const photo = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="800" height="800" loading="lazy" decoding="async">` : `<i class="mono" aria-hidden="true">${esc(m.name[0])}</i>`;
+  let lastTot = '';
 
   const enter = (el) => {
     if (RM) return;
@@ -805,6 +838,12 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
     set('s-date', st.date ? B.formatDate(st.date, { weekday: 'short', day: 'numeric', month: 'short' }) : '–');
     set('s-time', st.time ? st.time + ' Uhr' : '–');
     set('s-price', s ? B.price(s) : '–');
+    set('s-dur', s ? 'etwa ' + s.min + ' Min.' : '–');
+    // Live-Summe unter den Leistungen; neue Zahl federt kurz
+    const n = st.service ? st.service.split('+').length : 0, tot = $('#svcTot');
+    tot.innerHTML = s ? `${n > 1 ? n + ' Leistungen · ' : ''}etwa ${s.min} Min. ·&nbsp;<b>${B.price(s)}</b>` : '';
+    if (!RM && s && tot.textContent !== lastTot && lastTot) $('b', tot).classList.add('bump');
+    lastTot = tot.textContent;
   }
   function resetSteps() {
     st = {};
@@ -812,18 +851,19 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
     sum();
   }
   function pickService(id, user) {
+    if (!id) return resetSteps(); // nichts mehr gewählt: zurück auf Anfang
+    const keep = st.master; // gewählte Person bleibt, solange sie alles Gewählte anbietet
     st = { service: id };
     unlock(stM);
-    const ms = B.mastersFor(id), pm = pref && ms.find((m) => m.id === pref);
-    oM.innerHTML = (pref && !pm ? `<p class="hint">${esc(T.prefNo(B.master(pref).name, B.service(id).name))}</p>` : '') +
-      ms.map((m) => {
+    const ms = B.mastersFor(id), pm = (pref && ms.find((m) => m.id === pref)) || (keep && ms.find((m) => m.id === keep));
+    oM.innerHTML = (pref && !ms.some((m) => m.id === pref) ? `<p class="hint">${esc(T.prefNo(B.master(pref).name, B.service(id).name))}</p>` : '') +
+      (ms.length ? ms.map((m) => {
         const nf = B.nextFree(m.id, id);
-        return radio('master', m.id, `<b>${esc(m.name)}<small>${esc(m.role)}</small></b><i>${nf ? `frei ab ${rel(nf.date)}, ${nf.time}` : T.soonEmpty}</i>`, '', !nf);
-      }).join('');
+        return radio('master', m.id, `<i class="ph">${photo(m)}</i><b>${esc(m.name)}</b><small>${esc(m.role)}</small><em>${nf ? `Frei: ${rel(nf.date)} ${nf.time}` : T.soonEmpty}</em>`, 'who', !nf);
+      }).join('') : `<p class="hint">${T.noCombo}</p>`);
     lock(stD, T.lockD); lock(stT, T.lockT);
     sum(); enter(oM);
-    if (pm && B.nextFree(pm.id, id)) { oM.querySelector(`[value="${pm.id}"]`).checked = true; pickMaster(pm.id, user); }
-    else if (user) next(stM);
+    if (pm && B.nextFree(pm.id, id)) { oM.querySelector(`[value="${pm.id}"]`).checked = true; pickMaster(pm.id, false); }
   }
   function pickMaster(id, user) {
     st = { service: st.service, master: id };
@@ -856,7 +896,7 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
   form.addEventListener('change', (e) => {
     const t = e.target;
     err.textContent = '';
-    if (t.name === 'service') pickService(t.value, true);
+    if (t.name === 'service') pickService(picked(), true);
     else if (t.name === 'master') { pref = null; pickMaster(t.value, true); }
     else if (t.name === 'day') pickDay(t.value, true);
     else if (t.name === 'time') { st.time = t.value; sum(); next($('#st-you')); }
@@ -888,6 +928,8 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
     $('#done-h').textContent = T.doneH(b.name.split(' ')[0]);
     $('#done-t').textContent = T.doneT(m.name, B.formatDate(b.date), b.time, s.name, s.min, B.price(s));
     $('#ics').href = B.icsUrl(b);
+    $('#gcal').href = B.googleUrl(b);
+    $('#done-r').textContent = T.rem(b);
     steps.hidden = true; sumBox.hidden = true; done.hidden = false;
     form.classList.add('booked');
     done.focus({ preventScroll: true });
@@ -906,7 +948,7 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
   function preselect(sv, ms, date, time) {
     if (form.classList.contains('booked')) again();
     pref = ms;
-    check(oS, sv); pickService(sv, false);
+    $$('input', oS).forEach((i) => (i.checked = i.value === sv)); pickService(sv, false);
     if (check(oD, date)) {
       pickDay(date, false);
       if (check(oT, time)) { st.time = time; sum(); }
@@ -922,7 +964,7 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
     if (a.dataset.pre) { const [sv, ms, d, t] = a.dataset.pre.split('|'); preselect(sv, ms, d, t); return; }
     if (form.classList.contains('booked')) again();
     if (a.dataset.master) { pref = a.dataset.master; if (st.service) pickService(st.service, false); else resetSteps(); }
-    if (a.dataset.book) { check(oS, a.dataset.book); pickService(a.dataset.book, false); }
+    if (a.dataset.book) { check(oS, a.dataset.book); pickService(picked(), false); } // Preisliste legt zur Auswahl dazu
     scrollTo($('#buchen'));
     const open = [oS, oM, oD, oT].find((o) => o.querySelector('input') && !o.querySelector('input:checked'));
     const f = open && open.querySelector('input:not(:disabled)');
@@ -938,7 +980,7 @@ html.js .done:not([hidden]) .sig path{animation:draw .45s var(--ease) .6s both}
     const list = B.mine();
     mineBody.innerHTML = list.length ? `<ul class="mine-list">${list.map((b) => {
       const s = B.service(b.service), m = B.master(b.master);
-      return `<li data-id="${esc(b.id)}"><p class="when">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="muted">${esc(s ? s.name : '')} bei ${esc(m ? m.name : '')}</p>
+      return `<li data-id="${esc(b.id)}"><p class="when">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="muted">${esc(s ? s.name : '')} bei ${esc(m ? m.name : '')}${s ? ` · etwa ${s.min} Min. · ${B.price(s)}` : ''}</p>
         <div class="acts"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">In Kalender</a><button class="btn quiet" type="button" data-ask>Absagen</button></div>
         <div class="ask" hidden><p>${T.ask}</p><div class="acts"><button class="btn" type="button" data-yes>${T.yes}</button><button class="btn quiet" type="button" data-no>${T.no}</button></div></div></li>`;
     }).join('')}</ul>` : T.mineEmpty;

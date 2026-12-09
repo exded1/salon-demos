@@ -223,6 +223,7 @@ input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0
 @media(hover:hover){.q:hover{transform:rotate(0) translateY(-8px)}.q:hover .face{transform:rotate(-6deg) translateY(-3px)}}
 .q-top{position:relative;display:grid;place-items:center;padding:24px 0 0;background:radial-gradient(rgba(255,255,255,.4) 2.5px,transparent 3px) 0 0/20px 20px,var(--c);border-bottom:var(--bw) solid var(--ink)}
 .face{width:170px;height:170px;transition:transform .45s var(--bounce)}
+img.face{width:190px;height:190px;object-fit:cover;border-radius:50% 50% 0 0;border:var(--bw) solid var(--ink);border-bottom:0;margin-bottom:-1px}
 .q-no{position:absolute;top:14px;left:14px;font:700 1.2rem/1 var(--fd);background:var(--paper);border:var(--bw) solid var(--ink);border-radius:12px;padding:6px 10px}
 .q-b{display:flex;flex-direction:column;gap:14px;flex:1;padding:22px 24px 26px}
 .q h3{font-size:2.4rem}
@@ -270,9 +271,21 @@ input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0
 .opt b{font:600 1.15rem/1.2 var(--fd)}
 .opt small{font-weight:700;font-size:.86rem;color:var(--ink2);line-height:1.3}
 .opt em{font-style:normal;font-weight:800;margin-top:auto;padding-top:8px}
-.who>span{flex-direction:row;align-items:center;gap:12px}
-.who svg{width:56px;height:56px;flex:none}
-.who .t{display:flex;flex-direction:column}
+.tot{margin:12px 0 0;min-height:1.6em;font-weight:800}
+.tot b{display:inline-block;font:600 1.15rem var(--fd)}
+.tot b.bump{animation:bump .4s var(--bounce)}
+@keyframes bump{40%{transform:scale(1.18)}}
+#oMst{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.who .t{padding:8px 9px 10px}.who b{font-size:1rem}.who small,.who .nf{font-size:.82rem}}
+.who>span{padding:0;overflow:hidden;gap:0}
+.who .ph{position:relative;aspect-ratio:1;overflow:hidden;background:var(--c,var(--sky));border-bottom:2.5px solid var(--ink)}
+.who .ph img,.who .ph svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--out)}
+.who input:checked+span .ph img,.who input:checked+span .ph svg{transform:scale(1.06)}
+.who .t{display:flex;flex-direction:column;padding:10px 14px 14px}
+.who .nf{font-size:.86rem;font-weight:700;line-height:1.25;color:var(--ink2);margin-top:6px}
+.who small{hyphens:auto;overflow-wrap:anywhere}
+.done .rem{margin:4px auto 14px;max-width:34ch;font-weight:700}
+.done .cal-row{margin-bottom:6px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:580px}
 .cal .opt>span{align-items:center;justify-content:center;gap:0;min-height:64px;padding:6px 0;border-radius:16px}
 .cal small{font-size:.75rem;font-weight:800;text-transform:uppercase;color:inherit}
@@ -537,7 +550,7 @@ input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0
   </div>
   <div>
    <form id="bk" novalidate>
-    <fieldset class="step"><legend><b>1</b>Was dürfen wir schneiden?</legend><div class="body opts" id="oSvc"></div></fieldset>
+    <fieldset class="step"><legend><b>1</b>Was dürfen wir schneiden? <small>Gern mehreres</small></legend><div class="body opts" id="oSvc"></div><p class="tot" id="svcTot" aria-live="polite"></p></fieldset>
     <fieldset class="step"><legend><b>2</b>Wer soll schneiden?</legend><div class="body opts" id="oMst"></div></fieldset>
     <fieldset class="step"><legend><b>3</b>Welcher Tag? <small id="mon"></small></legend><div class="body cal" id="oDay"></div></fieldset>
     <fieldset class="step"><legend><b>4</b>Welche Uhrzeit?</legend><div class="body" id="oTime"></div><p class="sr" id="tLive" aria-live="polite"></p></fieldset>
@@ -560,7 +573,9 @@ input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0
     <h3>Juhu, <span id="dName"></span>! Wir freuen uns.</h3>
     <dl id="dSum"></dl>
     <p>Bring gern die Mutig-Karte mit. Und falls was dazwischenkommt: kurz anrufen unter <a data-tel href="#"></a>.</p>
-    <div class="row"><a class="btn sun" id="dIcs" href="#" download="termin.ics"><span>In Kalender eintragen</span></a><button class="btn alt" type="button" id="dAgain"><span>Noch einen Termin buchen</span></button></div>
+    <p class="rem" id="dRem"></p>
+    <div class="row cal-row"><a class="btn sun" id="dIcs" href="#" download="termin.ics"><span>In Apple-/Outlook-Kalender</span></a><a class="btn sun" id="dG" href="#" target="_blank" rel="noopener"><span>In Google Kalender</span></a></div>
+    <div class="row"><button class="btn alt" type="button" id="dAgain"><span>Noch einen Termin buchen</span></button></div>
    </div>
    <noscript><p>Für die Online-Buchung bitte JavaScript aktivieren – oder einfach anrufen: 0221 000 30 13.</p></noscript>
   </div>
@@ -608,9 +623,9 @@ input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0
     { "id": "familie", "name": "Familienpaket", "sub": "2 Kinder + 1 Erwachsener", "min": 90, "price": 55, "for": "alle", "note": "Alle in einem Rutsch. Spart einen Termin und ein paar Euro." }
   ],
   "masters": [
-    { "id": "ayse", "name": "Ayşe", "role": "Friseurmeisterin & Inhaberin", "services": ["mini", "kids", "erster", "herren", "damen", "familie", "zoepfe"] },
-    { "id": "tim", "name": "Tim", "role": "Friseur & Kinderprofi", "services": ["mini", "kids", "erster", "herren", "familie"] },
-    { "id": "hanna", "name": "Hanna", "role": "Friseurin", "services": ["mini", "kids", "damen", "zoepfe", "familie"] }
+    { "id": "ayse", "photo": "img/team-ayse.webp", "name": "Ayşe", "role": "Friseurmeisterin & Inhaberin", "services": ["mini", "kids", "erster", "herren", "damen", "familie", "zoepfe"] },
+    { "id": "tim", "photo": "img/team-tim.webp", "name": "Tim", "role": "Friseur & Kinderprofi", "services": ["mini", "kids", "erster", "herren", "familie"] },
+    { "id": "hanna", "photo": "img/team-hanna.webp", "name": "Hanna", "role": "Friseurin", "services": ["mini", "kids", "damen", "zoepfe", "familie"] }
   ] }
 </script>
 <script src="booking.js"></script>
@@ -676,6 +691,8 @@ function avatar(id, cls = '') {
   return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true">${inner}</svg>`;
 }
 
+const photo = (m, cls = '') => m.photo ? `<img class="${cls}" src="${m.photo}" alt="" width="400" height="400" loading="lazy" decoding="async">` : avatar(m.id, cls);
+
 /* Preisliste mit Kids/Große-Schalter */
 const TC = ['var(--sky)', 'var(--mint)', 'var(--tomato)'];
 $('#tags').innerHTML = C.services.map((s, i) => `<li class="tag" data-for="${s.for || 'alle'}" style="--c:${TC[i % 3]}"><div class="tag-b"><h3>${esc(s.name)}</h3>${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : ''}<p class="tn">${esc(s.note || '')}</p><p class="meta"><span>${s.min} Min.</span><b>${B.price(s)}</b></p><a class="btn sm" href="#termin" data-svc="${s.id}"><span>Buchen<span class="sr">: ${esc(s.name)}</span></span></a></div></li>`).join('');
@@ -702,7 +719,7 @@ const QC = ['var(--tomato)', 'var(--sun)', 'var(--mint)'];
 const rel = (date) => { const d = B.days(); return date === d[0].date ? 'heute' : date === d[1].date ? 'morgen' : B.formatDate(date, { weekday: 'short', day: 'numeric', month: 'numeric' }); };
 $('#qcards').innerHTML = C.masters.map((m, i) => {
   const nf = B.nextFree(m.id, m.services.includes('mini') ? 'mini' : m.services[0]);
-  return `<li class="q" style="--c:${QC[i % 3]}"><div class="q-top"><span class="q-no">A${i + 1}</span>${avatar(m.id, 'face')}</div><div class="q-b"><h3>${esc(m.name)}</h3><p class="role">${esc(m.role)}</p><dl><div><dt>Leistungen</dt><dd>${m.services.length} von ${C.services.length}</dd></div><div><dt>Nächste Lücke</dt><dd>${nf ? rel(nf.date) + ', ' + nf.time + ' Uhr' : 'gerade voll'}</dd></div></dl><p class="chips">${m.services.map((id) => B.service(id)).filter(Boolean).map((s) => `<span>${esc(s.name)}</span>`).join('')}</p><a class="btn sm sun" href="#termin" data-master="${m.id}"><span>Termin bei ${esc(m.name)}</span></a></div></li>`;
+  return `<li class="q" style="--c:${QC[i % 3]}"><div class="q-top"><span class="q-no">A${i + 1}</span>${photo(m, 'face')}</div><div class="q-b"><h3>${esc(m.name)}</h3><p class="role">${esc(m.role)}</p><dl><div><dt>Leistungen</dt><dd>${m.services.length} von ${C.services.length}</dd></div><div><dt>Nächste Lücke</dt><dd>${nf ? rel(nf.date) + ', ' + nf.time + ' Uhr' : 'gerade voll'}</dd></div></dl><p class="chips">${m.services.map((id) => B.service(id)).filter(Boolean).map((s) => `<span>${esc(s.name)}</span>`).join('')}</p><a class="btn sm sun" href="#termin" data-master="${m.id}"><span>Termin bei ${esc(m.name)}</span></a></div></li>`;
 }).join('');
 
 /* Urkunde live */
@@ -774,8 +791,8 @@ $$('.q').forEach((q, i) => { q.style.setProperty('--d', i * 80 + 'ms'); io2.obse
 const f = $('#bk'), steps = $$('.step', f), err = $('#bkErr'), goBtn = $('#bkGo'), done = $('#done');
 const S = { svc: null, mst: null, day: null, time: null, pref: null };
 const stagger = (sel) => $$(sel).forEach((o, i) => o.style.setProperty('--i', i));
-const opt = (name, val, html, dis, cls = '') => `<label class="opt ${cls}"><input type="radio" name="${name}" value="${val}"${dis ? ' disabled' : ''}><span>${html}</span></label>`;
-$('#oSvc').innerHTML = C.services.map((s) => opt('svc', s.id, `<b>${esc(s.name)}</b>${s.sub ? `<small>${esc(s.sub)}</small>` : ''}<em>${s.min} Min. · ${B.price(s)}</em>`)).join('');
+const opt = (name, val, html, dis, cls = '', type = 'radio') => `<label class="opt ${cls}"><input type="${type}" name="${name}" value="${val}"${dis ? ' disabled' : ''}><span>${html}</span></label>`;
+$('#oSvc').innerHTML = C.services.map((s) => opt('svc', s.id, `<b>${esc(s.name)}</b>${s.sub ? `<small>${esc(s.sub)}</small>` : ''}<em>${s.min} Min. · ${B.price(s)}</em>`, false, '', 'checkbox')).join('');
 
 function unlock(k) { steps.forEach((s, i) => { s.disabled = i >= k; s.classList.toggle('lock', i >= k); }); note(); }
 function nudge(i) {
@@ -783,7 +800,18 @@ function nudge(i) {
   if (r.top > innerHeight * 0.62) scrollBy({ top: r.top - 110, behavior: reduce ? 'auto' : 'smooth' });
 }
 function renderMst() {
-  $('#oMst').innerHTML = B.mastersFor(S.svc).map((m) => opt('mst', m.id, `${avatar(m.id)}<span class="t"><b>${esc(m.name)}</b><small>${esc(m.role)}</small></span>`, false, 'who')).join('');
+  const ms = B.mastersFor(S.svc);
+  $('#oMst').innerHTML = ms.length ? ms.map((m) => {
+    const nf = B.nextFree(m.id, S.svc);
+    return opt('mst', m.id, `<span class="ph" style="--c:${QC[C.masters.indexOf(m) % 3]}">${photo(m)}</span><span class="t"><b>${esc(m.name)}</b><small>${esc(m.role)}</small><span class="nf">${nf ? 'Frei: ' + rel(nf.date) + ' ' + nf.time : 'Gerade voll'}</span></span>`, false, 'who');
+  }).join('') : '<p class="empty">Diese Kombi macht bei uns keiner allein. Nimm eine Leistung raus – den Rest buchst du einfach als zweiten Termin.</p>';
+  stagger('#oMst .opt');
+}
+function renderTot() {
+  const s = S.svc && B.service(S.svc), n = S.svc ? S.svc.split('+').length : 0, t = $('#svcTot');
+  t.innerHTML = s ? `${n > 1 ? n + ' Leistungen · ' : ''}${s.min} Min. ·&nbsp;<b>${B.price(s)}</b>` : '';
+  const b = t.querySelector('b');
+  if (b && !reduce) b.classList.add('bump');
 }
 function renderDays() {
   const days = B.days(), lead = (days[0].day.getDay() + 6) % 7;
@@ -811,14 +839,17 @@ function note() {
 }
 // Auswahl setzen; spätere Schritte werden dabei zurückgesetzt
 function set(name, val, quiet) {
-  const r = f.querySelector(`input[name="${name}"][value="${val}"]`);
-  if (r) r.checked = true;
+  const ids = name === 'svc' ? val.split('+').filter(Boolean) : [val];
+  if (name === 'svc') $$('input[name=svc]', f).forEach((c) => (c.checked = ids.includes(c.value)));
+  else { const r = f.querySelector(`input[name="${name}"][value="${val}"]`); if (r) r.checked = true; }
   err.textContent = '';
   if (name === 'svc') {
-    S.svc = val; S.mst = S.day = S.time = null;
+    const keep = S.mst || S.pref; // gewählte Person bleibt, solange sie alles Gewählte anbietet
+    S.svc = val || null; S.mst = S.day = S.time = null;
+    renderTot();
+    if (!S.svc) { $('#oMst').innerHTML = ''; unlock(1); note(); return; }
     renderMst(); unlock(2);
-    if (S.pref && B.master(S.pref).services.includes(val)) return set('mst', S.pref, quiet);
-    if (!quiet) nudge(1);
+    if (keep && B.mastersFor(S.svc).some((m) => m.id === keep)) return set('mst', keep, true);
   } else if (name === 'mst') {
     S.mst = val; S.day = S.time = null;
     renderDays(); unlock(3);
@@ -835,6 +866,7 @@ function set(name, val, quiet) {
 }
 f.addEventListener('change', (e) => {
   const t = e.target;
+  if (t.name === 'svc') return set('svc', $$('input[name=svc]:checked', f).map((c) => c.value).join('+'));
   if (t.type !== 'radio') return;
   if (t.name === 'mst') S.pref = null; // manuelle Wahl ersetzt den Wunsch aus der Team-Karte
   set(t.name, t.value);
@@ -859,6 +891,9 @@ f.addEventListener('submit', async (e) => {
   $('#dName').textContent = b.name.split(' ')[0];
   $('#dSum').innerHTML = [['Was', s.name], ['Bei', m.name], ['Wann', B.formatDate(b.date) + ', ' + b.time + ' Uhr'], ['Dauer', s.min + ' Min.'], ['Preis', B.price(s)]].map(([a, v]) => `<dt>${a}</dt><dd>${esc(v)}</dd>`).join('');
   $('#dIcs').href = B.icsUrl(b);
+  $('#dG').href = B.googleUrl(b);
+  const rm = b.reminders || [], ch = [b.phone && 'SMS', b.email && 'E-Mail'].filter(Boolean).join(' und ');
+  $('#dRem').textContent = rm.length === 2 ? `Wir erinnern dich per ${ch} – 2 Stunden und 1,5 Stunden vorher.` : rm.length ? `Wir erinnern dich per ${ch} 1,5 Stunden vorher.` : 'Das ist ja gleich – wir sehen uns!';
   f.hidden = true; done.hidden = false;
   done.focus({ preventScroll: true });
   done.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
@@ -866,8 +901,9 @@ f.addEventListener('submit', async (e) => {
 });
 // Neuer Termin: Auswahl zurück, Kontaktdaten bleiben (Geschwister!)
 function reset(focus) {
-  $$('input[type=radio]', f).forEach((r) => (r.checked = false));
+  $$('input[type=radio], input[name=svc]', f).forEach((r) => (r.checked = false));
   S.svc = S.mst = S.day = S.time = null;
+  renderTot();
   $('#oMst').innerHTML = $('#oDay').innerHTML = $('#oTime').innerHTML = '';
   err.textContent = '';
   unlock(1); f.hidden = false; done.hidden = true;
@@ -884,7 +920,7 @@ document.addEventListener('click', (e) => {
     S.pref = a.dataset.master;
     if (S.svc && B.master(S.pref).services.includes(S.svc)) set('mst', S.pref, true);
   }
-  if (a.dataset.svc) set('svc', a.dataset.svc, true);
+  if (a.dataset.svc) set('svc', [...new Set([...(S.svc ? S.svc.split('+') : []), a.dataset.svc])].join('+'), true);
   const target = steps[S.mst ? 2 : S.svc ? 1 : 0];
   target.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
   const first = target.querySelector('input:not(:disabled)');

@@ -219,6 +219,35 @@ p { margin: 0 0 1em; }
 .time[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
 @media (hover: hover) and (pointer: fine) { .opt:hover { border-color: rgba(31, 58, 48, .5); } }
 .opt:disabled { opacity: .5; cursor: not-allowed; }
+/* Mehrfachwahl: Kästchen rechts, Haken federt rein */
+.opt.chk { padding-right: 54px; }
+.opt.chk input { position: absolute; opacity: 0; pointer-events: none; }
+.opt.chk::after { top: calc(50% - 11px); right: 16px; width: 22px; height: 22px; border-radius: 7px; background: #fff; border: 1.5px solid rgba(27, 33, 30, .32); transform: none; transition: background-color 200ms ease, border-color 200ms ease; }
+.opt.chk::before { content: ''; position: absolute; z-index: 1; right: 24px; top: calc(50% - 7px); width: 6px; height: 11px; border: solid var(--on-green); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0); transition: transform 280ms cubic-bezier(.34, 1.4, .64, 1); }
+.opt.chk:has(input:checked) { border-color: var(--green); }
+.opt.chk:has(input:checked)::after { background: var(--green); border-color: var(--green); }
+.opt.chk:has(input:checked)::before { transform: rotate(45deg) scale(1); }
+.opt.chk:has(input:focus-visible) { outline: 2px solid var(--amber); outline-offset: 2px; }
+.svc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin-top: 22px; }
+.tot { margin: 0; font-weight: 700; color: var(--ink-2); }
+.tot b { display: inline-block; font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+/* Meister als Fotokarten */
+.opts.pick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.opt.who { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-height: 0; padding: 0 0 14px; overflow: hidden; animation: stepIn 460ms var(--ease) both; animation-delay: calc(120ms + var(--i) * 70ms); }
+.opt.who::after { z-index: 1; top: 10px; right: 10px; width: 10px; height: 10px; box-shadow: 0 0 0 2px #fff; }
+.who .pic { display: block; aspect-ratio: 1; overflow: hidden; margin-bottom: 10px; background: var(--green); }
+.who .pic img, .who .mono { display: grid; place-items: center; width: 100%; height: 100%; object-fit: cover; transition: transform 520ms var(--ease); }
+.who .mono { font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); color: var(--on-green); }
+.who[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
+.who[aria-pressed="true"] .pic { background: var(--amber); }
+.who[aria-pressed="true"] .om, .who[aria-pressed="true"] .os { color: var(--on-green-2); }
+.who[aria-pressed="true"] .pic img, .who[aria-pressed="true"] .mono { transform: scale(1.06); }
+.who .on, .who .om, .who .os { padding-inline: 14px; overflow-wrap: break-word; hyphens: auto; }
+.who .om { white-space: normal; font-size: .9rem; line-height: 1.3; }
+.who .os { font-size: .85rem; line-height: 1.3; margin-top: 4px; }
+@media (max-width: 560px) { .who .on, .who .om, .who .os { padding-inline: 9px; } .who .on { font-size: 1rem; } .who .om { font-size: .84rem; } .who .os { font-size: .82rem; } }
+.field .hint { display: block; margin-top: 6px; font-size: .9rem; color: var(--muted); }
 .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin: 20px -2px 0; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .day { flex: 0 0 auto; width: 66px; min-height: 80px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--pale); border: 1.5px solid transparent; border-radius: 12px; cursor: pointer; transition: transform 160ms var(--ease), background-color 200ms ease, color 200ms ease; }
 .day:active { transform: scale(.96); }
@@ -258,6 +287,11 @@ p { margin: 0 0 1em; }
 @keyframes up { from { transform: translateY(105%); } }
 .done .what { font-size: 1.08rem; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.done .rem { margin: 14px 0 0; font-weight: 700; max-width: 40ch; line-height: 1.45; }
+.done > .muted:last-child { margin-top: 16px; }
+.acts.cal-acts { margin-top: 16px; }
+.acts.cal-acts .btn { flex: 1 1 240px; max-width: 320px; animation: calIn 560ms var(--ease) calc(1000ms + var(--k, 0) * 90ms) both; }
+@keyframes calIn { from { opacity: 0; transform: translateY(12px) scale(.97); } }
 @media (max-width: 860px) {
   .book-head { grid-template-columns: 1fr; }
   .panel { margin-inline: calc(var(--pad) * -1 + 8px); padding: 24px 18px; min-height: 0; }
@@ -640,11 +674,11 @@ html.js .mk.in .ln > span, html.js .in .mk .ln > span { transform: none; }
     { "id": "kinder", "name": "Kinderschnitt", "min": 30, "price": 16, "desc": "Bis zwölf Jahre, mit Kakao" }
   ],
   "masters": [
-    { "id": "jakob", "name": "Jakob", "role": "Barber & Inhaber", "services": ["herren", "maschine", "bart", "combo", "damen", "kinder"],
+    { "id": "jakob", "photo": "img/team-jakob.webp", "name": "Jakob", "role": "Barber & Inhaber", "services": ["herren", "maschine", "bart", "combo", "damen", "kinder"],
       "bio": "Hat den Laden aufgemacht und legt meistens die erste Platte des Tages auf. Klassische Herrenschnitte, Bärte und kurze Schnitte für Frauen." },
-    { "id": "fiete", "name": "Fiete", "role": "Barber", "services": ["herren", "maschine", "bart", "combo", "kinder"],
+    { "id": "fiete", "photo": "img/team-fiete.webp", "name": "Fiete", "role": "Barber", "services": ["herren", "maschine", "bart", "combo", "kinder"],
       "bio": "Fades, Maschinenschnitte und Bärte mit ruhiger Hand. Fiete ist der Stillste im Laden – bis jemand über Werder redet." },
-    { "id": "merle", "name": "Merle", "role": "Friseurin", "services": ["herren", "damen", "kinder"],
+    { "id": "merle", "photo": "img/team-merle.webp", "name": "Merle", "role": "Friseurin", "services": ["herren", "damen", "kinder"],
       "bio": "Gelernte Damenfriseurin mit Liebe zu kurzen Schnitten. Bei Merle sitzen auch die Kleinen gern still, weil sie jede Frage beantwortet." }
   ] }
 </script>
@@ -661,6 +695,10 @@ const T = {
   submit: 'Termin fest buchen', busy: 'Einen Moment', doneH: (n) => `Passt, ${n}. Der Kaffee steht bereit.`,
   doneNote: 'Trag dir den Termin am besten gleich in den Kalender. Absagen geht jederzeit über „Mein Termin“.',
   again: 'Noch einen Termin buchen', cal: 'In Kalender eintragen', at: 'bei',
+  calApple: 'In Apple-/Outlook-Kalender', calGoogle: 'In Google Kalender', next2: 'Weiter', pickMany: 'Gern auch mehreres – Haare und Bart zum Beispiel.',
+  totEmpty: 'Tipp an, was du brauchst.', noCombo: 'Die Kombi macht bei uns keiner allein. Nimm eine Leistung raus – den Rest buchst du einfach als zweiten Termin.',
+  mailHint: 'Dorthin schicken wir dir die Erinnerung.', free: 'Frei:',
+  rem: (ch, w) => `Wir erinnern dich per ${ch} – ${w} vorher.`, remNone: 'Das ist ja gleich – bis nachher!',
   mineEmpty: 'Hier siehst du die Termine, die du auf diesem Gerät gebucht hast. Gerade steht keiner an.',
   ask: 'Termin wirklich absagen?', yes: 'Ja, absagen', no: 'Behalten', cancelled: 'Abgesagt. Schade – bis zum nächsten Mal.',
   vFor: 'Für deinen Lieblingsmenschen', vMsg: 'Ein paar Worte von dir.', gErr: 'Sag uns noch, für wen der Gutschein ist.',
@@ -698,31 +736,44 @@ const T = {
   /* Buchung */
   const panel = $('#bk'), st = { s: null, m: null, d: null, t: null, last: null };
   const ORDER = ['service', 'master', 'when', 'data', 'done'], PREV = { master: 'service', when: 'master', data: 'when' };
-  const sum = () => { const p = []; if (st.s) p.push(esc(B.service(st.s).name)); if (st.m && st.step !== 'master') p.push(T.at + ' ' + esc(B.master(st.m).name)); if (st.t && st.step === 'data') p.push(B.formatDate(st.d) + ', ' + st.t + ' Uhr'); return p.length && st.step !== 'service' && st.step !== 'done' ? `<p class="sum">${p.join(' · ')}</p>` : ''; };
+  const sum = () => { const p = []; if (st.s) { const v = B.service(st.s); p.push(`${esc(v.name)} (${v.min} Min. · ${B.price(v)})`); } if (st.m && st.step !== 'master') p.push(T.at + ' ' + esc(B.master(st.m).name)); if (st.t && st.step === 'data') p.push(B.formatDate(st.d) + ', ' + st.t + ' Uhr'); return p.length && st.step !== 'service' && st.step !== 'done' ? `<p class="sum">${p.join(' · ')}</p>` : ''; };
   let lastK = 0, lock = false;
   /* Höhe weich: die Panel-Fläche (::before) skaliert von alter auf neue Höhe */
   const morph = (h0) => { const h1 = panel.offsetHeight; if (!reduce.matches && h0 && Math.abs(h1 - h0) > 4) panel.animate({ transform: [`scaleY(${h0 / h1})`, 'none'] }, { duration: 460, easing: 'cubic-bezier(.23,1,.32,1)', pseudoElement: '::before' }); };
   function render(step, focus = true) {
     const h0 = panel.offsetHeight;
     st.step = step; let h = '';
-    if (step === 'service') h = `<h3 tabindex="-1">${T.qService}</h3><div class="opts">` + C.services.map((s) => `<button type="button" class="opt" data-s="${s.id}" aria-pressed="${st.s === s.id}"><span class="on">${esc(s.name)}</span><span class="om">${s.min} Min. · ${B.price(s)}</span></button>`).join('') + '</div>';
-    if (step === 'master') h = `<h3 tabindex="-1">${T.qMaster}</h3><div class="opts">` + B.mastersFor(st.s).map((m) => { const n = B.nextFree(m.id, st.s); return `<button type="button" class="opt" data-m="${m.id}" aria-pressed="${st.m === m.id}" ${n ? '' : 'disabled'}><span class="on">${esc(m.name)}</span><span class="om">${esc(m.role)}</span><span class="os">${n ? 'frei ab ' + rel(n.date) + ', ' + n.time + ' Uhr' : T.booked}</span></button>`; }).join('') + '</div>';
+    if (step === 'service') { const on = ids(); h = `<h3 tabindex="-1">${T.qService}</h3><p class="muted">${T.pickMany}</p><div class="opts">` + C.services.map((s) => `<label class="opt chk"><input type="checkbox" name="svc" value="${s.id}"${on.includes(s.id) ? ' checked' : ''}><span class="on">${esc(s.name)}</span><span class="om">${s.min} Min. · ${B.price(s)}</span></label>`).join('') + `</div><div class="svc-foot"><p class="tot" id="svcTot" aria-live="polite"></p><button type="button" class="btn" data-next>${T.next2}</button></div>`; }
+    if (step === 'master') { const ms = B.mastersFor(st.s); h = `<h3 tabindex="-1">${T.qMaster}</h3>` + (ms.length ? '<div class="opts pick">' + ms.map((m, i) => { const n = B.nextFree(m.id, st.s); return `<button type="button" class="opt who" style="--i:${i}" data-m="${m.id}" aria-pressed="${st.m === m.id}" ${n ? '' : 'disabled'}><span class="pic">${pic(m)}</span><span class="on">${esc(m.name)}</span><span class="om">${esc(m.role)}</span><span class="os">${n ? T.free + ' ' + rel(n.date) + ' ' + n.time : T.booked}</span></button>`; }).join('') + '</div>' : `<p class="none">${T.noCombo}</p>`); }
     if (step === 'when') h = `<h3 tabindex="-1">${T.qWhen}</h3><div class="days" role="group" aria-label="Tag wählen">` + DAYS.map((d) => { const ok = d.open && B.slots(st.m, st.s, d.date).length; return `<button type="button" class="day" data-d="${d.date}" aria-pressed="${d.date === st.d}" aria-label="${B.formatDate(d.date)}${ok ? '' : ', nichts frei'}" ${ok ? '' : 'disabled'}><span>${d.day.toLocaleDateString('de-DE', { weekday: 'short' })}</span><b>${d.day.getDate()}</b><span>${d.day.toLocaleDateString('de-DE', { month: 'short' })}</span></button>`; }).join('') + '</div><div id="bkTimes"></div>';
     if (step === 'data') h = `<h3 tabindex="-1">${T.qData}</h3><p class="muted">${T.dataNote}</p><form class="form" id="bkForm" novalidate>
       <div class="field"><label for="fName">${T.name}</label><input id="fName" name="name" autocomplete="name" required value="${esc(st.f?.name || '')}"></div>
       <div class="field"><label for="fPhone">${T.phone}</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required value="${esc(st.f?.phone || '')}"></div>
-      <div class="field"><label for="fMail">${T.email} <span>${T.emailOpt}</span></label><input id="fMail" name="email" type="email" autocomplete="email" value="${esc(st.f?.email || '')}"></div>
+      <div class="field"><label for="fMail">${T.email} <span>${T.emailOpt}</span></label><input id="fMail" name="email" type="email" autocomplete="email" aria-describedby="fMailH" value="${esc(st.f?.email || '')}"><small class="hint" id="fMailH">${T.mailHint}</small></div>
       <label class="check"><input type="checkbox" name="consent" id="fOk"><span>${T.consent}</span></label>
       <p class="err" id="bkErr" role="alert"></p>
       <div><button class="btn" type="submit">${T.submit}</button></div></form>`;
     if (step === 'done') { const b = st.last, s = B.service(b.service), m = B.master(b.master);
-      h = `<div class="done"><svg class="ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" pathLength="1"/><path d="M16 27l7 7 13-15" pathLength="1"/></svg><h3 tabindex="-1">${T.doneH(esc(b.name.split(' ')[0]))}</h3><p class="when"><span class="ln"><span>${B.formatDate(b.date)}</span></span><span class="ln"><span style="--li:1">${b.time} Uhr</span></span></p><div class="cut"></div><p class="what">${esc(s.name)} ${T.at} ${esc(m.name)} · ${s.min} Min. · ${B.price(s)}</p><p class="muted">${T.doneNote}</p><div class="acts"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">${T.cal}</a><button type="button" class="btn ghost" data-again>${T.again}</button></div></div>`; }
+      h = `<div class="done"><svg class="ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" pathLength="1"/><path d="M16 27l7 7 13-15" pathLength="1"/></svg><h3 tabindex="-1">${T.doneH(esc(b.name.split(' ')[0]))}</h3><p class="when"><span class="ln"><span>${B.formatDate(b.date)}</span></span><span class="ln"><span style="--li:1">${b.time} Uhr</span></span></p><div class="cut"></div><p class="what">${esc(s.name)} ${T.at} ${esc(m.name)} · ${s.min} Min. · ${B.price(s)}</p><p class="rem">${remTxt(b)}</p><div class="acts cal-acts"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">${T.calApple}</a><a class="btn" style="--k:1" target="_blank" rel="noopener" href="${B.googleUrl(b)}">${T.calGoogle}</a></div><div class="acts"><button type="button" class="btn ghost" data-again>${T.again}</button></div><p class="muted">${T.doneNote}</p></div>`; }
     const k = ORDER.indexOf(step); panel.dataset.dir = k < lastK ? 'b' : 'f'; lastK = k; panel.classList.remove('wait');
     panel.innerHTML = `<div class="prog" aria-hidden="true"><i style="transform:scaleX(${(k + 1) / ORDER.length})"></i></div><div class="step">${PREV[step] ? `<div class="step-top"><button type="button" class="back" data-back>← Zurück</button></div>` : ''}${sum()}${h}</div>`;
+    if (step === 'service') tot();
     if (step === 'when') { times(); const sel = $('.day[aria-pressed="true"]', panel); if (sel) sel.parentNode.scrollLeft = sel.offsetLeft - sel.parentNode.offsetLeft - 8; }
     if (focus) $('h3', panel)?.focus({ preventScroll: true });
     morph(h0);
   }
+  const ids = () => (st.s ? st.s.split('+') : []);
+  const pic = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="800" height="800" loading="lazy" decoding="async">` : `<span class="mono" aria-hidden="true">${esc(m.name[0])}</span>`;
+  const remTxt = (b) => { const r = b.reminders || [], ch = [r[0]?.sms && 'SMS', r[0]?.email && 'E-Mail'].filter(Boolean).join(' und '); return r.length && ch ? T.rem(ch, r.map((x) => (x.min === 120 ? '2 Stunden' : '1,5 Stunden')).join(' und ')) : T.remNone; };
+  /* Summe der Auswahl; bei Änderung ein kleiner warmer Hüpfer */
+  function tot(bump) {
+    const t = $('#svcTot', panel); if (!t) return;
+    const s = st.s && B.service(st.s), n = ids().length;
+    t.innerHTML = s ? `${n > 1 ? n + ' Leistungen · ' : ''}${s.min} Min. ·&nbsp;<b>${B.price(s)}</b>` : T.totEmpty;
+    $('[data-next]', panel).disabled = !s;
+    const b = $('b', t); if (bump && b && !reduce.matches) b.animate([{ transform: 'none' }, { transform: 'translateY(-4px) scale(1.12)', offset: .4 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.23,1,.32,1)' });
+  }
+  const offersAll = (m) => m && st.s && B.mastersFor(st.s).some((x) => x.id === m);
   function times() {
     const box = $('#bkTimes'), sl = B.slots(st.m, st.s, st.d);
     box.innerHTML = sl.length ? `<p class="times-h">${B.formatDate(st.d)}</p><div class="times">` + sl.map((t, i) => `<button type="button" class="time" data-t="${t}" style="--i:${Math.min(i, 16)}">${t}</button>`).join('') + '</div>' : `<p class="none">${T.none(esc(B.master(st.m).name))}</p>`;
@@ -733,12 +784,14 @@ const T = {
     /* Auswahl kurz zeigen, dann weiter */
     if ((b.dataset.s || b.dataset.m || b.dataset.t) && !reduce.matches && b.getAttribute('aria-pressed') !== 'true') { $$('[aria-pressed]', b.parentNode).forEach((x) => x.setAttribute('aria-pressed', false)); b.setAttribute('aria-pressed', true); lock = true; return setTimeout(() => { lock = false; b.click(); }, 170); }
     if (b.hasAttribute('data-back')) return render(PREV[st.step]);
-    if (b.dataset.s) { st.s = b.dataset.s; st.t = null; if (st.m && B.master(st.m).services.includes(st.s)) { st.d = firstDay(); return render('when'); } st.m = null; return render('master'); }
+    if (b.hasAttribute('data-next')) { if (offersAll(st.m)) { st.d = firstDay(); return render('when'); } st.m = null; return render('master'); }
     if (b.dataset.m) { st.m = b.dataset.m; st.d = firstDay(); st.t = null; return render('when'); }
     if (b.dataset.d) { const h0 = panel.offsetHeight; st.d = b.dataset.d; st.t = null; $$('.day', panel).forEach((x) => x.setAttribute('aria-pressed', x === b)); times(); return morph(h0); }
     if (b.dataset.t) { st.t = b.dataset.t; return render('data'); }
     if (b.hasAttribute('data-again')) { Object.assign(st, { s: null, m: null, d: null, t: null }); return render('service'); }
   });
+  // Auswahl geändert: Tag und Zeit zurück, die Person bleibt, wenn sie noch alles anbietet
+  panel.addEventListener('change', (e) => { if (e.target.name !== 'svc') return; st.s = $$('input[name=svc]:checked', panel).map((c) => c.value).join('+') || null; st.d = st.t = null; if (!offersAll(st.m)) st.m = null; tot(true); });
   panel.addEventListener('input', (e) => { if (e.target.form?.id === 'bkForm') st.f = Object.fromEntries(new FormData(e.target.form)); });
   panel.addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target, btn = $('button[type=submit]', f), err = $('#bkErr');
@@ -758,7 +811,7 @@ const T = {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-pre],[data-book-s],[data-book-m]'); if (!b) return;
     if (b.dataset.pre) { const [m, s, d, t] = b.dataset.pre.split('|'); if (B.slots(m, s, d).includes(t)) return open({ m, s, d, t }); return open({ m, s, d }); }
-    if (b.dataset.bookS) return open({ s: b.dataset.bookS });
+    if (b.dataset.bookS) { const s = [...new Set([...ids(), b.dataset.bookS])].join('+'), m = st.m; st.s = s; const k = offersAll(m) ? m : null; return open({ s, m: k, d: k ? B.nextFree(k, s)?.date : null }); }
     if (b.dataset.bookM) return open({ m: b.dataset.bookM });
   });
   function soonRefresh() { $$('.mem-next').forEach((p, i) => (p.textContent = nextTxt(C.masters[i]))); }
@@ -770,7 +823,7 @@ const T = {
   function mine(msg = '') {
     const list = B.mine();
     $('#mineList').innerHTML = (msg ? `<p class="mine-msg" role="status">${msg}</p>` : '') + (list.length ? '<ul class="mine-ul">' + list.map((b) => { const s = B.service(b.service), m = B.master(b.master);
-      return `<li data-id="${esc(b.id)}"><p class="mi-d">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="muted" style="margin:0">${esc(s?.name || '')} ${T.at} ${esc(m?.name || '')}</p><div class="mi-a"><a class="lnk" download="termin.ics" href="${B.icsUrl(b)}">In Kalender</a><button type="button" class="lnk" data-ask>Absagen</button></div><div class="mi-c" hidden><p>${T.ask}</p><button type="button" class="btn" data-yes>${T.yes}</button><button type="button" class="btn ghost" data-no>${T.no}</button></div></li>`; }).join('') + '</ul>'
+      return `<li data-id="${esc(b.id)}"><p class="mi-d">${B.formatDate(b.date)}, ${b.time} Uhr</p><p class="muted" style="margin:0">${esc(s?.name || '')} ${T.at} ${esc(m?.name || '')}${s ? ` · ${s.min} Min. · ${B.price(s)}` : ''}</p><div class="mi-a"><a class="lnk" download="termin.ics" href="${B.icsUrl(b)}">In Kalender</a><button type="button" class="lnk" data-ask>Absagen</button></div><div class="mi-c" hidden><p>${T.ask}</p><button type="button" class="btn" data-yes>${T.yes}</button><button type="button" class="btn ghost" data-no>${T.no}</button></div></li>`; }).join('') + '</ul>'
       : `<p>${T.mineEmpty}</p><p style="margin:24px 0 0"><a class="btn" href="#buchen" data-close>Termin buchen</a></p>`);
   }
   /* Schließen läuft rückwärts, erst dann close() */

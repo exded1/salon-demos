@@ -192,8 +192,23 @@ h1,h2{text-wrap:balance}
 .o input:disabled{cursor:not-allowed}
 @media (hover:hover){.o input:not(:checked):not(:disabled)+span:hover{background:#fff}}
 @media (min-width:640px){.o-s{grid-template-columns:1fr 1fr}.o-m{grid-template-columns:repeat(3,1fr)}}
-.o-m .o>span{flex-direction:column;gap:2px}
-.o-m b{font-family:var(--serif);font-weight:400;font-size:24px}
+.o-m,.o-m.o-m{grid-template-columns:repeat(3,minmax(0,1fr))}
+.o-m .o{animation:stepIn .5s var(--air) both;animation-delay:calc(var(--i,0)*60ms)}
+.o-m .o>span{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:0;height:100%}
+.o-m .mp{display:block;aspect-ratio:1;overflow:hidden;background:var(--linen)}
+.o-m .mp img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--air)}
+.o-m .mp i{display:grid;place-items:center;height:100%;font:300 clamp(34px,8vw,56px)/1 var(--serif);font-style:normal;color:var(--fjord)}
+.o-m input:checked+span .mp img{transform:scale(1.06)}
+.o-m .tx{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px;min-width:0}
+.o-m b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;overflow-wrap:anywhere}
+.o-m small{hyphens:auto;overflow-wrap:anywhere;line-height:1.35}
+.o-m .nf{margin-top:6px;font-size:14px}
+.o-m input:checked+span .mp i{color:var(--fjord)}
+@media (max-width:560px){.o-m{gap:8px}.o-m .tx{padding:9px 9px 11px}.o-m b{font-size:18px}.o-m small,.o-m .nf{font-size:13px}}
+.o-m .none{grid-column:1/-1;color:var(--mute);margin:0;padding:18px 20px;border-radius:16px;background:var(--card)}
+.tot{margin:14px 0 0;min-height:1.65em;color:var(--mute)}
+.tot b{display:inline-block;font:400 22px/1 var(--serif);color:var(--ink)}
+.done .rem{color:var(--ink)}
 .o-d{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
 .o-d .o>span{flex-direction:column;align-items:center;justify-content:center;gap:0;padding:10px 4px;min-height:72px;text-align:center}
 .o-d b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
@@ -404,6 +419,9 @@ html.js .ph.in{clip-path:inset(0 0 0 0)}
 .done .now .li{animation-delay:calc(.45s + var(--l,0)*90ms)}
 .done>p,.done>.acts{animation:rise .7s var(--air) .6s both}
 .done>.acts{animation-delay:.72s}
+.done>.acts.kal{animation:none}
+.done .kal .btn{animation:rise .7s var(--air) both;animation-delay:calc(.8s + var(--k,0)*90ms)}
+.done>.acts.kal+.acts{margin-top:18px;animation-delay:1s}
 /* Dialoge */
 @media (max-width:640px){.mine{margin:auto 0 0;width:100%;max-width:100%;max-height:88svh;border-radius:var(--sheet-r)}.mine-in{padding-bottom:calc(32px + env(safe-area-inset-bottom))}}
 .mq:not([hidden]){animation:rise .35s var(--air)}
@@ -443,11 +461,11 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
     { "id": "straehnen", "name": "Strähnen", "min": 120, "price": 89, "from": true, "note": "Fein oder kräftig. Der Preis richtet sich nach Länge und Menge – wir sagen ihn dir vorher." }
   ],
   "masters": [
-    { "id": "frida", "name": "Frida", "role": "Friseurmeisterin", "services": ["kurz", "lang", "herren", "foehnen", "straehnen", "toner"],
+    { "id": "frida", "photo": "img/team-frida.webp", "name": "Frida", "role": "Friseurmeisterin", "services": ["kurz", "lang", "herren", "foehnen", "straehnen", "toner"],
       "about": "Klare Linien, gerade Ponys, Bobs, die auch nach sechs Wochen noch sitzen. Wenn du nicht genau weißt, was du willst: Fang bei Frida an." },
-    { "id": "ole", "name": "Ole", "role": "Friseur", "services": ["kurz", "herren", "foehnen"],
+    { "id": "ole", "photo": "img/team-ole.webp", "name": "Ole", "role": "Friseur", "services": ["kurz", "herren", "foehnen"],
       "about": "Herrenschnitte und kurze Schnitte, ruhig und genau. Redet gern, muss aber nicht." },
-    { "id": "liv", "name": "Liv", "role": "Coloristin", "services": ["lang", "straehnen", "toner", "foehnen"],
+    { "id": "liv", "photo": "img/team-liv.webp", "name": "Liv", "role": "Coloristin", "services": ["lang", "straehnen", "toner", "foehnen"],
       "about": "Blond, Toner, Strähnen. Liv mischt die Farbe für dein Haar und nicht für das Foto auf deinem Handy." }
   ] }
 </script>
@@ -552,7 +570,7 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
       <div>
         <noscript><p>Für die Online-Buchung braucht dein Browser JavaScript. Ruf uns einfach an: 0431 000 11 80.</p></noscript>
         <form id="bk" novalidate>
-          <fieldset class="step" id="st-1"><legend>Was darf’s sein?</legend><div class="opts o-s" id="o-s"></div></fieldset>
+          <fieldset class="step" id="st-1"><legend>Was darf’s sein?</legend><div class="opts o-s" id="o-s"></div><p class="tot" id="s-tot" aria-live="polite">Gern auch mehreres – kreuz einfach alles an, was du brauchst.</p></fieldset>
           <fieldset class="step" id="st-2" hidden><legend>Bei wem?</legend><div class="opts o-m" id="o-m"></div></fieldset>
           <fieldset class="step" id="st-3" hidden><legend>An welchem Tag?</legend><div class="opts o-d" id="o-d"></div></fieldset>
           <fieldset class="step" id="st-4" hidden><legend>Um wie viel Uhr?</legend><p class="info" id="t-info" aria-live="polite"></p><div class="opts o-t" id="o-t"></div></fieldset>
@@ -561,7 +579,7 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
             <div class="fs">
               <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
               <div class="f"><label for="f-phone">Telefon <span>für Rückfragen</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-              <div class="f full"><label for="f-email">E-Mail <span>freiwillig</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+              <div class="f full"><label for="f-email">E-Mail <span>freiwillig – dorthin schicken wir die Erinnerung</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
               <label class="ck full"><input type="checkbox" name="consent" id="f-consent"><span>Ich bin einverstanden, dass NORD meine Angaben speichert, um den Termin zu verwalten. Ich kann das jederzeit widerrufen.</span></label>
             </div>
             <p class="err" id="err" role="alert"></p>
@@ -802,12 +820,28 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
   const form = $('#bk'), done = $('#done'), KEYS = ['service', 'master', 'date', 'time'];
   const st = { service: null, master: null, date: null, time: null };
   let ptr = false;
-  const opt = (name, val, inner, dis) => `<label class="o"><input type="radio" name="${name}" value="${val}"${st[name] === val ? ' checked' : ''}${dis ? ' disabled' : ''}><span>${inner}</span></label>`;
-  const rS = () => ($('#o-s').innerHTML = C.services.map((s) => opt('service', s.id, `<b>${esc(title(s))}</b><small>${dur(s.min)}</small><em>${B.price(s)}</em>`)).join(''));
-  const rM = () => ($('#o-m').innerHTML = B.mastersFor(st.service).map((m) => {
-    const n = B.nextFree(m.id, st.service);
-    return opt('master', m.id, `<b>${esc(m.name)}</b><small>${esc(m.role)}</small><small>${n ? 'frei ab ' + when(n.date) + ', ' + t9(n.time) + ' Uhr' : T.full}</small>`, !n);
-  }).join(''));
+  const ids = () => (st.service ? st.service.split('+') : []);
+  const opt = (name, val, inner, dis) => {
+    const multi = name === 'service', on = multi ? ids().includes(val) : st[name] === val;
+    return `<label class="o"><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${val}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}><span>${inner}</span></label>`;
+  };
+  const rS = () => { $('#o-s').innerHTML = C.services.map((s) => opt('service', s.id, `<b>${esc(title(s))}</b><small>${dur(s.min)}</small><em>${B.price(s)}</em>`)).join(''); rTot(); };
+  function rTot() {
+    const s = st.service && B.service(st.service), n = ids().length, t = $('#s-tot');
+    t.innerHTML = s ? `${n > 1 ? n + ' Leistungen · ' : ''}${dur(s.min)} · <b>${B.price(s)}</b>` : 'Gern auch mehreres – kreuz einfach alles an, was du brauchst.';
+    const b = $('b', t);
+    if (b && M && rTot.seen) b.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EZ });
+    rTot.seen = true;
+  }
+  const face = (m) => m.photo ? `<img src="${esc(m.photo)}" alt="" width="400" height="400" loading="lazy" decoding="async">` : `<i aria-hidden="true">${esc(m.name.replace(/^(Herr|Frau) /, '')[0])}</i>`;
+  const rM = () => {
+    const ms = B.mastersFor(st.service);
+    $('#o-m').innerHTML = ms.length ? ms.map((m) => {
+      const n = B.nextFree(m.id, st.service);
+      return opt('master', m.id, `<span class="mp">${face(m)}</span><span class="tx"><b>${esc(m.name)}</b><small>${esc(m.role)}</small><small class="nf">${n ? 'Frei: ' + when(n.date) + ' ' + t9(n.time) : T.full}</small></span>`, !n);
+    }).join('') : '<p class="none">Diese Kombination macht bei uns niemand am Stück. Nimm eine Leistung raus – den Rest buchst du einfach als zweiten Termin.</p>';
+    $$('#o-m .o').forEach((c, i) => c.style.setProperty('--i', i));
+  };
   const rD = () => ($('#o-d').innerHTML = B.days().map((d, i) => {
     const n = d.open ? B.slots(st.master, st.service, d.date).length : 0;
     const lab = B.formatDate(d.date) + (!d.open ? ', geschlossen' : !n ? ', ausgebucht' : '');
@@ -820,12 +854,13 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
   }
   function summary() {
     const s = st.service && B.service(st.service), m = st.master && B.master(st.master);
-    const rows = [['Leistung', s && title(s)], ['Bei', m && m.name], ['Tag', st.date && B.formatDate(st.date)], ['Uhrzeit', st.time && `${t9(st.time)} – ${hm(toMin(st.time) + s.min)} Uhr`], ['Preis', s && B.price(s)]];
+    const rows = [['Leistung', s && title(s)], ['Bei', m && m.name], ['Tag', st.date && B.formatDate(st.date)], ['Uhrzeit', st.time && `${t9(st.time)} – ${hm(toMin(st.time) + s.min)} Uhr`], ['Dauer', s && dur(s.min)], ['Preis', s && B.price(s)]];
     const html = `<dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd${v ? '' : ' class="e"'}>${v ? esc(v) : '–'}</dd></div>`).join('')}</dl>`;
     $$('.sum').forEach((el) => (el.innerHTML = html));
   }
   function sync(k) {
     const fl = M ? $$('.step:not([hidden])').map((f) => [f, f.getBoundingClientRect().top]) : [];
+    if (k <= 1) rTot();
     if (k <= 1 && st.service) rM();
     if (k <= 2 && st.master) rD();
     if (k <= 3 && st.date) rT();
@@ -849,12 +884,18 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
   form.addEventListener('change', (e) => {
     const i = KEYS.indexOf(e.target.name);
     if (i < 0) return;
-    st[KEYS[i]] = e.target.value;
+    const keep = st.master;
+    st[KEYS[i]] = i ? e.target.value : $$('#o-s input:checked').map((c) => c.value).join('+') || null;
     KEYS.slice(i + 1).forEach((k) => (st[k] = null));
-    if (i === 0 && B.mastersFor(st.service).length === 1 && B.nextFree(B.mastersFor(st.service)[0].id, st.service)) st.master = B.mastersFor(st.service)[0].id;
+    if (i === 0 && st.service) {
+      const ms = B.mastersFor(st.service);
+      // gewählte Person bleibt, solange sie alles Gewählte anbietet
+      if (keep && ms.some((m) => m.id === keep)) st.master = keep;
+      else if (ms.length === 1 && B.nextFree(ms[0].id, st.service)) st.master = ms[0].id;
+    }
     $('#err').textContent = '';
     sync(i + 1);
-    if (ptr) nextStep();
+    if (ptr && i) nextStep(); // nach einer Leistung nicht weiterspringen – man soll noch etwas dazunehmen können
   });
   function prefill(svc, master, date, time) {
     resetDone();
@@ -874,7 +915,7 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
     const a = e.target.closest('[data-pick],[data-soon],[data-pref]');
     if (!a) return;
     e.preventDefault();
-    if (a.dataset.pick) prefill(a.dataset.pick);
+    if (a.dataset.pick) prefill([...new Set([...(form.hidden ? [] : ids()), a.dataset.pick])].join('+'), form.hidden ? null : st.master);
     else if (a.dataset.soon) prefill(...a.dataset.soon.split('|'));
     else prefill(B.master(a.dataset.pref).services[0], a.dataset.pref);
   });
@@ -910,14 +951,21 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
     done.className = 'done';
     done.innerHTML = `<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path pathLength="1" d="M28 3a25 25 0 1 1 0 50a25 25 0 1 1 0-50" /><path pathLength="1" d="M17 29l7.5 7.5L40 21" stroke-width="2"/></svg>
       <h3>Bis ${dayDiff(b.date) < 2 ? when(b.date) : B.formatDate(b.date)} um ${t9(b.time)} Uhr.</h3>
-      <p>${esc(title(s))} ${bei(m)}, ${B.formatDate(b.date)} um ${t9(b.time)} Uhr, ${B.price(s)}. ${T.done(b, m)}</p>
-      <div class="acts"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">In Kalender eintragen</a><button class="lnk" type="button" id="again">Noch einen Termin buchen</button></div>`;
+      <p>${esc(title(s))} ${bei(m)}, ${B.formatDate(b.date)} um ${t9(b.time)} Uhr, ${dur(s.min)}, ${B.price(s)}. ${T.done(b, m)}</p>
+      <p class="rem">${rem(b)}</p>
+      <div class="acts kal"><a class="btn" style="--k:0" download="termin.ics" href="${B.icsUrl(b)}">In Apple-/Outlook-Kalender</a><a class="btn" style="--k:1" target="_blank" rel="noopener" href="${B.googleUrl(b)}">In Google Kalender</a></div>
+      <div class="acts"><button class="lnk" type="button" id="again">Noch einen Termin buchen</button></div>`;
     const dh = $('h3', done);
     if (M) { split(dh); dh.classList.add('in', 'now'); setTimeout(() => unsplit(dh), 1900); }
     go($('#buchen'));
     done.focus({ preventScroll: true });
     refresh();
   });
+  function rem(b) {
+    const r = b.reminders || [], ch = [b.phone && 'SMS', b.email && 'E-Mail'].filter(Boolean).join(' und ');
+    if (!r.length || !ch) return 'Bis dahin ist es ja nicht mehr lang – komm einfach vorbei, wir sind bereit.';
+    return `Wir erinnern dich per ${ch} – ${r.length > 1 ? '2 Stunden und 1,5 Stunden' : '1,5 Stunden'} vorher.`;
+  }
   function resetDone() {
     if (form.hidden) { form.reset(); form.hidden = false; done.hidden = true; done.innerHTML = ''; }
   }
