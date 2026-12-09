@@ -278,6 +278,9 @@ p { margin: 0 0 1em; }
 .acts.cal2 .btn + .btn { animation-delay: 1.18s; }
 .acts + .acts { margin-top: 12px; }
 .done .acts + .muted { margin-top: 18px; }
+.done [hidden] { display: none; }
+.done .sure { align-items: center; }
+.done .sure p { margin: 0; width: 100%; font-weight: 500; }
 @keyframes calIn { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(10px); } to { opacity: 1; clip-path: inset(0); transform: none; } }
 @media (max-width: 860px) {
   .panel { margin-inline: calc(var(--pad) * -1); min-height: 0; }
@@ -718,7 +721,7 @@ const T = {
       <p class="err" id="bkErr" role="alert"></p>
       <div><button class="btn" type="submit">${T.submit}</button></div></form>`;
     if (step === 'done') { const b = st.last, s = B.service(b.service), m = B.master(b.master);
-      h = `<div class="done"><h3 tabindex="-1">${T.doneH(esc(b.name.split(' ')[0]))}</h3><p class="when"><span class="ln"><span>${B.formatDate(b.date)}</span></span><span class="ln"><span style="--li:1">${b.time} Uhr</span></span></p><div class="cut" aria-hidden="true"><span class="sc"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="6.5" r="3"/><circle cx="5.5" cy="17.5" r="3"/><path d="M8.2 8 21 16.5M8.2 16 21 7.5"/></svg></span></div><p class="what">${esc(s.name)} ${T.at} ${esc(m.name)} · ${s.min} Min. · ${B.price(s)}</p><p class="muted rem">${T.rem(b.reminders || [])}</p><div class="acts cal2"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">${T.calA}</a><a class="btn" target="_blank" rel="noopener" href="${esc(B.googleUrl(b))}">${T.calG}</a></div><div class="acts"><button type="button" class="btn ghost" data-again>${T.again}</button></div><p class="muted">${T.doneNote}</p></div>`; }
+      h = `<div class="done"><h3 tabindex="-1">${T.doneH(esc(b.name.split(' ')[0]))}</h3><p class="when"><span class="ln"><span>${B.formatDate(b.date)}</span></span><span class="ln"><span style="--li:1">${b.time} Uhr</span></span></p><div class="cut" aria-hidden="true"><span class="sc"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="6.5" r="3"/><circle cx="5.5" cy="17.5" r="3"/><path d="M8.2 8 21 16.5M8.2 16 21 7.5"/></svg></span></div><p class="what">${esc(s.name)} ${T.at} ${esc(m.name)} · ${s.min} Min. · ${B.price(s)}</p><p class="muted rem">${T.rem(b.reminders || [])}</p><div class="acts cal2"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">${T.calA}</a><a class="btn" target="_blank" rel="noopener" href="${esc(B.googleUrl(b))}">${T.calG}</a></div><div class="acts"><button type="button" class="btn ghost" data-again>${T.again}</button><button type="button" class="btn ghost" data-dcancel>Termin absagen</button></div><div class="acts sure" id="dSure" hidden><p>Wirklich absagen?</p><button type="button" class="btn ghost" data-dyes>Ja, absagen</button><button type="button" class="btn" data-dno>Nein, bleibt</button></div><p class="muted">${T.doneNote}</p></div>`; }
     const k = ORDER.indexOf(step); panel.dataset.dir = k < lastK ? 'b' : 'f'; lastK = k; panel.classList.remove('wait');
     panel.innerHTML = `<div class="prog" aria-hidden="true"><i style="transform:scaleX(${(k + 1) / ORDER.length})"></i></div><div class="step">${PREV[step] ? `<div class="step-top"><button type="button" class="back" data-back>← Zurück</button></div>` : ''}${sum()}${h}</div>`;
     if (step === 'when') { times(); const sel = $('.day[aria-pressed="true"]', panel); if (sel) sel.parentNode.scrollLeft = sel.offsetLeft - sel.parentNode.offsetLeft - 8; }
@@ -739,7 +742,11 @@ const T = {
     if (b.dataset.m) { st.m = b.dataset.m; st.d = firstDay(); st.t = null; return render('when'); }
     if (b.dataset.d) { const h0 = panel.offsetHeight; st.d = b.dataset.d; st.t = null; $$('.day', panel).forEach((x) => x.setAttribute('aria-pressed', x === b)); times(); return morph(h0); }
     if (b.dataset.t) { st.t = b.dataset.t; return render('data'); }
-    if (b.hasAttribute('data-again')) { Object.assign(st, { s: null, m: null, d: null, t: null }); return render('service'); }
+    if (b.hasAttribute('data-again')) return again();
+    /* Absagen mit Rückfrage direkt in der Bestätigung */
+    if (b.hasAttribute('data-dcancel')) { $('[data-dcancel]', panel).hidden = true; $('#dSure').hidden = false; return $('[data-dyes]', panel).focus(); }
+    if (b.hasAttribute('data-dno')) { $('#dSure').hidden = true; $('[data-dcancel]', panel).hidden = false; return $('[data-dcancel]', panel).focus(); }
+    if (b.hasAttribute('data-dyes')) { B.cancel(st.last.id); mineCount(); soonRefresh(); return again(); }
   });
   panel.addEventListener('change', (e) => {
     if (e.target.name !== 'svc') return;
@@ -760,9 +767,13 @@ const T = {
       if (r.taken) { st.t = null; setTimeout(() => render('when'), 1800); }
       return;
     }
-    st.last = r.booking; st.f = null; render('done'); { const _r = $('.done', panel).getBoundingClientRect(); if (_r.top < 90 || _r.top > innerHeight * .55) scrollTo({ top: scrollY + _r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } mineCount(); soonRefresh();
+    st.f = null; showDone(r.booking); { const _r = $('.done', panel).getBoundingClientRect(); if (_r.top < 90 || _r.top > innerHeight * .55) scrollTo({ top: scrollY + _r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } mineCount(); soonRefresh();
   });
-  const open = (p) => { Object.assign(st, { s: null, m: null, d: null, t: null }, p); render(st.t ? 'data' : st.m && st.s ? 'when' : st.s ? 'master' : 'service'); $('#buchen').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); };
+  /* Bestätigung zeigen – nach dem Buchen und beim Wiederkommen (Neuladen, Zurück), solange der Termin bevorsteht */
+  function showDone(b, focus = true) { st.last = b; render('done', focus); }
+  /* Neue Buchung beginnt: alte Bestätigung nicht mehr zurückholen */
+  function again() { B.forget(); Object.assign(st, { s: null, m: null, d: null, t: null }); render('service'); }
+  const open = (p) => { B.forget(); Object.assign(st, { s: null, m: null, d: null, t: null }, p); render(st.t ? 'data' : st.m && st.s ? 'when' : st.s ? 'master' : 'service'); $('#buchen').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-pre],[data-book-s],[data-book-m]'); if (!b) return;
     if (b.dataset.pre) { const [m, s, d, t] = b.dataset.pre.split('|'); if (B.slots(m, s, d).includes(t)) return open({ m, s, d, t }); return open({ m, s, d }); }
@@ -796,12 +807,14 @@ const T = {
     const a = $('.mi-a', li), c = $('.mi-c', li);
     if (e.target.closest('[data-ask]')) { a.hidden = true; c.hidden = false; $('[data-yes]', c).focus(); }
     if (e.target.closest('[data-no]')) { c.hidden = true; a.hidden = false; $('[data-ask]', a).focus(); }
-    if (e.target.closest('[data-yes]')) { B.cancel(li.dataset.id); mineCount(); soonRefresh(); const fin = () => { mine(T.cancelled); $('.x', dlg).focus(); };
+    if (e.target.closest('[data-yes]')) { B.cancel(li.dataset.id); mineCount(); soonRefresh(); if (st.step === 'done' && st.last?.id === li.dataset.id) again(); const fin = () => { mine(T.cancelled); $('.x', dlg).focus(); };
       if (reduce.matches) return fin(); li.style.pointerEvents = 'none';
       li.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(18px) rotate(-1.2deg)' }], { duration: 340, easing: 'cubic-bezier(.55,.05,.85,.35)', fill: 'forwards' }).finished.then(fin); }
   });
   dlg.addEventListener('close', () => mineBtn.focus());
   mineCount();
+  const last = B.last();
+  if (last) showDone(last, false);
 
   /* Lightbox */
   const lb = $('#lb'), box = $('#lbBox'), tiles = $$('[data-lb]'); let cur = 0, opener = null, x0 = null;

@@ -236,6 +236,8 @@ h1,h2{text-wrap:balance}
 .bk .done .btn{background:var(--paper);color:var(--ink)}
 .done .lnk{text-decoration-color:rgba(239,232,218,.4)}
 .done :focus-visible{outline-color:var(--paper)}
+.done .acts .lnk{min-height:44px}
+.done>.acts.sure{animation:rise .35s var(--air)}.done .sure{gap:14px 22px}.done .sure p{width:100%;margin:0;color:var(--paper);font-weight:500}.done .sure[hidden]{display:none}
 
 /* Gutschein */
 .gift{background:var(--green)}
@@ -935,7 +937,15 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
       if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); }
       return;
     }
-    const b = r.booking, s = B.service(b.service), m = B.master(b.master);
+    showDone(r.booking);
+    const dh = $('h3', done);
+    if (M) { split(dh); dh.classList.add('in', 'now'); setTimeout(() => unsplit(dh), 1900); }
+    go($('#buchen'));
+    refresh();
+  });
+  // Bestätigung zeigen – nach dem Buchen und beim Wiederkommen (Neuladen, Zurück), solange der Termin bevorsteht
+  function showDone(b) {
+    const s = B.service(b.service), m = B.master(b.master);
     form.hidden = true;
     done.hidden = false;
     done.className = 'done';
@@ -944,28 +954,36 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
       <p>${esc(title(s))} ${bei(m)}, ${B.formatDate(b.date)} um ${t9(b.time)} Uhr, ${dur(s.min)}, ${B.price(s)}. ${T.done(b, m)}</p>
       <p class="rem">${rem(b)}</p>
       <div class="acts kal"><a class="btn" style="--k:0" download="termin.ics" href="${B.icsUrl(b)}">In Apple-/Outlook-Kalender</a><a class="btn" style="--k:1" target="_blank" rel="noopener" href="${B.googleUrl(b)}">In Google Kalender</a></div>
-      <div class="acts"><button class="lnk" type="button" id="again">Noch einen Termin buchen</button></div>`;
-    const dh = $('h3', done);
-    if (M) { split(dh); dh.classList.add('in', 'now'); setTimeout(() => unsplit(dh), 1900); }
-    go($('#buchen'));
+      <div class="acts"><button class="lnk" type="button" id="again">Noch einen Termin buchen</button><button class="lnk" type="button" id="d-cx">Termin absagen</button></div>
+      <div class="acts sure" id="d-sure" hidden><p>Wirklich absagen?</p><button class="btn" type="button" id="d-yes">Ja, absagen</button><button class="lnk" type="button" id="d-no">Nein, bleibt</button></div>`;
+    done.dataset.id = b.id;
     done.focus({ preventScroll: true });
-    refresh();
-  });
+  }
   function rem(b) {
     const r = b.reminders || [], ch = [b.phone && 'SMS', b.email && 'E-Mail'].filter(Boolean).join(' und ');
     if (!r.length || !ch) return 'Bis dahin ist es nicht mehr lang – wir sind bereit und freuen uns auf Sie.';
     return `Wir erinnern Sie per ${ch} – ${r.length > 1 ? '2 Stunden und 1,5 Stunden' : '1,5 Stunden'} vorher.`;
   }
   function resetDone() {
+    B.forget(); // neue Buchung beginnt: alte Bestätigung nicht mehr zurückholen
     if (form.hidden) { form.reset(); form.hidden = false; done.hidden = true; done.innerHTML = ''; }
   }
-  done.addEventListener('click', (e) => {
-    if (e.target.id !== 'again') return;
+  // leeres Formular; mit focus: hinscrollen und erste Leistung fokussieren
+  function fresh(focus) {
     resetDone();
     Object.assign(st, { service: null, master: null, date: null, time: null });
     rS(); sync(1);
+    if (!focus) return;
     go($('#st-1'));
     $('#o-s input').focus({ preventScroll: true });
+  }
+  done.addEventListener('click', (e) => {
+    const id = e.target.closest('button')?.id;
+    if (id === 'again') fresh(true);
+    // Absagen mit Rückfrage direkt in der Bestätigung
+    if (id === 'd-cx') { $('#d-cx').hidden = true; $('#d-sure').hidden = false; $('#d-yes').focus(); }
+    if (id === 'd-no') { $('#d-sure').hidden = true; $('#d-cx').hidden = false; $('#d-cx').focus(); }
+    if (id === 'd-yes') { B.cancel(done.dataset.id); fresh(true); refresh(); }
   });
 
   /* Mein Termin */
@@ -1015,6 +1033,7 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
     if (e.target.closest('[data-no]')) { q.hidden = true; $('[data-cx]', li).focus(); }
     if (e.target.closest('[data-yes]')) {
       B.cancel(li.dataset.id);
+      if (form.hidden && done.dataset.id === li.dataset.id) fresh(false); // zugehörige Bestätigung weg
       mmsg.textContent = 'Abgesagt. Der Termin ist wieder frei.';
       const fin = () => { rMine(); refresh(); ($('[data-cx]', mbody) || $('.x', mine)).focus(); };
       if (!M) return fin();
@@ -1129,6 +1148,8 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
     $('#vou').animate([{ transform: 'perspective(1100px) rotateX(0)' }, { transform: 'perspective(1100px) rotateX(5deg) translateY(-3px)', offset: .35 }, { transform: 'perspective(1100px) rotateX(0)' }], { duration: 640, easing: 'cubic-bezier(.3,.7,.3,1)' });
   }
   rS(); sync(1); refresh(); watch();
+  const last = B.last();
+  if (last) showDone(last);
 })();
 </script>
 </body>

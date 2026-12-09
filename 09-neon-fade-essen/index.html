@@ -262,6 +262,8 @@ html.js .st.enter { animation: stIn 380ms var(--out) both; }
 html.js .done.enter .kal .btn { animation: up 520ms var(--out) both; animation-delay: calc(1s + var(--k, 0) * 90ms); }
 html.js .done.enter .kal + .acts { animation: up 520ms var(--out) 1.2s both; }
 .done .kal + .acts { margin-top: 14px; }
+.done .ask { margin-top: 14px; padding: 0; background: none; }
+.done .ask .acts { margin-top: 0; }
 .cal-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-size: 15px; color: var(--mute); gap: 12px; }
 .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .cal .wd { text-align: center; font-size: 13px; color: var(--mute); padding-bottom: 4px; }
@@ -607,7 +609,9 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
           </div>
           <div class="acts">
             <button class="lnk" type="button" id="dn-again">Noch einen Termin buchen</button>
+            <button class="lnk" type="button" id="dn-cx">Termin absagen</button>
           </div>
+          <div class="ask" id="dn-sure" hidden><p>Wirklich absagen?</p><div class="acts"><button class="btn" type="button" id="dn-yes">Ja, absagen</button><button class="lnk" type="button" id="dn-no">Nein, bleibt</button></div></div>
         </div>
       </form>
       <button class="lnk back" type="button" id="bk-back" hidden>Zurück</button>
@@ -892,6 +896,7 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
   $('#bk-form').addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
 
   function reset() {
+    B.forget(); // neue Buchung beginnt: alte Bestätigung nicht mehr zurückholen
     Object.assign(S, { service: null, master: null, date: null, time: null });
     $('#f-consent').checked = false; err('');
   }
@@ -929,7 +934,12 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
       if (f) { const el = $('#f-' + f); el.setAttribute('aria-invalid', 'true'); el.focus(); }
       return;
     }
-    const b = r.booking, s = B.service(b.service), m = B.master(b.master);
+    showDone(r.booking, true);
+    refresh();
+  });
+  // Bestätigung zeigen – nach dem Buchen und beim Wiederkommen (Neuladen, Zurück), solange der Termin bevorsteht
+  function showDone(b, focus) {
+    const s = B.service(b.service), m = B.master(b.master);
     $('#dn-name').textContent = b.name.split(/\s+/)[0];
     $('#dn-when').textContent = `${B.formatDate(b.date)}, ${b.time} Uhr`;
     $('#dn-text').textContent = `${s.name} bei ${m.name}, ${B.price(s)} – plan etwa ${dur(s.min)} ein. Falls etwas dazwischenkommt: „Mein Termin“ oben auf der Seite oder kurz anrufen.`;
@@ -937,10 +947,15 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
     $('#dn-rem').textContent = rm.length && ch ? `Wir erinnern dich per ${ch} – ${rm.length > 1 ? '2 Stunden und 1,5 Stunden' : '1,5 Stunden'} vorher.` : 'Ist ja gleich so weit – bis gleich!';
     $('#dn-ics').href = B.icsUrl(b);
     $('#dn-g').href = B.googleUrl(b);
-    go('done');
-    refresh();
-  });
+    $('[data-step="done"]').dataset.id = b.id;
+    $('#dn-cx').hidden = false; $('#dn-sure').hidden = true;
+    go('done', focus);
+  }
   $('#dn-again').addEventListener('click', () => { reset(); go('service'); });
+  // Absagen mit Rückfrage direkt in der Bestätigung
+  $('#dn-cx').addEventListener('click', () => { $('#dn-cx').hidden = true; $('#dn-sure').hidden = false; $('#dn-yes').focus(); });
+  $('#dn-no').addEventListener('click', () => { $('#dn-sure').hidden = true; $('#dn-cx').hidden = false; $('#dn-cx').focus(); });
+  $('#dn-yes').addEventListener('click', () => { B.cancel($('[data-step="done"]').dataset.id); reset(); go('service'); refresh(); });
 
   /* ---------- Mein Termin ---------- */
   const dlg = $('#mine');
@@ -970,6 +985,7 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
     if (e.target.closest('[data-yes]')) {
       const fin = () => {
         B.cancel(li.dataset.id);
+        if (step === 'done' && $('[data-step="done"]').dataset.id === li.dataset.id) { reset(); go('service', false); } // zugehörige Bestätigung weg
         renderMine(); refresh();
         $('#mine-msg').textContent = 'Abgesagt. Der Platz ist wieder frei.';
         $('#mine-h').focus();
@@ -1077,6 +1093,8 @@ html.js .ln.in .mk > span { transform: none; animation: lineUp 1s var(--io) var(
   function refresh() { renderSoon(); renderTeam(); renderMine(); }
   refresh();
   go('service', false);
+  const last = B.last();
+  if (last) { showDone(last, false); $('[data-step="done"]').focus({ preventScroll: true }); }
 
   $$('h2.rv').forEach((h) => { h.classList.add('ln'); h.innerHTML = `<span class="mk"><span>${h.innerHTML}</span></span>`; });
   let pend = $$('.rv, .rp'), tick = 0;

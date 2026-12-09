@@ -243,6 +243,8 @@ h1,h2{text-wrap:balance}
 .done h3{font-size:clamp(32px,3.4vw,46px);font-weight:300;margin-top:22px}
 .done p{color:var(--mute);margin-top:14px;max-width:32em}
 .done .acts{margin-top:28px}
+.done .lnk{min-height:44px}
+#dCancel[hidden]{display:none}
 
 /* Gutschein */
 .gift{background:var(--fjord);color:var(--paper)}
@@ -945,7 +947,14 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
       if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); }
       return;
     }
-    const b = r.booking, s = B.service(b.service), m = B.master(b.master);
+    showDone(r.booking);
+    const dh = $('h3', done);
+    if (M) { split(dh); dh.classList.add('in', 'now'); setTimeout(() => unsplit(dh), 1900); }
+    go($('#buchen'));
+  });
+  // Bestätigung zeigen – nach dem Buchen und beim Wiederkommen (Neuladen, Zurück), solange der Termin bevorsteht
+  function showDone(b) {
+    const s = B.service(b.service), m = B.master(b.master);
     form.hidden = true;
     done.hidden = false;
     done.className = 'done';
@@ -954,23 +963,33 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
       <p>${esc(title(s))} ${bei(m)}, ${B.formatDate(b.date)} um ${t9(b.time)} Uhr, ${dur(s.min)}, ${B.price(s)}. ${T.done(b, m)}</p>
       <p class="rem">${rem(b)}</p>
       <div class="acts kal"><a class="btn" style="--k:0" download="termin.ics" href="${B.icsUrl(b)}">In Apple-/Outlook-Kalender</a><a class="btn" style="--k:1" target="_blank" rel="noopener" href="${B.googleUrl(b)}">In Google Kalender</a></div>
-      <div class="acts"><button class="lnk" type="button" id="again">Noch einen Termin buchen</button></div>`;
-    const dh = $('h3', done);
-    if (M) { split(dh); dh.classList.add('in', 'now'); setTimeout(() => unsplit(dh), 1900); }
-    go($('#buchen'));
+      <div class="acts"><button class="lnk" type="button" id="again">Noch einen Termin buchen</button><button class="lnk" type="button" id="dCancel">Termin absagen</button></div>
+      <div class="mq" id="dSure" hidden><p>Wirklich absagen?</p><div><button class="btn" type="button" id="dYes">Ja, absagen</button><button class="lnk" type="button" id="dNo">Nein, bleibt</button></div></div>`;
+    done.dataset.id = b.id;
     done.focus({ preventScroll: true });
     refresh();
-  });
+  }
   function rem(b) {
     const r = b.reminders || [], ch = [b.phone && 'SMS', b.email && 'E-Mail'].filter(Boolean).join(' und ');
     if (!r.length || !ch) return 'Bis dahin ist es ja nicht mehr lang – komm einfach vorbei, wir sind bereit.';
     return `Wir erinnern dich per ${ch} – ${r.length > 1 ? '2 Stunden und 1,5 Stunden' : '1,5 Stunden'} vorher.`;
   }
   function resetDone() {
+    B.forget(); // neue Buchung beginnt: alte Bestätigung nicht mehr zurückholen
     if (form.hidden) { form.reset(); form.hidden = false; done.hidden = true; done.innerHTML = ''; }
   }
+  function empty() {
+    resetDone();
+    Object.assign(st, { service: null, master: null, date: null, time: null });
+    rS(); sync(1);
+  }
   done.addEventListener('click', (e) => {
-    if (e.target.id !== 'again') return;
+    const id = e.target.closest('button')?.id;
+    // Absagen mit Rückfrage direkt in der Bestätigung
+    if (id === 'dCancel') { $('#dCancel').hidden = true; $('#dSure').hidden = false; $('#dYes').focus(); return; }
+    if (id === 'dNo') { $('#dSure').hidden = true; $('#dCancel').hidden = false; $('#dCancel').focus(); return; }
+    if (id === 'dYes') B.cancel(done.dataset.id), refresh();
+    else if (id !== 'again') return;
     resetDone();
     Object.assign(st, { service: null, master: null, date: null, time: null });
     rS(); sync(1);
@@ -1025,6 +1044,7 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
     if (e.target.closest('[data-no]')) { q.hidden = true; $('[data-cx]', li).focus(); }
     if (e.target.closest('[data-yes]')) {
       B.cancel(li.dataset.id);
+      if (!done.hidden && done.dataset.id === li.dataset.id) empty();
       mmsg.textContent = 'Abgesagt. Der Termin ist wieder frei.';
       const fin = () => { rMine(); refresh(); ($('[data-cx]', mbody) || $('.x', mine)).focus(); };
       if (!M) return fin();
@@ -1131,6 +1151,8 @@ html.js .faq details.rv:not(.in)::before{transform:scaleX(0)}
   // Betrag rollt von unten herein
   function bump(amt) { amt.animate([{ opacity: 0, transform: 'translateY(.4em)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EZ }); }
   rS(); sync(1); refresh(); watch();
+  const last = B.last();
+  if (last) showDone(last);
 })();
 </script>
 </body>

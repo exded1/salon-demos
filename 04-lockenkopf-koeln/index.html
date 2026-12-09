@@ -80,7 +80,8 @@ h1 .stamp{display:inline-block;color:var(--tomato-d);border:.065em solid current
 .blob{aspect-ratio:1;border:var(--bw) solid var(--ink);border-radius:58% 42% 47% 53%/52% 46% 54% 48%;overflow:hidden;background:radial-gradient(rgba(255,255,255,.5) 2.5px,transparent 3px) 0 0/22px 22px,var(--sky);box-shadow:12px 14px 0 var(--ink)}
 .blob img,.pol img,.interior img{width:100%;height:100%;object-fit:cover}
 .sticker{position:absolute;width:136px;height:136px;left:-3%;top:4%;transform:rotate(-8deg)}
-.sticker .spin{transform-origin:60px 60px;animation:spin 22s linear infinite}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%}
+.sticker .spin{animation:spin 22s linear infinite}
 .sticker text{font:700 11.4px var(--fd);letter-spacing:1.6px;fill:var(--ink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @view-transition { navigation: auto; }
@@ -107,6 +108,7 @@ img[src="img/hero.webp"] { view-transition-name: hero; }
 @keyframes slam{from{opacity:0;transform:scale(1.9) rotate(-22deg)}60%{opacity:1}to{opacity:1;transform:scale(1) rotate(-5deg)}}
 @media(min-width:960px){.hero-in{grid-template-columns:1.08fr .92fr}.hero{padding-top:44px}}
 @media(max-width:959px){.blob{aspect-ratio:4/3.4}.hero-pic{max-width:560px}}
+@media(hover:none){.hdr-in{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,248,238,.98)}}
 @media(max-width:520px){.sticker{width:104px;height:104px;top:-9%;left:-2%}.blob{box-shadow:7px 9px 0 var(--ink)}}
 
 /* Preise: Preisschilder */
@@ -286,6 +288,7 @@ img.face{width:190px;height:190px;object-fit:cover;border-radius:50% 50% 0 0;bor
 .who small{hyphens:auto;overflow-wrap:anywhere}
 .done .rem{margin:4px auto 14px;max-width:34ch;font-weight:700}
 .done .cal-row{margin-bottom:6px}
+.done .sure{align-items:center;margin-top:14px}.done .sure p{margin:0;width:100%;font-weight:800}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:580px}
 .cal .opt>span{align-items:center;justify-content:center;gap:0;min-height:64px;padding:6px 0;border-radius:16px}
 .cal small{font-size:.75rem;font-weight:800;text-transform:uppercase;color:inherit}
@@ -438,7 +441,7 @@ img.face{width:190px;height:190px;object-fit:cover;border-radius:50% 50% 0 0;bor
   </div>
   <div class="hero-pic">
    <div class="blob"><img src="img/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Ein lachendes Mädchen mit Locken sitzt im bunten Auto-Kinderstuhl, die Friseurin schneidet ihr die Spitzen." onerror="this.remove()"></div>
-   <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="57" fill="#ff5a3c" stroke="#2a2140" stroke-width="3"/><circle cx="60" cy="60" r="31" fill="#fffdf8" stroke="#2a2140" stroke-width="3"/><g class="spin"><text><textPath href="#ring">ERSTER HAARSCHNITT • MIT URKUNDE •</textPath></text></g><use href="#curl" x="40" y="40" width="40" height="40" color="#2a2140"/></svg>
+   <span class="sticker" aria-hidden="true"><svg class="spin" viewBox="0 0 120 120"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="57" fill="#ff5a3c" stroke="#2a2140" stroke-width="3"/><text><textPath href="#ring">ERSTER HAARSCHNITT • MIT URKUNDE •</textPath></text></svg><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="31" fill="#fffdf8" stroke="#2a2140" stroke-width="3"/><use href="#curl" x="40" y="40" width="40" height="40" color="#2a2140"/></svg></span>
    <svg class="curl" style="top:-6%;left:38%;color:var(--tomato);--r:10deg" aria-hidden="true"><use href="#curl"/></svg>
    <svg class="curl" style="bottom:4%;right:-6%;color:var(--sky);--r:-30deg;animation-delay:-1.2s" aria-hidden="true"><use href="#curl"/></svg>
   </div>
@@ -575,7 +578,8 @@ img.face{width:190px;height:190px;object-fit:cover;border-radius:50% 50% 0 0;bor
     <p>Bring gern die Mutig-Karte mit. Und falls was dazwischenkommt: kurz anrufen unter <a data-tel href="#"></a>.</p>
     <p class="rem" id="dRem"></p>
     <div class="row cal-row"><a class="btn sun" id="dIcs" href="#" download="termin.ics"><span>In Apple-/Outlook-Kalender</span></a><a class="btn sun" id="dG" href="#" target="_blank" rel="noopener"><span>In Google Kalender</span></a></div>
-    <div class="row"><button class="btn alt" type="button" id="dAgain"><span>Noch einen Termin buchen</span></button></div>
+    <div class="row"><button class="btn alt" type="button" id="dAgain"><span>Noch einen Termin buchen</span></button><button class="btn alt" type="button" id="dCancel"><span>Termin absagen</span></button></div>
+    <div class="row sure" id="dSure" hidden><p>Wirklich absagen?</p><button class="btn alt" type="button" id="dYes"><span>Ja, absagen</span></button><button class="btn sun" type="button" id="dNo"><span>Nein, bleibt</span></button></div>
    </div>
    <noscript><p>Für die Online-Buchung bitte JavaScript aktivieren – oder einfach anrufen: 0221 000 30 13.</p></noscript>
   </div>
@@ -887,7 +891,13 @@ f.addEventListener('submit', async (e) => {
     for (const k in map) if (res.error.includes(k)) { $(map[k]).focus(); break; }
     return;
   }
-  const b = res.booking, s = B.service(b.service), m = B.master(b.master);
+  showDone(res.booking);
+  done.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  setTimeout(() => confetti(innerWidth / 2, innerHeight * 0.3, 110), 350);
+});
+// Bestätigung zeigen – nach dem Buchen und beim Wiederkommen (Neuladen, Zurück), solange der Termin bevorsteht
+function showDone(b) {
+  const s = B.service(b.service), m = B.master(b.master);
   $('#dName').textContent = b.name.split(' ')[0];
   $('#dSum').innerHTML = [['Was', s.name], ['Bei', m.name], ['Wann', B.formatDate(b.date) + ', ' + b.time + ' Uhr'], ['Dauer', s.min + ' Min.'], ['Preis', B.price(s)]].map(([a, v]) => `<dt>${a}</dt><dd>${esc(v)}</dd>`).join('');
   $('#dIcs').href = B.icsUrl(b);
@@ -895,12 +905,13 @@ f.addEventListener('submit', async (e) => {
   const rm = b.reminders || [], ch = [b.phone && 'SMS', b.email && 'E-Mail'].filter(Boolean).join(' und ');
   $('#dRem').textContent = rm.length === 2 ? `Wir erinnern dich per ${ch} – 2 Stunden und 1,5 Stunden vorher.` : rm.length ? `Wir erinnern dich per ${ch} 1,5 Stunden vorher.` : 'Das ist ja gleich – wir sehen uns!';
   f.hidden = true; done.hidden = false;
+  done.dataset.id = b.id;
+  $('#dCancel').hidden = false; $('#dSure').hidden = true;
   done.focus({ preventScroll: true });
-  done.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
-  setTimeout(() => confetti(innerWidth / 2, innerHeight * 0.3, 110), 350);
-});
+}
 // Neuer Termin: Auswahl zurück, Kontaktdaten bleiben (Geschwister!)
 function reset(focus) {
+  B.forget(); // neue Buchung beginnt: alte Bestätigung nicht mehr zurückholen
   $$('input[type=radio], input[name=svc]', f).forEach((r) => (r.checked = false));
   S.svc = S.mst = S.day = S.time = null;
   renderTot();
@@ -910,6 +921,10 @@ function reset(focus) {
   if (focus) f.querySelector('input').focus();
 }
 $('#dAgain').addEventListener('click', () => reset(true));
+// Absagen mit Rückfrage direkt in der Bestätigung
+$('#dCancel').addEventListener('click', () => { $('#dCancel').hidden = true; $('#dSure').hidden = false; $('#dYes').focus(); });
+$('#dNo').addEventListener('click', () => { $('#dSure').hidden = true; $('#dCancel').hidden = false; $('#dCancel').focus(); });
+$('#dYes').addEventListener('click', () => { B.cancel(done.dataset.id); reset(true); });
 // Einstieg aus Preisliste / Team-Karte mit Vorauswahl
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-svc],[data-master]');
@@ -927,6 +942,8 @@ document.addEventListener('click', (e) => {
   if (first) first.focus({ preventScroll: true });
 });
 unlock(1);
+const last = B.last();
+if (last) showDone(last);
 })();
 </script>
 </body>

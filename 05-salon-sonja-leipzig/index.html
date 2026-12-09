@@ -55,6 +55,7 @@ em{font-style:italic}
 
 /* Kopf */
 .top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+@media(hover:none){.top{backdrop-filter:none;background:var(--paper)}}
 .top.scrolled{border-bottom-color:var(--line)}
 .top .wrap{display:flex;align-items:center;gap:30px;height:74px}
 .brand{font-family:var(--serif);font-size:1.5rem;text-decoration:none;line-height:1;margin-right:auto;white-space:nowrap}
@@ -242,6 +243,7 @@ html.js .hero-copy>*{animation:rise .9s var(--ease) both;animation-delay:calc(va
 .done h3{font-size:clamp(2.8rem,5vw,4.4rem);margin-bottom:22px}
 .done p{font-size:1.2rem;max-width:32em}
 .done .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.done [hidden]{display:none!important}.done .acts+.sure{margin-top:14px}.done .sure{align-items:center}.done .sure p{width:100%;margin:0;font-weight:600}
 html.js .done:not([hidden]) h3{animation:rise .8s var(--ease) both}
 html.js .done:not([hidden]) p{animation:rise .8s var(--ease) .12s both}
 html.js .done:not([hidden]) .acts{animation:rise .8s var(--ease) .24s both}
@@ -611,7 +613,8 @@ html.js .done:not([hidden]) .acts.cal .btn{animation:land .8s var(--spring) both
         <p id="done-t"></p>
         <p class="rem" id="done-r"></p>
         <div class="acts cal"><a class="btn light" id="ics" href="#" download="termin.ics">In Apple-/Outlook-Kalender</a><a class="btn light" id="gcal" href="#" target="_blank" rel="noopener">In Google Kalender</a></div>
-        <div class="acts"><button class="btn quiet" type="button" id="again">Noch einen Termin buchen</button></div>
+        <div class="acts"><button class="btn quiet" type="button" id="again">Noch einen Termin buchen</button><button class="btn quiet" type="button" id="dCancel">Termin absagen</button></div>
+        <div class="acts sure" id="dSure" hidden><p>Möchten Sie den Termin wirklich absagen?</p><button class="btn light" type="button" id="dYes">Ja, absagen</button><button class="btn quiet" type="button" id="dNo">Nein, Termin bleibt</button></div>
       </div>
     </form>
   </div>
@@ -924,7 +927,12 @@ html.js .done:not([hidden]) .acts.cal .btn{animation:land .8s var(--spring) both
       else { const f = FIELD.find(([re]) => re.test(r.error)); if (f) $('#' + f[1]).focus(); }
       return;
     }
-    const b = r.booking, s = B.service(b.service), m = B.master(b.master);
+    showDone(r.booking);
+    scrollTo($('#buchen'));
+  });
+  // Bestätigung zeigen – nach dem Buchen und beim Wiederkommen (Neuladen, Zurück), solange der Termin bevorsteht
+  function showDone(b) {
+    const s = B.service(b.service), m = B.master(b.master);
     $('#done-h').textContent = T.doneH(b.name.split(' ')[0]);
     $('#done-t').textContent = T.doneT(m.name, B.formatDate(b.date), b.time, s.name, s.min, B.price(s));
     $('#ics').href = B.icsUrl(b);
@@ -932,16 +940,22 @@ html.js .done:not([hidden]) .acts.cal .btn{animation:land .8s var(--spring) both
     $('#done-r').textContent = T.rem(b);
     steps.hidden = true; sumBox.hidden = true; done.hidden = false;
     form.classList.add('booked');
+    done.dataset.id = b.id;
+    $('#dCancel').hidden = false; $('#dSure').hidden = true;
     done.focus({ preventScroll: true });
-    scrollTo($('#buchen'));
     renderSoon(); mineDot();
-  });
+  }
   function again() {
+    B.forget(); // neue Buchung beginnt: alte Bestätigung nicht mehr zurückholen
     form.reset(); form.classList.remove('booked');
     done.hidden = true; steps.hidden = false; sumBox.hidden = false;
     err.textContent = '';
     resetSteps();
   }
+  // Absagen mit Rückfrage direkt in der Bestätigung
+  $('#dCancel').addEventListener('click', () => { $('#dCancel').hidden = true; $('#dSure').hidden = false; $('#dYes').focus(); });
+  $('#dNo').addEventListener('click', () => { $('#dSure').hidden = true; $('#dCancel').hidden = false; $('#dCancel').focus(); });
+  $('#dYes').addEventListener('click', () => { B.cancel(done.dataset.id); renderSoon(); mineDot(); $('#again').click(); });
   $('#again').addEventListener('click', () => { pref = null; again(); scrollTo($('#st-service')); oS.querySelector('input').focus({ preventScroll: true }); });
 
   const check = (box, v) => { const i = box.querySelector(`input[value="${v}"]`); if (i && !i.disabled) { i.checked = true; return true; } return false; };
@@ -994,7 +1008,7 @@ html.js .done:not([hidden]) .acts.cal .btn{animation:land .8s var(--spring) both
     if (e.target.closest('[data-ask]')) { $('.ask', li).hidden = false; $('[data-ask]', li).hidden = true; $('[data-no]', li).focus(); }
     else if (e.target.closest('[data-no]')) { $('.ask', li).hidden = true; $('[data-ask]', li).hidden = false; $('[data-ask]', li).focus(); }
     else if (e.target.closest('[data-yes]')) {
-      B.cancel(li.dataset.id); renderMine(); mineMsg.textContent = T.cancelled; $('#mine-h').focus();
+      B.cancel(li.dataset.id); if (form.classList.contains('booked') && done.dataset.id === li.dataset.id) again(); renderMine(); mineMsg.textContent = T.cancelled; $('#mine-h').focus();
       renderSoon(); mineDot();
       if (st.date && st.master && !form.classList.contains('booked')) { const t = st.time; renderTimes(); if (t) check(oT, t); }
     }
@@ -1206,6 +1220,8 @@ html.js .done:not([hidden]) .acts.cal .btn{animation:land .8s var(--spring) both
     $$('main img').filter((i) => getComputedStyle(i).position === 'absolute' && getComputedStyle(i).scale === 'none').forEach((i) => pio.observe(i));
     addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(px); }, { passive: true });
   }
+  const last = B.last();
+  if (last) showDone(last);
 })();
 </script>
 </body>

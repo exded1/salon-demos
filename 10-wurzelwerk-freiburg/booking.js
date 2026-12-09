@@ -83,12 +83,21 @@
     return '';
   }
 
+  // Zuletzt gebuchter Termin, solange er noch bevorsteht (Bestätigung bleibt nach Neuladen/Zurück stehen)
+  const lastBooking = (list, id, now = new Date()) => (id && list.find((b) => b.id === id && new Date(b.date + 'T' + b.time) >= now)) || null;
+
   const icsEsc = (s) => String(s).replace(/[\\,;]/g, '\\$&');
 
   if (typeof document !== 'undefined' && document.getElementById('salon-data')) {
     const cfg = JSON.parse(document.getElementById('salon-data').textContent);
     const KEY = 'demo-bookings:' + location.pathname;
-    let memory = [];
+    const LAST = 'demo-last:' + location.pathname;
+    let memory = [], lastMem = null;
+    const setLast = (id) => {
+      lastMem = id;
+      try { id ? localStorage.setItem(LAST, id) : localStorage.removeItem(LAST); } catch {}
+    };
+    const getLast = () => { try { return localStorage.getItem(LAST); } catch { return lastMem; } };
     const load = () => {
       try {
         return JSON.parse(localStorage.getItem(KEY)) || [];
@@ -191,6 +200,7 @@
         };
         booking.reminders = planReminders(booking);
         save([...load(), booking]);
+        setLast(booking.id);
         return { ok: true, booking };
       },
       // "Meine Termine": kommende Buchungen aus diesem Browser, sortiert
@@ -200,8 +210,13 @@
           .filter((b) => new Date(b.date + 'T' + b.time) >= now)
           .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
       },
+      // Bestätigung des zuletzt gebuchten Termins wieder anzeigen: Buchung oder null (vorbei, abgesagt, "neuer Termin")
+      last: () => lastBooking(load(), getLast()),
+      // "Noch einen Termin buchen": die Bestätigung nicht mehr zurückholen
+      forget: () => setLast(null),
       // Termin stornieren → true, wenn gefunden
       cancel(id) {
+        if (getLast() === id) setLast(null);
         const list = load();
         const rest = list.filter((b) => b.id !== id);
         save(rest);
@@ -244,5 +259,5 @@
     };
   }
 
-  if (typeof module !== 'undefined') module.exports = { freeSlots, validate, toMin, hhmm, combo, planReminders, REMIND };
+  if (typeof module !== 'undefined') module.exports = { freeSlots, validate, toMin, hhmm, combo, planReminders, REMIND, lastBooking };
 })(typeof window !== 'undefined' ? window : globalThis);

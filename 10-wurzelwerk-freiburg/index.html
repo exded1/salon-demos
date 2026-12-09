@@ -314,6 +314,7 @@ input[type=range]:focus-visible{outline-color:var(--on-henna)}
 .done .rem{margin:-14px 0 20px;max-width:42ch;color:var(--soft)}
 .done .cal2 .btn{flex:1 1 230px}
 .done .cta+.cta{margin-top:16px}
+.done .sure p{width:100%;margin:0;font-weight:500}.mo .done .cta.sure{animation:fade .3s var(--eo)}
 @media (max-width:899px){.bk-g{grid-template-columns:1fr}.sum{margin-top:24px}}
 
 /* Gutschein */
@@ -656,7 +657,8 @@ img[src="img/hero.webp"]{view-transition-name:hero}
         <dl id="d-dl"></dl>
         <p class="rem" id="d-rem"></p>
         <div class="cta cal2"><a class="btn" id="d-ics" download="termin.ics" href="#">In Apple-/Outlook-Kalender</a><a class="btn" id="d-g" href="#" target="_blank" rel="noopener">In Google Kalender</a></div>
-        <div class="cta"><button class="btn ghost" type="button" id="d-again">Noch einen Termin buchen</button></div>
+        <div class="cta"><button class="btn ghost" type="button" id="d-again">Noch einen Termin buchen</button><button class="btn ghost" type="button" id="d-cx">Termin absagen</button></div>
+        <div class="cta sure" id="d-sure" hidden><p>Wirklich absagen?</p><button class="btn" type="button" id="d-yes">Ja, absagen</button><button class="btn ghost" type="button" id="d-no">Nein, bleibt</button></div>
       </div>
     </div>
   </div>
@@ -839,6 +841,7 @@ const st = { svc: null, m: null, date: null, time: null };
 const pane = (k) => $(`[data-step="${k}"]`);
 let cur = 'svc';
 function show(k, focus = true) {
+  if (cur === 'done' && k !== 'done') B.forget(); // neue Buchung beginnt: alte Bestätigung nicht mehr zurückholen
   cur = k;
   $$('#bk .pane').forEach((p) => { p.hidden = p.dataset.step !== k; });
   if (k === 'svc') renderSvc(); if (k === 'm') renderM(); if (k === 'when') renderWhen();
@@ -927,16 +930,27 @@ f.addEventListener('submit', async (e) => {
     const k = /Namen/.test(r.error) ? 'name' : /Telefon/.test(r.error) ? 'phone' : /E-Mail/.test(r.error) ? 'email' : 'consent';
     errs[k].textContent = r.error; f[k].setAttribute('aria-invalid', 'true'); f[k].focus(); return;
   }
-  const b = r.booking, s = B.service(b.service), m = B.master(b.master);
+  f.reset(); showDone(r.booking); mineDot(); soon();
+});
+// Bestätigung zeigen – nach dem Buchen und beim Wiederkommen (Neuladen, Zurück), solange der Termin bevorsteht
+function showDone(b, focus = true) {
+  const s = B.service(b.service), m = B.master(b.master);
   $('#d-h').textContent = `Bis ${rel(b.date, true) === 'heute' || rel(b.date, true) === 'morgen' ? rel(b.date, true) : B.formatDate(b.date, { weekday: 'long' })}, ${first(b.name)}.`;
   $('#d-dl').innerHTML = `<dt>Wann</dt><dd>${B.formatDate(b.date)}, ${clock(b.time)}</dd><dt>Was</dt><dd>${esc(s.name)}</dd><dt>Dauer</dt><dd>${s.min} Min. · ${B.price(s)}</dd><dt>Bei</dt><dd>${esc(m.name)}</dd><dt>Wo</dt><dd>${esc(cfg.address)}</dd>`;
   $('#d-ics').href = B.icsUrl(b);
   $('#d-g').href = B.googleUrl(b);
   const rm = b.reminders || [], ch = rm.length ? [rm[0].sms && 'SMS', rm[0].email && 'E-Mail'].filter(Boolean).join(' und ') : '';
   $('#d-rem').textContent = rm.length > 1 ? `Wir erinnern dich per ${ch} – 2 Stunden und 1,5 Stunden vorher.` : rm.length ? `Wir erinnern dich per ${ch} – 1,5 Stunden vorher.` : 'Es geht ja gleich los – bis gleich bei uns.';
-  f.reset(); show('done'); mineDot(); soon();
-});
-$('#d-again').addEventListener('click', () => { Object.assign(st, { svc: null, m: null, date: null, time: null }); show('svc'); });
+  pane('done').dataset.id = b.id;
+  $('#d-cx').hidden = false; $('#d-sure').hidden = true;
+  show('done', focus);
+}
+const fresh = (focus) => { Object.assign(st, { svc: null, m: null, date: null, time: null }); show('svc', focus); };
+$('#d-again').addEventListener('click', () => fresh());
+// Absagen mit Rückfrage direkt in der Bestätigung
+$('#d-cx').addEventListener('click', () => { $('#d-cx').hidden = true; $('#d-sure').hidden = false; $('#d-yes').focus(); });
+$('#d-no').addEventListener('click', () => { $('#d-sure').hidden = true; $('#d-cx').hidden = false; $('#d-cx').focus(); });
+$('#d-yes').addEventListener('click', () => { B.cancel(pane('done').dataset.id); fresh(); mineDot(); soon(); });
 ['name', 'phone', 'email'].forEach((k) => f[k].addEventListener('input', () => { errs[k].textContent = ''; f[k].removeAttribute('aria-invalid'); }));
 
 /* ---- Als Nächstes frei ---- */
@@ -975,10 +989,12 @@ dlg.addEventListener('click', (e) => {
   const acts = $('.acts', li);
   if (t.hasAttribute('data-ask')) { acts.innerHTML = `<p class="ask">Diesen Termin wirklich absagen?</p><button type="button" class="danger" data-yes>Ja, absagen</button><button type="button" data-keep>Behalten</button>`; $('[data-keep]', acts).focus(); }
   else if (t.hasAttribute('data-keep')) { renderMine(); }
-  else if (t.hasAttribute('data-yes')) { B.cancel(li.dataset.id); renderMine(); mineDot(); soon(); $('#mine-live').textContent = 'Der Termin ist abgesagt.'; $('.x-btn', dlg).focus(); }
+  else if (t.hasAttribute('data-yes')) { B.cancel(li.dataset.id); if (cur === 'done' && pane('done').dataset.id === li.dataset.id) fresh(false); renderMine(); mineDot(); soon(); $('#mine-live').textContent = 'Der Termin ist abgesagt.'; $('.x-btn', dlg).focus(); }
 });
 $$('[data-close]').forEach((b) => b.closest('dialog') && b.classList.contains('x-btn') && b.addEventListener('click', () => b.closest('dialog').close()));
 mineDot();
+const last = B.last();
+if (last) { showDone(last, false); $('#d-h').focus({ preventScroll: true }); }
 
 /* ---- Galerie & Lightbox ---- */
 const tiles = $$('[data-lb]'), lb = $('#lb'), fr = $('#lb-f'), li = $('#lb-i');

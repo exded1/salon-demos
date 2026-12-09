@@ -268,6 +268,7 @@ p{margin:0}
 .done p{max-width:46ch;color:#d3cdc4}
 .done p + p{margin-top:12px;color:var(--mu)}
 .done .send{margin-top:32px}
+.done .sure{margin-top:20px;gap:12px 16px}.done .sure p{width:100%;max-width:none;margin:0;color:inherit}
 @media (max-width:860px){
   .sum{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}
   .sum li,.sum li.ok,.sum li.cur{border:0}
@@ -824,7 +825,7 @@ html.js .now,html.js .now>*,html.js .now::after,html.js .now img{transition:none
       $('#stage-h').focus({ preventScroll: true });
     }
   }
-  const toBooking = (pre) => { Object.assign(st, { s: null, m: null, d: null, t: null }, pre); go(pre.t ? 'f' : pre.s ? 'm' : 's'); };
+  const toBooking = (pre) => { B.forget(); Object.assign(st, { s: null, m: null, d: null, t: null }, pre); go(pre.t ? 'f' : pre.s ? 'm' : 's'); };
 
   let picking = 0;
   stage.addEventListener('click', (e) => {
@@ -858,9 +859,11 @@ html.js .now,html.js .now>*,html.js .now::after,html.js .now img{transition:none
       if (id) { const x = $('#' + id); x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', 'err'); x.focus(); }
       return;
     }
-    showDone(r.booking);
+    showDone(r.booking, true);
+    const _r = done.getBoundingClientRect(); if (_r.top < 90 || _r.top > innerHeight * .55) scrollTo({ top: scrollY + _r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); // Bestätigung sichtbar, nicht unter dem Kopf
   });
-  function showDone(b) {
+  // Bestätigung zeigen – nach dem Buchen (fresh: mit Signatur-Animation) und beim Wiederkommen, solange der Termin bevorsteht
+  function showDone(b, fresh) {
     const h0 = $('#termin').offsetHeight;
     stage.hidden = true;
     sum.innerHTML = '';
@@ -869,7 +872,10 @@ html.js .now,html.js .now>*,html.js .now::after,html.js .now img{transition:none
       <p class="rem">${T.rem(b)}</p>
       <div class="send cal2"><a class="btn" download="termin.ics" href="${B.icsUrl(b)}">In Apple-/Outlook-Kalender</a><a class="btn" target="_blank" rel="noopener" href="${B.googleUrl(b)}">In Google Kalender</a></div>
       <p>${T.note}</p>
-      <div class="send"><button class="btn-q" type="button" id="again">${T.again}</button></div>`;
+      <div class="send"><button class="btn-q" type="button" id="again">${T.again}</button><button class="btn-q" type="button" id="dCancel">Termin absagen</button></div>
+      <div class="send sure" id="dSure" hidden><p>Wirklich absagen?</p><button class="btn" type="button" id="dYes">Ja, absagen</button><button class="btn-q" type="button" id="dNo">Nein, bleibt</button></div>`;
+    done.dataset.id = b.id;
+    if (fresh) {
     // Signatur: Häkchen zeichnet sich, Linie wischt, Satz steigt aus der Maske, Termin schiebt sich von links herein
     anim($('.tick path', done), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, easing: K });
     anim($('.done-line', done), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, delay: 180, easing: K });
@@ -879,11 +885,19 @@ html.js .now,html.js .now>*,html.js .now::after,html.js .now img{transition:none
     // Höhepunkt: die Kalender-Buttons wischen nacheinander von unten auf
     $$('.cal2 .btn', done).forEach((el, i) => anim(el, [{ clipPath: 'inset(100% 0 0 0)', transform: 'translateY(10px)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 420, delay: 860 + i * 90, easing: K }));
     flip(h0);
-    const _r = done.getBoundingClientRect(); if (_r.top < 90 || _r.top > innerHeight * .55) scrollTo({ top: scrollY + _r.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); // Bestätigung sichtbar, nicht unter dem Kopf
+    }
     done.focus({ preventScroll: true });
     renderSoon(); countMine();
   }
-  done.addEventListener('click', (e) => { if (e.target.id === 'again') { Object.assign(st, { s: null, m: null, d: null, t: null }); go('s'); } });
+  const fresh0 = () => { B.forget(); Object.assign(st, { s: null, m: null, d: null, t: null }); };
+  done.addEventListener('click', (e) => {
+    const id = e.target.closest('button')?.id;
+    if (id === 'again') { fresh0(); go('s'); }
+    // Absagen mit Rückfrage direkt in der Bestätigung
+    else if (id === 'dCancel') { $('#dCancel').hidden = true; $('#dSure').hidden = false; $('#dYes').focus(); }
+    else if (id === 'dNo') { $('#dSure').hidden = true; $('#dCancel').hidden = false; $('#dCancel').focus(); }
+    else if (id === 'dYes') { B.cancel(done.dataset.id); fresh0(); go('s'); }
+  });
 
   document.addEventListener('click', (e) => {
     const p = e.target.closest('[data-pick]');
@@ -929,6 +943,7 @@ html.js .now,html.js .now>*,html.js .now::after,html.js .now img{transition:none
     } else if (e.target.closest('[data-yes]')) {
       const b = B.mine().find((x) => x.id === li.dataset.id);
       B.cancel(li.dataset.id);
+      if (!done.hidden && done.dataset.id === li.dataset.id) { Object.assign(st, { s: null, m: null, d: null, t: null }); go('s', false); }
       countMine(); renderSoon();
       if (b) ml.textContent = T.cancelled(b);
       const after = () => { renderMine(); (mb.querySelector('[data-ask]') || mb.querySelector('.btn') || $('[data-close]', mine)).focus(); };
@@ -1084,6 +1099,8 @@ html.js .now,html.js .now>*,html.js .now::after,html.js .now img{transition:none
     const par = () => { pt = 0; seen.forEach((w) => { const r = w.getBoundingClientRect(), el = w.matches('.px') ? w : $('.px', w), pr = (innerHeight - r.top) / (innerHeight + r.height); el.style.translate = `0 calc(${(pr * 2 - 1).toFixed(3)} * var(--p))`; }); };
     addEventListener('scroll', () => { pt ||= requestAnimationFrame(par); }, { passive: true });
   }
+  const last = B.last();
+  if (last) showDone(last);
 })();
 </script>
 </body>

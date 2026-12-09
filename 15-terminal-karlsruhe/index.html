@@ -434,6 +434,8 @@ dialog::backdrop{background:rgba(10,11,12,.55)}
 .done:not([hidden]) .cta.cal .btn+.btn{animation-delay:700ms}
 @keyframes calIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .done .cta.again{margin-top:0}
+.done .btn[hidden]{display:none}
+.done .sure:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;width:100%}.done .sure p{width:100%;margin:0;font-weight:700}
 .done .done-t{grid-column:1/-1}
 /* Dialoge: Desktop Scale + Fade, Handy als Sheet */
 @keyframes dlgIn{from{opacity:0;transform:scale(.96)}}
@@ -584,7 +586,7 @@ dialog::backdrop{background:rgba(10,11,12,.55)}
       <p class="done-line" id="done-line"></p>
       <p class="rem" id="done-rem"></p>
       <div class="cta cal"><a class="btn" id="ics" href="#" download="termin.ics">In Apple-/Outlook-Kalender</a><a class="btn" id="gcal" href="#" target="_blank" rel="noopener">In Google Kalender</a></div>
-      <div class="cta again"><button type="button" class="btn btn-soft" id="again">Noch einen Termin buchen</button></div>
+      <div class="cta again"><button type="button" class="btn btn-soft" id="again">Noch einen Termin buchen</button><button type="button" class="btn btn-soft" id="dCancel">Termin absagen</button><div class="sure" id="dSure" hidden><p>Wirklich absagen?</p><button type="button" class="btn btn-soft" id="dYes">Ja, absagen</button><button type="button" class="btn" id="dNo">Nein, bleibt</button></div></div>
       <p class="done-t" id="done-t"></p>
     </div>
   </div>
@@ -953,7 +955,13 @@ form.addEventListener('submit', async (e) => {
     else { const f = !String(fd.get('name')).trim() ? 'name' : /Telefon/.test(res.error) ? 'phone' : /E-Mail/.test(res.error) ? 'email' : 'consent'; form.elements[f].focus(); }
     return;
   }
-  const b = res.booking, m = B.master(b.master), s = B.service(b.service);
+  showDone(res.booking);
+  go($('#done'));
+  renderLive(); mineDot();
+});
+// Bestätigung zeigen – nach dem Buchen und beim Wiederkommen (Neuladen, Zurück), solange der Termin bevorsteht
+function showDone(b) {
+  const m = B.master(b.master), s = B.service(b.service);
   $('#done-time').innerHTML = [...b.time].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('') + '<span class="vh"> Uhr</span>';
   $('#done-line').innerHTML = `<mark>${esc(rel(b.date))}</mark> · ${esc(B.formatDate(b.date))}<br>${esc(s.name)} bei ${esc(m.name)} · ${dur(s.min)} · ${B.price(s)}`;
   const rr = b.reminders || [], ch = [rr[0]?.sms && 'SMS', rr[0]?.email && 'E-Mail'].filter(Boolean).join(' und ');
@@ -962,11 +970,12 @@ form.addEventListener('submit', async (e) => {
   $('#done-t').textContent = `Dein Stuhl ist reserviert, ${b.name}. Komm fünf Minuten vorher, dann geht's pünktlich los. Absagen oder nachsehen kannst du oben unter „Mein Termin“.`;
   $('#ics').href = B.icsUrl(b);
   form.hidden = true; $('#done').hidden = false;
-  go($('#done'));
+  $('#done').dataset.id = b.id;
+  $('#dCancel').hidden = false; $('#dSure').hidden = true;
   $('#done').focus({ preventScroll: true });
-  renderLive(); mineDot();
-});
+}
 function resetForm() {
+  B.forget(); // neue Buchung beginnt: alte Bestätigung nicht mehr zurückholen
   KEYS.forEach((k) => (state[k] = null));
   mode = 'quick';
   $$('input[type=radio], input[name=service]', form).forEach((i) => (i.checked = false));
@@ -977,6 +986,10 @@ function resetForm() {
 }
 function showForm() { if (form.hidden) { form.hidden = false; $('#done').hidden = true; resetForm(); } }
 $('#again').addEventListener('click', () => { showForm(); resetForm(); go(st.service); $('input', st.service).focus({ preventScroll: true }); });
+// Absagen mit Rückfrage direkt in der Bestätigung
+$('#dCancel').addEventListener('click', () => { $('#dCancel').hidden = true; $('#dSure').hidden = false; $('#dYes').focus(); });
+$('#dNo').addEventListener('click', () => { $('#dSure').hidden = true; $('#dCancel').hidden = false; $('#dCancel').focus(); });
+$('#dYes').addEventListener('click', () => { B.cancel($('#done').dataset.id); renderLive(); mineDot(); renderQuick(); $('#again').click(); });
 renderServices(); sync();
 
 /* Mein Termin */
@@ -1002,6 +1015,7 @@ mineList.addEventListener('click', (e) => {
     $('.ask', row).remove(); $('.acts', row).hidden = false; $('[data-ask]', row).focus();
   } else if (e.target.closest('[data-yes]')) {
     B.cancel(row.dataset.id);
+    if (!$('#done').hidden && $('#done').dataset.id === row.dataset.id) showForm(); // Bestätigung des abgesagten Termins weg
     $('#mine-toast').textContent = 'Abgesagt. Danke, dass du Bescheid gibst – so bekommt jemand anderes den Stuhl.';
     fallOut(row).then(() => {
       renderMine(); renderLive(); mineDot(); renderQuick();
@@ -1228,6 +1242,8 @@ function printFx() {
   if (rm()) return;
   $('.voucher').animate([{ clipPath: 'inset(0 0 100% 0)', transform: 'translateY(-14px)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: M.print, easing: M.ease });
 }
+const last = B.last();
+if (last) showDone(last);
 })();
 </script>
 </body>
