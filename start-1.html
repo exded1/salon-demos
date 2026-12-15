@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Salon-Websites mit Online-Buchung · Galerie</title>
+<meta name="description" content="15 fertige Website-Konzepte für Friseure und Barbershops – jede mit eigener Online-Terminbuchung, gebaut für Handy, Tablet und PC.">
+<meta name="theme-color" content="#0e0d0c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0d0c'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23e3a46d' font-family='serif'%3E15%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=bodoni-moda:400,400i,500|hanken-grotesk:400,500,600&display=swap">
+<style>
+  :root {
+    --bg: #0e0d0c; --ink: #efe8dd; --mute: #b3a99b; --line: rgba(239,232,221,.16); --hot: #e3a46d;
+    --serif: "Bodoni Moda", "Didot", Georgia, serif; --sans: "Hanken Grotesk", "Helvetica Neue", sans-serif;
+    --out: cubic-bezier(.23, 1, .32, 1); --io: cubic-bezier(.77, 0, .175, 1);
+    --rail: 0px; --pad: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; background: var(--bg); }
+  body { margin: 0; color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--hot); outline-offset: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  img { display: block; }
+
+  /* ---------- Einstieg ---------- */
+  .intro { min-height: 100svh; scroll-snap-align: start; display: grid; align-content: center; gap: 28px; padding: 72px var(--pad) 40px; position: relative; }
+  .intro > .txt { display: grid; gap: 24px; }
+  .intro h1 { margin: 0; font: 400 clamp(44px, 11.5vw, 108px)/.94 var(--serif); letter-spacing: -.025em; max-width: 9ch; padding-left: .04em; }
+  .intro h1 em { color: var(--hot); }
+  .intro h1 .l { display: block; }
+  .lead { margin: 0; max-width: 44ch; color: var(--mute); font-size: clamp(17px, 1.35vw, 19px); }
+  .strip { display: flex; gap: 3px; height: 40svh; order: -1; margin: 0 calc(var(--pad) * -1) 8px; }
+  @media (max-width: 767px) { .intro { padding-top: 0; align-content: start; } }
+  .strip span { flex: 1; overflow: hidden; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; transition: transform 160ms var(--out); }
+  .btn:active { transform: scale(.97); }
+  .lnk { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+
+  /* ---------- Galerie ---------- */
+  .slide { position: relative; height: 100svh; min-height: 520px; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; isolation: isolate; display: grid; align-items: end; }
+  .slide .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .slide::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(14,13,12,.55) 0%, rgba(14,13,12,0) 26%, rgba(14,13,12,0) 42%, rgba(14,13,12,.9) 86%, #0e0d0c 100%); }
+  .cap { padding: 0 var(--pad) calc(40px + env(safe-area-inset-bottom)); margin-left: var(--rail); max-width: 1100px; }
+  .cap { text-shadow: 0 1px 18px rgba(0,0,0,.45); }
+  .no { margin: 0 0 6px; font-size: 16px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .no span { color: var(--ink); }
+  .name { margin: 0; font: 400 clamp(52px, 15vw, 188px)/.9 var(--serif); letter-spacing: -.03em; overflow-wrap: normal; word-break: keep-all; hyphens: manual; padding-bottom: .06em; }
+  /* Schriftgröße an das längste Wort koppeln: nie Umbruch im Wort, mehrwortige Namen brechen an Leerzeichen */
+  .cap { container-type: inline-size; }
+  .name { font-size: min(clamp(52px, 15vw, 188px), calc(100cqi / (var(--len) * var(--cw, .59)))); }
+  .name span { display: block; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .what { margin: 0; font-size: clamp(17px, 1.5vw, 20px); }
+  .go { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid rgba(239,232,221,.4); text-decoration: none; font-weight: 600; color: var(--ink); transition: transform 160ms var(--out), background-color 200ms ease, color 200ms ease; }
+  .go:active { transform: scale(.97); }
+  .go svg { transition: transform 240ms var(--out); }
+  .peek { display: none; }
+
+  /* Schienen: Fortschritt (Handy), Nummern (Tablet), Namen (PC) */
+  .bar, .count, .rail { display: none; }
+
+  /* ---------- Schluss ---------- */
+  .end { min-height: 100svh; scroll-snap-align: start; padding: 88px var(--pad) 32px; display: grid; align-content: space-between; gap: 64px; }
+  .end h2 { margin: 0 0 28px; font: 400 clamp(36px, 6vw, 72px)/1 var(--serif); letter-spacing: -.02em; }
+  .feat { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .feat li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .ask { display: grid; gap: 20px; }
+  .ask p { margin: 0; font: 400 italic clamp(34px, 6vw, 80px)/1 var(--serif); letter-spacing: -.02em; max-width: 14ch; }
+  .note { margin: 0; color: var(--mute); font-size: 16px; border-top: 1px solid var(--line); padding-top: 20px; max-width: 70ch; }
+
+  /* ---------- Handy: Fortschritt oben ---------- */
+  @media (max-width: 767px) {
+    html.js .bar { display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 5; background: var(--line); }
+    html.js .bar i { display: block; height: 100%; background: var(--hot); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 500ms var(--out); }
+    html.js .count { display: block; position: fixed; top: 14px; right: var(--pad); z-index: 5; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--ink); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+    html.js .bar, html.js .count { opacity: 0; transition: opacity 300ms ease; }
+    html.js.ing .bar, html.js.ing .count { opacity: 1; }
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (min-width: 768px) {
+    :root { --pad: 48px; }
+    .intro { padding-top: 96px; gap: 36px; }
+    .intro h1 { max-width: 10ch; }
+    .strip { height: 34svh; gap: 4px; order: 0; margin: 0; }
+    .cap { padding-bottom: 56px; padding-right: 280px; }
+    .peek { display: block; position: absolute; right: 88px; bottom: 56px; width: 150px; border-radius: 20px; overflow: hidden; outline: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+    .peek img { width: 100%; height: auto; aspect-ratio: 780 / 1300; object-fit: cover; object-position: top; }
+    .rail { display: block; position: fixed; top: 50%; right: 16px; z-index: 5; transform: translateY(-50%); }
+    .rail ol { list-style: none; margin: 0; padding: 0; }
+    .rail a { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 44px; min-width: 44px; text-decoration: none; color: var(--mute); font-size: 16px; font-variant-numeric: tabular-nums; text-shadow: 0 1px 10px rgba(0,0,0,.8), 0 0 2px rgba(0,0,0,.6); }
+    .rail b { display: none; font-weight: 400; }
+    .rail a[aria-current] { color: var(--ink); }
+    .rail i { font-style: normal; position: relative; }
+    .rail a[aria-current] i::after { content: ""; position: absolute; right: calc(100% + 8px); top: 50%; width: 14px; height: 1px; background: var(--hot); }
+    html.js .rail { opacity: 0; transition: opacity 300ms ease; }
+    html.js.ing .rail { opacity: 1; }
+    .end { padding-right: 96px; }
+    .feat { columns: 2; column-gap: 48px; border-top: 0; }
+    .feat li { break-inside: avoid; }
+  }
+
+  /* ---------- PC: fixierte Namensliste links ---------- */
+  @media (min-width: 1100px) {
+    :root { --pad: 64px; --rail: 220px; }
+    .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 40px 64px; padding-top: 64px; }
+    .intro > .txt { gap: 32px; }
+    .intro h1 { max-width: 10ch; }
+    .strip { height: 74svh; }
+    .slide::before { background:
+      linear-gradient(90deg, rgba(14,13,12,.82) 0, rgba(14,13,12,.35) 300px, rgba(14,13,12,0) 520px),
+      linear-gradient(180deg, rgba(14,13,12,.4) 0%, rgba(14,13,12,0) 24%, rgba(14,13,12,0) 48%, rgba(14,13,12,.88) 90%, #0e0d0c 100%); }
+    .cap { padding-bottom: 64px; padding-right: 300px; }
+    .peek { right: 64px; bottom: 64px; width: 172px; }
+    .rail { left: 48px; right: auto; }
+    .rail a { justify-content: flex-start; gap: 16px; min-height: 40px; }
+    .rail b { display: inline; }
+    .rail i { width: 2ch; font-size: 14px; }
+    .rail a[aria-current] i::after { right: auto; left: calc(100% + 4px); width: 8px; }
+    .rail a[aria-current] b { transform: translateX(10px); }
+    .rail b { transition: transform 300ms var(--out); }
+    .end { margin-left: var(--rail); padding-right: var(--pad); grid-template-columns: 1.3fr 1fr; align-content: end; align-items: end; }
+    .end .note { grid-column: 1 / -1; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .go:hover svg { transform: translateX(5px); }
+    .go:hover { background: var(--ink); color: var(--bg); }
+    .rail a:hover { color: var(--ink); }
+    .btn:hover { background: var(--hot); }
+    .lnk:hover { text-decoration-color: var(--ink); }
+    .peek { transition: transform 400ms var(--out); }
+    .slide:has(.go:hover) .peek { transform: translateY(-8px); }
+  }
+
+  /* ---------- Bewegung (nur mit JS; ohne JS ist alles sichtbar) ---------- */
+  html.js .intro h1 .l, html.js .intro .lead, html.js .intro .acts { animation: rise 900ms var(--out) both; }
+  html.js .intro h1 .l:nth-child(2) { animation-delay: 80ms; }
+  html.js .intro h1 .l:nth-child(3) { animation-delay: 160ms; }
+  html.js .intro .lead { animation-delay: 240ms; }
+  html.js .intro .acts { animation-delay: 300ms; }
+  html.js .strip span { animation: wipe 800ms var(--io) both; animation-delay: calc(150ms + var(--i) * 25ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+  html.js .slide .bg { transform: scale(1.07); transition: transform 1600ms var(--out); }
+  html.js .slide .name span { clip-path: inset(0 0 100% 0); transform: translateY(30%); transition: clip-path 1000ms var(--out), transform 1000ms var(--out); }
+  html.js .slide .no, html.js .slide .row, html.js .slide .peek { opacity: 0; transform: translateY(16px); transition: opacity 700ms ease, transform 900ms var(--out); }
+  html.js .slide.on .bg { transform: none; }
+  html.js .slide.on .name span { clip-path: inset(0 0 -10% 0); transform: none; }
+  html.js .slide.on .no { opacity: 1; transform: none; transition-delay: 120ms; }
+  html.js .slide.on .row { opacity: 1; transform: none; transition-delay: 260ms; }
+  html.js .slide.on .peek { opacity: 1; transform: none; transition-delay: 380ms; }
+
+  /* Seitenwechsel: Foto der Galerie wird zum Hero der Demo (Chrome/Edge/Safari 18+, sonst normaler Wechsel) */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(hero) { animation-duration: .65s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-snap-type: y proximity; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html.js .slide .bg, html.js .slide .name span, html.js .slide .no, html.js .slide .row, html.js .slide .peek { opacity: 1; transform: none; clip-path: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header class="intro">
+  <div class="txt">
+    <h1><span class="l">15 Salons,</span> <span class="l">15 Websites,</span> <span class="l"><em>jede bucht selbst.</em></span></h1>
+    <p class="lead">Fertige Website-Konzepte für Friseure und Barbershops. Klicken Sie sich durch – am besten auch auf dem Handy – und buchen Sie testweise einen Termin.</p>
+    <div class="acts">
+      <a class="btn" href="#s01">Zur Auswahl <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11M4.5 10 9 14.5 13.5 10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="lnk" href="#kann">Was jede Seite kann</a>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true"><span style="--i:0"><img src="01-kante-berlin/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:1"><img src="02-seidenglanz-muenchen/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:2"><img src="03-ahoi-barbier-hamburg/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:3"><img src="04-lockenkopf-koeln/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:4"><img src="05-salon-sonja-leipzig/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:5"><img src="06-nord-kiel/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:6"><img src="07-goldene-schere-frankfurt/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:7"><img src="08-farbraum-stuttgart/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:8"><img src="09-neon-fade-essen/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:9"><img src="10-wurzelwerk-freiburg/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:10"><img src="11-die-bartei-hannover/img/interior.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:11"><img src="12-schnittmuster-nuernberg/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:12"><img src="13-kamm-und-kumpel-bremen/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:13"><img src="14-kiri-duesseldorf/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span><span style="--i:14"><img src="15-terminal-karlsruhe/img/hero.webp" width="1536" height="1024" alt="" decoding="async"></span></div>
+</header>
+
+<nav class="rail" aria-label="Die 15 Seiten"><ol><li><a href="#s01"><i>01</i><b>KANTE</b></a></li><li><a href="#s02"><i>02</i><b>Seidenglanz</b></a></li><li><a href="#s03"><i>03</i><b>Ahoi Barbier</b></a></li><li><a href="#s04"><i>04</i><b>Lockenkopf</b></a></li><li><a href="#s05"><i>05</i><b>Salon Sonja</b></a></li><li><a href="#s06"><i>06</i><b>NORD</b></a></li><li><a href="#s07"><i>07</i><b>Goldene Schere</b></a></li><li><a href="#s08"><i>08</i><b>Farbraum</b></a></li><li><a href="#s09"><i>09</i><b>NEON FADE</b></a></li><li><a href="#s10"><i>10</i><b>Wurzelwerk</b></a></li><li><a href="#s11"><i>11</i><b>Die Bartei</b></a></li><li><a href="#s12"><i>12</i><b>Schnittmuster</b></a></li><li><a href="#s13"><i>13</i><b>Kamm &amp; Kumpel</b></a></li><li><a href="#s14"><i>14</i><b>KIRI</b></a></li><li><a href="#s15"><i>15</i><b>TERMINAL</b></a></li></ol></nav>
+<div class="bar" aria-hidden="true"><i></i></div>
+<p class="count" aria-hidden="true"><span id="cnum">01</span> / 15</p>
+
+<main>
+<section class="slide" id="s01" aria-labelledby="n01" data-i="0">
+  <img class="bg" src="01-kante-berlin/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>01</span> / 15 · Barber</p>
+    <h2 class="name" id="n01" style="--len:5;--cw:.74"><span>KANTE</span></h2>
+    <div class="row">
+      <p class="what">Barbershop, Berlin-Kreuzberg</p>
+      <a class="go" href="01-kante-berlin/">Ansehen<span class="sr"> – KANTE</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="01-kante-berlin/" tabindex="-1" aria-hidden="true"><img src="_start/01-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s02" aria-labelledby="n02" data-i="1">
+  <img class="bg" src="02-seidenglanz-muenchen/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>02</span> / 15 · Salon</p>
+    <h2 class="name" id="n02" style="--len:11"><span>Seidenglanz</span></h2>
+    <div class="row">
+      <p class="what">Damensalon, München-Schwabing</p>
+      <a class="go" href="02-seidenglanz-muenchen/">Ansehen<span class="sr"> – Seidenglanz</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="02-seidenglanz-muenchen/" tabindex="-1" aria-hidden="true"><img src="_start/02-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s03" aria-labelledby="n03" data-i="2">
+  <img class="bg" src="03-ahoi-barbier-hamburg/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>03</span> / 15 · Barber</p>
+    <h2 class="name" id="n03" style="--len:7"><span>Ahoi Barbier</span></h2>
+    <div class="row">
+      <p class="what">Barbershop, Hamburg-St. Pauli</p>
+      <a class="go" href="03-ahoi-barbier-hamburg/">Ansehen<span class="sr"> – Ahoi Barbier</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="03-ahoi-barbier-hamburg/" tabindex="-1" aria-hidden="true"><img src="_start/03-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s04" aria-labelledby="n04" data-i="3">
+  <img class="bg" src="04-lockenkopf-koeln/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>04</span> / 15 · Familie</p>
+    <h2 class="name" id="n04" style="--len:10"><span>Lockenkopf</span></h2>
+    <div class="row">
+      <p class="what">Kinder- &amp; Familienfriseur, Köln</p>
+      <a class="go" href="04-lockenkopf-koeln/">Ansehen<span class="sr"> – Lockenkopf</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="04-lockenkopf-koeln/" tabindex="-1" aria-hidden="true"><img src="_start/04-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s05" aria-labelledby="n05" data-i="4">
+  <img class="bg" src="05-salon-sonja-leipzig/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>05</span> / 15 · Salon</p>
+    <h2 class="name" id="n05" style="--len:5"><span>Salon Sonja</span></h2>
+    <div class="row">
+      <p class="what">Friseur seit 1974, Leipzig</p>
+      <a class="go" href="05-salon-sonja-leipzig/">Ansehen<span class="sr"> – Salon Sonja</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="05-salon-sonja-leipzig/" tabindex="-1" aria-hidden="true"><img src="_start/05-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s06" aria-labelledby="n06" data-i="5">
+  <img class="bg" src="06-nord-kiel/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>06</span> / 15 · Salon</p>
+    <h2 class="name" id="n06" style="--len:4;--cw:.74"><span>NORD</span></h2>
+    <div class="row">
+      <p class="what">Friseur, Kiel</p>
+      <a class="go" href="06-nord-kiel/">Ansehen<span class="sr"> – NORD</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="06-nord-kiel/" tabindex="-1" aria-hidden="true"><img src="_start/06-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s07" aria-labelledby="n07" data-i="6">
+  <img class="bg" src="07-goldene-schere-frankfurt/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>07</span> / 15 · Barber</p>
+    <h2 class="name" id="n07" style="--len:7"><span>Goldene Schere</span></h2>
+    <div class="row">
+      <p class="what">Herrenbarbier, Frankfurt</p>
+      <a class="go" href="07-goldene-schere-frankfurt/">Ansehen<span class="sr"> – Goldene Schere</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="07-goldene-schere-frankfurt/" tabindex="-1" aria-hidden="true"><img src="_start/07-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s08" aria-labelledby="n08" data-i="7">
+  <img class="bg" src="08-farbraum-stuttgart/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>08</span> / 15 · Salon</p>
+    <h2 class="name" id="n08" style="--len:8"><span>Farbraum</span></h2>
+    <div class="row">
+      <p class="what">Color-Studio, Stuttgart</p>
+      <a class="go" href="08-farbraum-stuttgart/">Ansehen<span class="sr"> – Farbraum</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="08-farbraum-stuttgart/" tabindex="-1" aria-hidden="true"><img src="_start/08-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s09" aria-labelledby="n09" data-i="8">
+  <img class="bg" src="09-neon-fade-essen/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>09</span> / 15 · Barber</p>
+    <h2 class="name" id="n09" style="--len:4;--cw:.74"><span>NEON FADE</span></h2>
+    <div class="row">
+      <p class="what">Barbershop, Essen</p>
+      <a class="go" href="09-neon-fade-essen/">Ansehen<span class="sr"> – NEON FADE</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="09-neon-fade-essen/" tabindex="-1" aria-hidden="true"><img src="_start/09-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s10" aria-labelledby="n10" data-i="9">
+  <img class="bg" src="10-wurzelwerk-freiburg/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>10</span> / 15 · Salon</p>
+    <h2 class="name" id="n10" style="--len:10"><span>Wurzelwerk</span></h2>
+    <div class="row">
+      <p class="what">Naturfriseur, Freiburg</p>
+      <a class="go" href="10-wurzelwerk-freiburg/">Ansehen<span class="sr"> – Wurzelwerk</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="10-wurzelwerk-freiburg/" tabindex="-1" aria-hidden="true"><img src="_start/10-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s11" aria-labelledby="n11" data-i="10">
+  <img class="bg" src="11-die-bartei-hannover/img/interior.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>11</span> / 15 · Barber</p>
+    <h2 class="name" id="n11" style="--len:6"><span>Die Bartei</span></h2>
+    <div class="row">
+      <p class="what">Bart &amp; Barber, Hannover</p>
+      <a class="go" href="11-die-bartei-hannover/">Ansehen<span class="sr"> – Die Bartei</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="11-die-bartei-hannover/" tabindex="-1" aria-hidden="true"><img src="_start/11-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s12" aria-labelledby="n12" data-i="11">
+  <img class="bg" src="12-schnittmuster-nuernberg/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>12</span> / 15 · Salon</p>
+    <h2 class="name" id="n12" style="--len:13"><span>Schnittmuster</span></h2>
+    <div class="row">
+      <p class="what">Fashion-Salon, Nürnberg</p>
+      <a class="go" href="12-schnittmuster-nuernberg/">Ansehen<span class="sr"> – Schnittmuster</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="12-schnittmuster-nuernberg/" tabindex="-1" aria-hidden="true"><img src="_start/12-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s13" aria-labelledby="n13" data-i="12">
+  <img class="bg" src="13-kamm-und-kumpel-bremen/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>13</span> / 15 · Barber</p>
+    <h2 class="name" id="n13" style="--len:8"><span>Kamm&nbsp;&amp; Kumpel</span></h2>
+    <div class="row">
+      <p class="what">Barber mit Kaffee, Bremen</p>
+      <a class="go" href="13-kamm-und-kumpel-bremen/">Ansehen<span class="sr"> – Kamm &amp; Kumpel</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="13-kamm-und-kumpel-bremen/" tabindex="-1" aria-hidden="true"><img src="_start/13-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s14" aria-labelledby="n14" data-i="13">
+  <img class="bg" src="14-kiri-duesseldorf/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>14</span> / 15 · Spa</p>
+    <h2 class="name" id="n14" style="--len:4;--cw:.74"><span>KIRI</span></h2>
+    <div class="row">
+      <p class="what">Japanischer Head Spa, Düsseldorf</p>
+      <a class="go" href="14-kiri-duesseldorf/">Ansehen<span class="sr"> – KIRI</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="14-kiri-duesseldorf/" tabindex="-1" aria-hidden="true"><img src="_start/14-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+<section class="slide" id="s15" aria-labelledby="n15" data-i="14">
+  <img class="bg" src="15-terminal-karlsruhe/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  <div class="cap">
+    <p class="no"><span>15</span> / 15 · Barber</p>
+    <h2 class="name" id="n15" style="--len:8;--cw:.74"><span>TERMINAL</span></h2>
+    <div class="row">
+      <p class="what">Schnell-Barber, Karlsruhe</p>
+      <a class="go" href="15-terminal-karlsruhe/">Ansehen<span class="sr"> – TERMINAL</span> <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <a class="peek" href="15-terminal-karlsruhe/" tabindex="-1" aria-hidden="true"><img src="_start/15-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></a>
+</section>
+</main>
+
+<footer class="end" id="kann">
+  <div>
+    <h2>Was jede Seite kann</h2>
+    <ul class="feat"><li>Online-Terminbuchung mit Leistung, Mitarbeiter, Tag und Uhrzeit</li><li>„Bald frei“: der nächste freie Termin pro Mitarbeiter</li><li>„Mein Termin“: ansehen und absagen</li><li>„In den Kalender“ für iPhone, Android und PC</li><li>Gutschein reservieren</li><li>Galerie, FAQ und Anfahrt</li><li>Für Handy, Tablet und PC gebaut</li><li>DSGVO-freundlich: keine Tracker, Schriften von Bunny Fonts</li><li>Preise und Zeiten zentral pflegbar</li></ul>
+  </div>
+  <div class="ask">
+    <p>Welche passt zu Ihrem Salon?</p>
+    <div><a class="btn" href="#s01">Zurück zur Auswahl <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14V3M4.5 7.5 9 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+  </div>
+  <p class="note">Alle Salons, Personen, Adressen und Telefonnummern sind frei erfunden. Gebuchte Demo-Termine bleiben nur in Ihrem Browser.</p>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const slides = [...document.querySelectorAll('.slide')];
+  const links = [...document.querySelectorAll('.rail a')];
+  const bar = document.querySelector('.bar i'), cnum = document.getElementById('cnum');
+  const setActive = (i) => {
+    links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    bar.style.setProperty('--p', (i + 1) / slides.length);
+    cnum.textContent = String(i + 1).padStart(2, '0');
+  };
+  // aktive Seite = die, die den Großteil des Bildschirms füllt
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('on'); setActive(+e.target.dataset.i); }
+  }), { threshold: 0.55 });
+  slides.forEach((s) => io.observe(s));
+  // Schienen nur zeigen, solange die Galerie im Bild ist
+  const main = document.querySelector('main');
+  new IntersectionObserver(([e]) => root.classList.toggle('ing', e.isIntersecting), { rootMargin: '-50% 0px -50% 0px' }).observe(main);
+
+  // nur das Foto der angeklickten (bzw. zuletzt besuchten) Seite bekommt den Übergangsnamen
+  const tag = (dir) => slides.forEach((s) => {
+    s.querySelector('.bg').style.viewTransitionName = s.querySelector('.go').getAttribute('href') === dir + '/' ? 'hero' : '';
+  });
+  addEventListener('pageswap', (e) => {
+    const m = e.activation?.entry?.url.match(/\/(\d\d-[^/]+)\/?$/);
+    if (e.viewTransition && m) tag(m[1]);
+  });
+  addEventListener('pagereveal', (e) => {
+    const m = window.navigation?.activation?.from?.url.match(/\/(\d\d-[^/]+)\/?$/);
+    if (e.viewTransition && m) {
+      tag(m[1]);
+      const s = slides.find((s) => s.querySelector('.go').getAttribute('href') === m[1] + '/');
+      if (s) { s.classList.add('on'); }
+    }
+  });
+</script>
+</body>
+</html>

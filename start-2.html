@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Salon-Websites mit Online-Buchung · Index</title>
+<meta name="description" content="15 fertige Website-Konzepte für Friseure und Barbershops – jede mit eigener Online-Terminbuchung, gebaut für Handy, Tablet und PC.">
+<meta name="theme-color" content="#eeeeec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111213'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23e0401f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=familjen-grotesk:400,500,600|ibm-plex-mono:400,500&display=swap">
+<style>
+  :root {
+    --bg: #eeeeec; --ink: #111213; --mute: #55585c; --line: #c6c7c8; --hot: #d23a1c;
+    --pad: clamp(20px, 4vw, 56px);
+    --ease: cubic-bezier(.23, 1, .32, 1);
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 "Familjen Grotesk", "Helvetica Neue", sans-serif; overflow-x: clip; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--hot); outline-offset: 4px; }
+  .wrap { padding-inline: var(--pad); max-width: 1600px; margin-inline: auto; }
+  .mono { font: 400 13px/1.4 var(--mono); letter-spacing: 0; }
+
+  /* Kopf */
+  .bar { display: flex; justify-content: space-between; align-items: center; min-height: 64px; border-bottom: 1px solid var(--line); }
+  .bar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .bar .logo { font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+  .bar .logo i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); margin-left: 6px; font-style: normal; }
+  .bar .to { font: 500 14px/1 var(--mono); }
+
+  header.intro { display: grid; gap: 28px; padding-block: clamp(56px, 11vw, 150px) clamp(48px, 7vw, 96px); }
+  h1 { margin: 0; font-weight: 500; font-size: clamp(40px, 7.2vw, 112px); line-height: .96; letter-spacing: -.035em; max-width: 14ch; }
+  h1 span { display: block; }
+  h1 .soft { color: var(--mute); }
+  .intro-foot { display: grid; gap: 20px; }
+  .lead { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; }
+  .hint { color: var(--mute); margin: 0; }
+  .hint .t { display: none; }
+  @media (hover: none) { .hint .p { display: none; } .hint .t { display: inline; } }
+
+  /* Filter */
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 14px; border-top: 1px solid var(--ink); position: sticky; top: 0; z-index: 5; background: var(--bg); }
+  .tools h2 { margin: 0; font: 500 14px/1 var(--mono); }
+  .filter { display: none; gap: 2px; margin: 0 -10px; padding: 0; list-style: none; flex-wrap: wrap; }
+  html.js .filter { display: flex; }
+  .filter button { font: 500 14px/1 var(--mono); color: var(--mute); background: none; border: 0; min-height: 44px; padding: 0 10px; cursor: pointer; position: relative; transition: color .2s ease, transform .16s var(--ease); }
+  .filter button sup { font-size: 10px; margin-left: 2px; }
+  .filter button::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 10px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .filter button[aria-pressed="true"] { color: var(--ink); }
+  .filter button[aria-pressed="true"]::after { transform: none; }
+  .filter button:active { transform: scale(.97); }
+  @media (hover: hover) { .filter button:hover { color: var(--ink); } }
+
+  /* Index */
+  ol.index { list-style: none; margin: 0 0 clamp(80px, 12vw, 180px); padding: 0; }
+  ol.index > li { border-top: 1px solid var(--line); }
+  ol.index > li:last-child { border-bottom: 1px solid var(--line); }
+  .row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 0 12px; padding: 14px 0 16px; }
+  .row summary::-webkit-details-marker { display: none; }
+  .row summary:focus-visible { outline-offset: -2px; }
+  .num { color: var(--mute); }
+  .name { font-weight: 500; font-size: clamp(38px, 10.5vw, 150px); line-height: .98; letter-spacing: -.04em; display: block; transition: transform .5s var(--ease); }
+  .what { grid-column: 2; color: var(--mute); font-size: 16px; margin-top: 6px; }
+  .grp { color: var(--mute); }
+  .plus { grid-column: 3; grid-row: 1; align-self: center; width: 44px; height: 44px; position: relative; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 14px; right: 14px; top: 50%; height: 1.5px; background: var(--ink); transition: transform .3s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  .row[open] .plus::after { transform: rotate(0); }
+  .row .grp { display: none; }
+
+  .more { display: grid; gap: 20px; padding: 6px 0 28px 56px; }
+  .more .phone { width: min(62vw, 240px); aspect-ratio: 780 / 1300; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); background: #ddd; }
+  .more img { display: block; width: 100%; height: auto; }
+  .more .desk { display: none; }
+  .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 500; justify-self: start; transition: transform .16s var(--ease); }
+  .go:active { transform: scale(.97); }
+  html.js .row[open] .more { animation: open .5s var(--ease) both; }
+  @keyframes open { from { opacity: 0; transform: translateY(-8px); clip-path: inset(0 0 100% 0); } }
+
+  /* Was jede Seite kann */
+  .can { display: grid; gap: 32px; padding-bottom: clamp(80px, 12vw, 180px); }
+  .can h2, .end h2 { margin: 0; font-weight: 500; font-size: clamp(32px, 5vw, 72px); line-height: 1; letter-spacing: -.03em; }
+  .can ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .can li { padding: 16px 0 17px; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.6vw, 22px); line-height: 1.35; }
+
+  .end { display: grid; gap: 24px; padding-bottom: clamp(64px, 9vw, 120px); }
+  .end a { justify-self: start; font: 500 15px/1 var(--mono); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--ink); }
+  footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--mute); font-size: 16px; }
+  footer p { margin: 0; max-width: 70ch; }
+
+  /* Tablet: zweispaltig, beim Aufklappen PC- und Handy-Ansicht nebeneinander */
+  @media (min-width: 700px) {
+    .intro-foot { grid-template-columns: 1fr auto; align-items: end; }
+    .row summary { grid-template-columns: 64px 1fr auto; }
+    .name { font-size: clamp(56px, 9vw, 150px); }
+    .more { grid-template-columns: 1fr 26%; align-items: end; padding-left: 76px; gap: 20px 24px; }
+    .more .desk { display: block; aspect-ratio: 1440 / 900; overflow: hidden; border: 1px solid var(--line); background: #ddd; }
+    .more .phone { width: auto; border-radius: 18px; aspect-ratio: 780 / 1250; }
+    .more .go { grid-column: 1 / -1; }
+    .can { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+
+  /* PC: Zeilen-Layout mit Meta-Spalten, Vorschau folgt dem Cursor */
+  @media (min-width: 1100px) {
+    .row summary { grid-template-columns: 90px 1fr 260px 80px 44px; align-items: center; padding: 6px 0 10px; }
+    .what { grid-column: 3; margin: 0; }
+    .row .grp { display: block; text-align: right; }
+    .plus { grid-column: 5; }
+    .name { font-size: clamp(72px, 7.4vw, 136px); }
+    .can { grid-template-columns: 5fr 7fr; }
+    .can ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); column-gap: 40px; border-top: 0; }
+    .can li:first-child, .can li:nth-child(6) { border-top: 1px solid var(--ink); }
+  }
+  @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+    html.js .plus, html.js .more { display: none; }
+    html.js .row summary { cursor: none; }
+    html.js ol.index:hover .name { opacity: .22; }
+    html.js ol.index:hover .row:hover .name { opacity: 1; transform: translateX(28px); }
+    html.js ol.index:hover .row:hover .num { color: var(--hot); }
+    .name { transition: transform .5s var(--ease), opacity .4s ease; }
+  }
+
+  /* schwebende Vorschau (nur PC mit Maus, per JS) */
+  .peek { position: fixed; left: 0; top: 0; width: clamp(340px, 30vw, 500px); aspect-ratio: 1440 / 900; pointer-events: none; z-index: 20; opacity: 0; transform: translate3d(-999px, 0, 0); }
+  .peek .in { width: 100%; height: 100%; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(17,18,19,.35); clip-path: inset(50% 50% 50% 50%); transform: scale(.92); transition: clip-path .5s var(--ease), transform .5s var(--ease); }
+  .peek.on .in { clip-path: inset(0); transform: none; }
+  .peek img { display: block; width: 100%; height: auto; }
+  .peek .tag { position: absolute; left: 0; top: calc(100% + 8px); font: 500 12px/1 var(--mono); background: var(--ink); color: var(--bg); padding: 6px 8px; }
+
+  /* Ladeauftritt */
+  html.js h1 span { clip-path: inset(0 0 100% 0); transform: translateY(.3em); animation: line .9s var(--ease) both; }
+  html.js h1 span:nth-child(2) { animation-delay: .08s; } html.js h1 span:nth-child(3) { animation-delay: .16s; }
+  html.js .intro-foot, html.js .tools { animation: fade .8s ease .3s both; }
+  html.js .row.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
+  html.js .row.rv.in { opacity: 1; transform: none; }
+  @keyframes line { to { clip-path: inset(0 0 -10% 0); transform: none; } }
+  @keyframes fade { from { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html.js h1 span { clip-path: none; transform: none; }
+    html.js .row.rv { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="bar" aria-label="Kopfzeile">
+    <a class="logo" href="#top">15 Salon-Websites<i aria-hidden="true"></i></a>
+    <a class="to" href="#index">Zur Auswahl ↓</a>
+  </nav>
+</div>
+
+<header class="intro wrap" id="top">
+  <h1><span>15 Salons.</span><span>15 Websites.</span><span class="soft">Jede bucht selbst.</span></h1>
+  <div class="intro-foot">
+    <p class="lead">Fertige Website-Konzepte für Friseure und Barbershops. Klicken Sie sich durch – am besten auch auf dem Handy – und buchen Sie testweise einen Termin.</p>
+    <p class="hint mono"><span class="p">Mit der Maus über einen Namen fahren</span><span class="t">Einen Namen antippen</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools" id="index">
+    <h2>Index</h2>
+    <ul class="filter" aria-label="Nach Art filtern">
+      <li><button type="button" data-g="" aria-pressed="true">Alle<sup>15</sup></button></li>
+      <li><button type="button" data-g="Barber" aria-pressed="false">Barber<sup>7</sup></button></li>
+      <li><button type="button" data-g="Salon" aria-pressed="false">Salon<sup>6</sup></button></li>
+      <li><button type="button" data-g="Familie" aria-pressed="false">Familie<sup>1</sup></button></li>
+      <li><button type="button" data-g="Spa" aria-pressed="false">Spa<sup>1</sup></button></li>
+    </ul>
+  </div>
+  <ol class="index" id="list">
+    <li><details class="row" data-g="Barber" data-pc="_start/01-pc.jpg">
+      <summary><span class="num mono">01</span><span class="name">KANTE</span><span class="what">Barbershop, Berlin-Kreuzberg</span><span class="grp mono">Barber</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/01-pc.jpg" width="1440" height="900" alt="KANTE, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/01-handy.jpg" width="780" height="1688" alt="KANTE, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="01-kante-berlin/">KANTE ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Salon" data-pc="_start/02-pc.jpg">
+      <summary><span class="num mono">02</span><span class="name">Seidenglanz</span><span class="what">Damensalon, München-Schwabing</span><span class="grp mono">Salon</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/02-pc.jpg" width="1440" height="900" alt="Seidenglanz, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/02-handy.jpg" width="780" height="1688" alt="Seidenglanz, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="02-seidenglanz-muenchen/">Seidenglanz ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Barber" data-pc="_start/03-pc.jpg">
+      <summary><span class="num mono">03</span><span class="name">Ahoi Barbier</span><span class="what">Barbershop, Hamburg-St. Pauli</span><span class="grp mono">Barber</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/03-pc.jpg" width="1440" height="900" alt="Ahoi Barbier, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/03-handy.jpg" width="780" height="1688" alt="Ahoi Barbier, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="03-ahoi-barbier-hamburg/">Ahoi Barbier ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Familie" data-pc="_start/04-pc.jpg">
+      <summary><span class="num mono">04</span><span class="name">Lockenkopf</span><span class="what">Kinder- &amp; Familienfriseur, Köln</span><span class="grp mono">Familie</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/04-pc.jpg" width="1440" height="900" alt="Lockenkopf, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/04-handy.jpg" width="780" height="1688" alt="Lockenkopf, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="04-lockenkopf-koeln/">Lockenkopf ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Salon" data-pc="_start/05-pc.jpg">
+      <summary><span class="num mono">05</span><span class="name">Salon Sonja</span><span class="what">Friseur seit 1974, Leipzig</span><span class="grp mono">Salon</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/05-pc.jpg" width="1440" height="900" alt="Salon Sonja, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/05-handy.jpg" width="780" height="1688" alt="Salon Sonja, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="05-salon-sonja-leipzig/">Salon Sonja ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Salon" data-pc="_start/06-pc.jpg">
+      <summary><span class="num mono">06</span><span class="name">NORD</span><span class="what">Friseur, Kiel</span><span class="grp mono">Salon</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/06-pc.jpg" width="1440" height="900" alt="NORD, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/06-handy.jpg" width="780" height="1688" alt="NORD, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="06-nord-kiel/">NORD ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Barber" data-pc="_start/07-pc.jpg">
+      <summary><span class="num mono">07</span><span class="name">Goldene Schere</span><span class="what">Herrenbarbier, Frankfurt</span><span class="grp mono">Barber</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/07-pc.jpg" width="1440" height="900" alt="Goldene Schere, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/07-handy.jpg" width="780" height="1688" alt="Goldene Schere, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="07-goldene-schere-frankfurt/">Goldene Schere ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Salon" data-pc="_start/08-pc.jpg">
+      <summary><span class="num mono">08</span><span class="name">Farbraum</span><span class="what">Color-Studio, Stuttgart</span><span class="grp mono">Salon</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/08-pc.jpg" width="1440" height="900" alt="Farbraum, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/08-handy.jpg" width="780" height="1688" alt="Farbraum, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="08-farbraum-stuttgart/">Farbraum ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Barber" data-pc="_start/09-pc.jpg">
+      <summary><span class="num mono">09</span><span class="name">NEON FADE</span><span class="what">Barbershop, Essen</span><span class="grp mono">Barber</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/09-pc.jpg" width="1440" height="900" alt="NEON FADE, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/09-handy.jpg" width="780" height="1688" alt="NEON FADE, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="09-neon-fade-essen/">NEON FADE ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Salon" data-pc="_start/10-pc.jpg">
+      <summary><span class="num mono">10</span><span class="name">Wurzelwerk</span><span class="what">Naturfriseur, Freiburg</span><span class="grp mono">Salon</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/10-pc.jpg" width="1440" height="900" alt="Wurzelwerk, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/10-handy.jpg" width="780" height="1688" alt="Wurzelwerk, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="10-wurzelwerk-freiburg/">Wurzelwerk ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Barber" data-pc="_start/11-pc.jpg">
+      <summary><span class="num mono">11</span><span class="name">Die Bartei</span><span class="what">Bart &amp; Barber, Hannover</span><span class="grp mono">Barber</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/11-pc.jpg" width="1440" height="900" alt="Die Bartei, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/11-handy.jpg" width="780" height="1688" alt="Die Bartei, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="11-die-bartei-hannover/">Die Bartei ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Salon" data-pc="_start/12-pc.jpg">
+      <summary><span class="num mono">12</span><span class="name">Schnittmuster</span><span class="what">Fashion-Salon, Nürnberg</span><span class="grp mono">Salon</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/12-pc.jpg" width="1440" height="900" alt="Schnittmuster, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/12-handy.jpg" width="780" height="1688" alt="Schnittmuster, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="12-schnittmuster-nuernberg/">Schnittmuster ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Barber" data-pc="_start/13-pc.jpg">
+      <summary><span class="num mono">13</span><span class="name">Kamm &amp; Kumpel</span><span class="what">Barber mit Kaffee, Bremen</span><span class="grp mono">Barber</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/13-pc.jpg" width="1440" height="900" alt="Kamm &amp; Kumpel, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/13-handy.jpg" width="780" height="1688" alt="Kamm &amp; Kumpel, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="13-kamm-und-kumpel-bremen/">Kamm &amp; Kumpel ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Spa" data-pc="_start/14-pc.jpg">
+      <summary><span class="num mono">14</span><span class="name">KIRI</span><span class="what">Japanischer Head Spa, Düsseldorf</span><span class="grp mono">Spa</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/14-pc.jpg" width="1440" height="900" alt="KIRI, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/14-handy.jpg" width="780" height="1688" alt="KIRI, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="14-kiri-duesseldorf/">KIRI ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+    <li><details class="row" data-g="Barber" data-pc="_start/15-pc.jpg">
+      <summary><span class="num mono">15</span><span class="name">TERMINAL</span><span class="what">Schnell-Barber, Karlsruhe</span><span class="grp mono">Barber</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="more">
+        <div class="desk"><img src="_start/15-pc.jpg" width="1440" height="900" alt="TERMINAL, Ansicht am PC" loading="lazy" decoding="async"></div>
+        <div class="phone"><img src="_start/15-handy.jpg" width="780" height="1688" alt="TERMINAL, Ansicht auf dem Handy" loading="lazy" decoding="async"></div>
+        <a class="go" href="15-terminal-karlsruhe/">TERMINAL ansehen <span aria-hidden="true">→</span></a>
+      </div>
+    </details></li>
+  </ol>
+
+  <section class="can" aria-labelledby="can-h">
+    <h2 id="can-h">Was jede Seite kann</h2>
+    <ul>
+      <li>Online-Terminbuchung mit Leistung, Mitarbeiter, Tag und Uhrzeit</li>
+      <li>„Bald frei“: der nächste freie Termin pro Mitarbeiter</li>
+      <li>„Mein Termin“: ansehen und absagen</li>
+      <li>„In den Kalender“ für iPhone, Android und PC</li>
+      <li>Gutschein reservieren</li>
+      <li>Galerie, FAQ und Anfahrt</li>
+      <li>Für Handy, Tablet und PC gebaut</li>
+      <li>DSGVO-freundlich: keine Tracker, Schriften von Bunny Fonts</li>
+      <li>Preise und Zeiten zentral pflegbar</li>
+    </ul>
+  </section>
+
+  <section class="end" aria-labelledby="end-h">
+    <h2 id="end-h">Welche passt zu Ihrem Salon?</h2>
+    <a href="#index">Zurück zur Auswahl ↑</a>
+  </section>
+</main>
+
+<footer class="wrap"><p>Alle Salons, Personen, Adressen und Telefonnummern sind frei erfunden. Gebuchte Demo-Termine bleiben nur in Ihrem Browser.</p></footer>
+
+<div class="peek" aria-hidden="true"><div class="in"></div><span class="tag"></span></div>
+
+<script>
+  document.documentElement.classList.add('js');
+  const list = document.getElementById('list');
+  const rows = [...list.querySelectorAll('.row')];
+  const fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1100px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Filter nach Gruppe
+  const btns = [...document.querySelectorAll('.filter button')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    let n = 0;
+    rows.forEach((r) => {
+      const show = !b.dataset.g || r.dataset.g === b.dataset.g;
+      r.parentNode.hidden = !show;
+      if (show && !still.matches) { r.classList.remove('in'); r.style.setProperty('--i', n++); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.add('in'))); }
+    });
+  }));
+
+  // Zeilen erscheinen gestaffelt
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -5% 0px' });
+  rows.forEach((r, i) => { r.classList.add('rv'); r.style.setProperty('--i', i % 6); io.observe(r); });
+
+  // PC: Klick auf die Zeile öffnet die Seite statt aufzuklappen
+  list.addEventListener('click', (e) => {
+    const s = e.target.closest('summary');
+    if (s && fine.matches) { e.preventDefault(); location.href = s.parentNode.querySelector('.go').href; }
+  });
+  // Touch: nur eine Zeile offen
+  rows.forEach((r) => r.addEventListener('toggle', () => { if (r.open) rows.forEach((o) => o !== r && (o.open = false)); }));
+
+  // PC: Vorschau folgt dem Cursor, weich gedämpft
+  const peek = document.querySelector('.peek'), pimg = Object.assign(new Image(1440, 900), { alt: '', decoding: 'async' }), ptag = peek.querySelector('.tag');
+  let x = 0, y = 0, cx = 0, cy = 0, run = false, cur = null, loaded = false;
+  const tick = () => {
+    const k = still.matches ? 1 : .14;
+    cx += (x - cx) * k; cy += (y - cy) * k;
+    const w = peek.offsetWidth, h = peek.offsetHeight;
+    const px = Math.min(cx + 32, innerWidth - w - 16), py = Math.max(16, Math.min(cy - h / 2, innerHeight - h - 40));
+    peek.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+    if (run) requestAnimationFrame(tick);
+  };
+  list.addEventListener('pointermove', (e) => {
+    if (!fine.matches || e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    if (!loaded) { loaded = true; peek.firstChild.append(pimg); rows.forEach((r) => { new Image().src = r.dataset.pc; }); }
+    const r = e.target.closest('.row');
+    if (r && r !== cur) {
+      cur = r; pimg.src = r.dataset.pc; ptag.textContent = r.querySelector('.name').textContent + ' →';
+      if (!run) { cx = x; cy = y; run = true; peek.style.opacity = 1; requestAnimationFrame(tick); }
+      peek.classList.add('on');
+    }
+  });
+  list.addEventListener('pointerleave', () => {
+    cur = null; peek.classList.remove('on');
+    setTimeout(() => { if (!cur) { run = false; peek.style.opacity = 0; } }, 500);
+  });
+</script>
+</body>
+</html>

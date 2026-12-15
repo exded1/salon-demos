@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Salon-Websites mit Online-Buchung · Demo-Auswahl</title>
+<meta name="description" content="15 fertige Website-Konzepte für Friseure und Barbershops – jede mit eigener Online-Terminbuchung, gebaut für Handy, Tablet und PC.">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121110'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ff5a1f' font-family='sans-serif' font-weight='800'%3E15%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=schibsted-grotesk:400,500,700,800&display=swap">
+<style>
+:root{--bg:#121110;--bg2:#1b1a18;--ink:#eeece6;--mute:#a3a097;--line:rgba(238,236,230,.14);--hot:#ff5a1f;--ease:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,4vw,64px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 "Schibsted Grotesk",ui-sans-serif,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--ink);color:var(--bg);padding:12px 16px;font-weight:700}
+.skip:focus{top:12px}
+
+/* Kopf */
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);font-size:15px;font-weight:500}
+.top .mark{display:flex;gap:10px;align-items:center;min-height:44px}
+.top .mark b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--hot);color:var(--bg);font-weight:800;font-size:13px}
+.top>a:last-child{min-height:44px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+
+/* Einstieg */
+.intro{padding:84px var(--pad) 24px}
+h1{font-weight:800;font-size:clamp(36px,10.2vw,64px);line-height:.94;letter-spacing:-.035em;margin:0;max-width:12ch}
+h1 span{display:block}
+h1 .dim{color:var(--mute)}
+.lead{margin:18px 0 0;max-width:40ch;color:var(--mute);font-size:17px}
+.hint{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:16px;font-weight:500}
+.hint i{display:block;width:56px;height:1px;background:var(--hot);transform-origin:left}
+
+/* Spur (Standard: wischbares Karussell – auch ohne JS) */
+.track{list-style:none;margin:0;padding:0 var(--pad);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain;scrollbar-width:none;position:relative}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 80vw;scroll-snap-align:start}
+.card a{display:block;position:relative;padding-bottom:6px}
+.ph{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:4px;background:var(--bg2)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease)}
+.vis{display:block;position:relative}
+.phone{position:absolute;right:-6px;bottom:-34px;width:31%;aspect-ratio:780/1688;padding:4px;border-radius:18px;background:#0a0a09;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 50px -10px rgba(0,0,0,.7);transition:translate .6s var(--ease)}
+.phone::before{content:"";position:absolute;top:8px;left:50%;width:28%;height:5px;margin-left:-14%;border-radius:9px;background:#0a0a09;z-index:1}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px}
+.cap{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;padding-top:16px;padding-right:30%}
+.no{font-weight:700;font-size:15px;color:var(--hot);font-variant-numeric:tabular-nums;grid-row:span 2}
+.no i{font-style:normal;color:var(--mute);font-weight:400}
+.nm{font-weight:800;font-size:clamp(28px,8vw,40px);line-height:1;letter-spacing:-.03em}
+.wt{color:var(--mute);font-size:16px;margin-top:6px}
+.wt b{font-weight:500;color:var(--ink);white-space:nowrap;margin-left:4px}
+.wt b::before{content:"· ";color:var(--mute)}
+.go{grid-column:1/-1;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-weight:700;font-size:16px;justify-self:start;position:relative}
+.go::after{content:"";position:absolute;left:0;right:34px;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.go svg{width:24px;height:12px;color:var(--hot);transition:transform .35s var(--ease)}
+.card a:active .vis{transform:scale(.985);transition:transform .16s ease-out}
+.end{display:none}
+.h-pc{display:none}
+.pin .h-pc{display:inline}.pin .h-touch{display:none}
+
+/* Steuerung Karussell */
+.ctrl{display:none}
+.js .ctrl{display:flex;align-items:center;gap:16px;padding:22px var(--pad) 0}
+.count{font-weight:700;font-variant-numeric:tabular-nums;min-width:62px}
+.count i{font-style:normal;color:var(--mute);font-weight:400}
+.dots{flex:1;display:flex;gap:4px;align-items:center}
+.dots i{flex:1;height:2px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--hot)}
+.ctrl button{all:unset;cursor:pointer;width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;transition:transform .16s ease-out,border-color .2s}
+.ctrl button:active{transform:scale(.94)}
+.ctrl button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.ctrl button[disabled]{opacity:.35;cursor:default}
+.ctrl svg{width:20px;height:12px}
+.bar{display:none}
+
+/* Funktionen */
+.feat{padding:clamp(88px,12vw,160px) var(--pad) clamp(64px,8vw,120px);display:grid;gap:36px}
+h2{font-weight:800;font-size:clamp(34px,8.6vw,76px);line-height:.98;letter-spacing:-.03em;margin:0;max-width:14ch}
+.feat p{color:var(--mute);margin:16px 0 0;max-width:38ch}
+.flist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.flist li{display:grid;gap:2px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ft{font-weight:700;font-size:clamp(20px,5.4vw,30px);letter-spacing:-.015em;line-height:1.2}
+.fd{color:var(--mute)}
+
+/* Übersicht */
+.pick{padding:clamp(72px,10vw,140px) var(--pad) clamp(56px,8vw,96px);background:var(--ink);color:var(--bg)}
+.pick h2{max-width:none}
+.pick>p{margin:16px 0 36px;color:#55524b;max-width:44ch}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid rgba(18,17,16,.18)}
+.rows a{display:grid;grid-template-columns:34px 1fr 24px;column-gap:12px;align-items:baseline;padding:14px 0;min-height:56px;border-bottom:1px solid rgba(18,17,16,.18);position:relative}
+.rows .no{grid-row:span 2;color:#b23a0c;font-size:15px}
+.rows .nm{font-size:22px;letter-spacing:-.02em}
+.rows .wt{grid-column:2;color:#55524b;margin:2px 0 0}
+.rows .gr{display:none}
+.rows svg{grid-column:3;grid-row:1;width:24px;height:12px;align-self:center;transition:transform .35s var(--ease)}
+.rows a::before{content:"";position:absolute;inset:0 calc(var(--pad) * -1);background:rgba(18,17,16,.06);clip-path:inset(0 100% 0 0);transition:clip-path .45s var(--ease);z-index:-1}
+.rows li{position:relative;z-index:0}
+footer{padding:28px var(--pad) 44px;color:var(--mute);font-size:16px;max-width:none;border-top:1px solid var(--line)}
+
+/* Tablet */
+@media (min-width:700px){
+  .intro{padding-top:132px;display:grid;grid-template-columns:1.25fr 1fr;column-gap:40px;align-items:end}
+  h1{font-size:clamp(56px,8.6vw,96px);grid-column:1/-1;max-width:15ch}
+  .lead{margin-top:28px}
+  .hint{justify-self:end}
+  .track{gap:22px}
+  .card{flex-basis:min(74vw,860px)}
+  .ph{aspect-ratio:3/2}
+  .phone{right:24px;bottom:-40px;width:22%;padding:5px;border-radius:24px}
+  .phone img{border-radius:19px}
+  .cap{padding-top:22px;padding-right:30%;min-height:200px;align-content:start}
+  .nm{font-size:clamp(40px,6vw,58px)}
+  .feat{grid-template-columns:1fr 1.2fr;column-gap:48px}
+  .feat .head{position:sticky;top:40px;align-self:start}
+  .rows a{grid-template-columns:44px 1.1fr 1.4fr 90px 24px}
+  .rows .no{grid-row:auto}
+  .rows .nm{font-size:26px}
+  .rows .wt{grid-column:auto;margin:0}
+  .rows .gr{display:block;font-weight:500;font-size:15px}
+  .rows svg{grid-column:auto;grid-row:auto}
+}
+
+/* PC: horizontale Fahrt (JS schaltet .pin) */
+.pin .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pin .film{display:flex;align-items:stretch;height:100%;width:max-content;will-change:transform}
+.pin .intro{flex:0 0 auto;width:min(64vw,1060px);height:100%;padding:8vh 4vw 0 var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.pin h1{font-size:min(6.4vw,12vh);max-width:13ch}
+.pin .lead{font-size:19px;max-width:44ch;margin-top:4vh}
+.pin .hint{justify-self:auto;margin-top:5vh}
+.pin .track{overflow:visible;scroll-snap-type:none;padding:0 0 0 4vw;gap:0;height:100%;align-items:stretch}
+.pin .card{flex:0 0 auto;width:min(58vw,112vh);margin-right:10vw;height:100%}
+.pin .card a{height:100%;padding:0}
+.pin .vis{position:absolute;left:0;right:0;top:12vh;height:60vh}
+.pin .ph{height:100%;aspect-ratio:auto}
+.pin .ph img{transform:scale(1.14);will-change:transform}
+.pin .phone{top:-3vh;bottom:auto;right:3vw;height:63vh;width:auto;padding:.7vh;border-radius:4.6vh;will-change:transform}
+.pin .phone img{border-radius:3.9vh}
+.pin .phone::before{top:1.6vh;height:.8vh}
+.pin .cap{position:absolute;left:0;right:0;top:75vh;padding:0;min-height:0;column-gap:18px}
+.pin .nm{font-size:min(4.4vw,8vh)}
+.pin .no{font-size:16px}
+.pin .end{display:flex;flex:0 0 auto;width:62vw;height:100%;flex-direction:column;justify-content:center;padding-right:var(--pad)}
+.pin .end h2{font-size:min(7vw,13vh);max-width:12ch}
+.pin .end a{margin-top:5vh;align-self:flex-start;display:inline-flex;gap:12px;align-items:center;min-height:52px;padding:0 26px;background:var(--hot);color:var(--bg);font-weight:700;border-radius:999px;transition:transform .16s ease-out}
+.pin .end a:active{transform:scale(.97)}
+.pin .end svg{width:24px;height:12px}
+.pin .ctrl{display:none}
+.pin .bar{display:flex;position:absolute;left:var(--pad);right:var(--pad);bottom:3.2vh;align-items:center;gap:20px;font-size:15px;pointer-events:none}
+.bar .count{min-width:70px}
+.bar .line{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.bar .line i{position:absolute;inset:0;background:var(--hot);transform-origin:left;transform:scaleX(0)}
+.bar .nmx{min-width:180px;text-align:right;color:var(--mute)}
+.pin .top{position:absolute}
+
+@media (hover:hover) and (pointer:fine){
+  .card a:hover .ph img{scale:1.03}
+  .card a:hover .phone{translate:0 -10px}
+  .card a:hover .go::after{transform:scaleX(1)}
+  .card a:hover .go svg,.rows a:hover svg{transform:translateX(5px)}
+  .rows a:hover::before{clip-path:inset(0 0 0 0)}
+  .top>a:last-child:hover{border-color:var(--hot)}
+  .ctrl button:not([disabled]):hover{border-color:var(--ink)}
+}
+
+/* Auftritt ≤ 1,2 s */
+.js h1 span{animation:rise .9s var(--ease) both}
+.js h1 span+span{animation-delay:.08s}
+.js .lead{animation:fade .8s var(--ease) .22s both}
+.js .hint i{animation:draw .9s var(--ease) .3s both}
+.js .track .card:nth-child(-n+3){animation:slide 1s var(--ease) both;animation-delay:calc(.18s + var(--d,0) * 70ms)}
+.js .card:nth-child(2){--d:1}.js .card:nth-child(3){--d:2}
+@keyframes rise{from{clip-path:inset(0 0 100% 0);transform:translateY(.35em)}to{clip-path:inset(0 0 -10% 0)}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes slide{from{opacity:0;transform:translateX(60px)}}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* Seitenwechsel: Foto der Karte wird zum Hero der Demo */
+@view-transition{navigation:auto}
+::view-transition-group(hero){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .pin .ph img{transform:none!important}
+  .card a:hover .phone{translate:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#auswahl">Zur Übersicht springen</a>
+<header class="top">
+  <span class="mark"><b aria-hidden="true">15</b>Salon-Websites</span>
+  <a href="#auswahl">Alle 15 im Überblick</a>
+</header>
+<main>
+  <section class="reel" aria-label="Die 15 Websites">
+    <div class="stage">
+      <div class="film">
+        <div class="intro">
+          <h1><span>Fünfzehn Friseur-Websites,</span> <span class="dim">die selbst Termine annehmen.</span></h1>
+          <p class="lead">Fertige Website-Konzepte für Friseure und Barbershops. Klicken Sie sich durch – am besten auch auf dem Handy – und buchen Sie testweise einen Termin.</p>
+          <p class="hint"><i></i><span class="h-pc">Scrollen Sie – die Auswahl fährt seitwärts</span><span class="h-touch">Wischen Sie durch die Auswahl</span></p>
+        </div>
+        <ol class="track">
+      <li class="card">
+        <a href="01-kante-berlin/">
+          <span class="vis"><span class="ph"><img class="hero" src="01-kante-berlin/img/hero.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"></span>
+          <span class="phone"><img src="_start/01-handy.jpg" width="780" height="1688" alt="" fetchpriority="high" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">01<i>/15</i></span>
+            <span class="nm">KANTE</span>
+            <span class="wt">Barbershop, Berlin-Kreuzberg <b>Barber</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="02-seidenglanz-muenchen/">
+          <span class="vis"><span class="ph"><img class="hero" src="02-seidenglanz-muenchen/img/hero.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async"></span>
+          <span class="phone"><img src="_start/02-handy.jpg" width="780" height="1688" alt="" fetchpriority="high" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">02<i>/15</i></span>
+            <span class="nm">Seidenglanz</span>
+            <span class="wt">Damensalon, München-Schwabing <b>Salon</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="03-ahoi-barbier-hamburg/">
+          <span class="vis"><span class="ph"><img class="hero" src="03-ahoi-barbier-hamburg/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/03-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">03<i>/15</i></span>
+            <span class="nm">Ahoi Barbier</span>
+            <span class="wt">Barbershop, Hamburg-St. Pauli <b>Barber</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="04-lockenkopf-koeln/">
+          <span class="vis"><span class="ph"><img class="hero" src="04-lockenkopf-koeln/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/04-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">04<i>/15</i></span>
+            <span class="nm">Lockenkopf</span>
+            <span class="wt">Kinder- &amp; Familienfriseur, Köln <b>Familie</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="05-salon-sonja-leipzig/">
+          <span class="vis"><span class="ph"><img class="hero" src="05-salon-sonja-leipzig/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/05-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">05<i>/15</i></span>
+            <span class="nm">Salon Sonja</span>
+            <span class="wt">Friseur seit 1974, Leipzig <b>Salon</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="06-nord-kiel/">
+          <span class="vis"><span class="ph"><img class="hero" src="06-nord-kiel/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/06-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">06<i>/15</i></span>
+            <span class="nm">NORD</span>
+            <span class="wt">Friseur, Kiel <b>Salon</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="07-goldene-schere-frankfurt/">
+          <span class="vis"><span class="ph"><img class="hero" src="07-goldene-schere-frankfurt/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/07-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">07<i>/15</i></span>
+            <span class="nm">Goldene Schere</span>
+            <span class="wt">Herrenbarbier, Frankfurt <b>Barber</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="08-farbraum-stuttgart/">
+          <span class="vis"><span class="ph"><img class="hero" src="08-farbraum-stuttgart/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/08-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">08<i>/15</i></span>
+            <span class="nm">Farbraum</span>
+            <span class="wt">Color-Studio, Stuttgart <b>Salon</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="09-neon-fade-essen/">
+          <span class="vis"><span class="ph"><img class="hero" src="09-neon-fade-essen/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/09-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">09<i>/15</i></span>
+            <span class="nm">NEON FADE</span>
+            <span class="wt">Barbershop, Essen <b>Barber</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="10-wurzelwerk-freiburg/">
+          <span class="vis"><span class="ph"><img class="hero" src="10-wurzelwerk-freiburg/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/10-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">10<i>/15</i></span>
+            <span class="nm">Wurzelwerk</span>
+            <span class="wt">Naturfriseur, Freiburg <b>Salon</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="11-die-bartei-hannover/">
+          <span class="vis"><span class="ph"><img class="hero" src="11-die-bartei-hannover/img/interior.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/11-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">11<i>/15</i></span>
+            <span class="nm">Die Bartei</span>
+            <span class="wt">Bart &amp; Barber, Hannover <b>Barber</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="12-schnittmuster-nuernberg/">
+          <span class="vis"><span class="ph"><img class="hero" src="12-schnittmuster-nuernberg/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/12-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">12<i>/15</i></span>
+            <span class="nm">Schnittmuster</span>
+            <span class="wt">Fashion-Salon, Nürnberg <b>Salon</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="13-kamm-und-kumpel-bremen/">
+          <span class="vis"><span class="ph"><img class="hero" src="13-kamm-und-kumpel-bremen/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/13-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">13<i>/15</i></span>
+            <span class="nm">Kamm &amp; Kumpel</span>
+            <span class="wt">Barber mit Kaffee, Bremen <b>Barber</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="14-kiri-duesseldorf/">
+          <span class="vis"><span class="ph"><img class="hero" src="14-kiri-duesseldorf/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/14-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">14<i>/15</i></span>
+            <span class="nm">KIRI</span>
+            <span class="wt">Japanischer Head Spa, Düsseldorf <b>Spa</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+      <li class="card">
+        <a href="15-terminal-karlsruhe/">
+          <span class="vis"><span class="ph"><img class="hero" src="15-terminal-karlsruhe/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span>
+          <span class="phone"><img src="_start/15-handy.jpg" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="cap">
+            <span class="no">15<i>/15</i></span>
+            <span class="nm">TERMINAL</span>
+            <span class="wt">Schnell-Barber, Karlsruhe <b>Barber</b></span>
+            <span class="go">Website ansehen<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </span>
+        </a>
+      </li>
+        </ol>
+        <div class="end">
+          <h2>Welche passt zu Ihrem Salon?</h2>
+          <a href="#auswahl">Alle 15 im Überblick<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+      <div class="bar" aria-hidden="true"><span class="count">01<i> / 15</i></span><span class="line"><i></i></span><span class="nmx">KANTE</span></div>
+    </div>
+    <div class="ctrl">
+      <span class="count" aria-hidden="true">01<i> / 15</i></span>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <button type="button" class="prev" aria-label="Vorherige Website"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button type="button" class="next" aria-label="Nächste Website"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+  </section>
+
+  <section class="feat">
+    <div class="head rv">
+      <h2>Was jede der 15 Seiten kann</h2>
+      <p>Das Aussehen ist bei jeder anders. Die Technik dahinter ist bei allen gleich.</p>
+    </div>
+    <ul class="flist rv">
+        <li><span class="ft">Online-Terminbuchung</span><span class="fd">mit Leistung, Mitarbeiter, Tag und Uhrzeit</span></li>
+        <li><span class="ft">„Bald frei“</span><span class="fd">der nächste freie Termin pro Mitarbeiter</span></li>
+        <li><span class="ft">„Mein Termin“</span><span class="fd">ansehen und absagen</span></li>
+        <li><span class="ft">„In den Kalender“</span><span class="fd">für iPhone, Android und PC</span></li>
+        <li><span class="ft">Gutschein reservieren</span></li>
+        <li><span class="ft">Galerie, FAQ, Anfahrt</span></li>
+        <li><span class="ft">Für Handy, Tablet und PC gebaut</span></li>
+        <li><span class="ft">DSGVO-freundlich</span><span class="fd">keine Tracker, Schriften von Bunny Fonts</span></li>
+        <li><span class="ft">Preise und Zeiten</span><span class="fd">zentral pflegbar</span></li>
+    </ul>
+  </section>
+
+  <section class="pick" id="auswahl" tabindex="-1">
+    <h2 class="rv">Welche passt zu Ihrem Salon?</h2>
+    <p>Alle 15 Websites, nach Nummer. Jede öffnet sich so, wie Ihre Kunden sie sehen würden.</p>
+    <ol class="rows">
+      <li><a href="01-kante-berlin/"><span class="no">01</span><span class="nm">KANTE</span><span class="wt">Barbershop, Berlin-Kreuzberg</span><span class="gr">Barber</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="02-seidenglanz-muenchen/"><span class="no">02</span><span class="nm">Seidenglanz</span><span class="wt">Damensalon, München-Schwabing</span><span class="gr">Salon</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="03-ahoi-barbier-hamburg/"><span class="no">03</span><span class="nm">Ahoi Barbier</span><span class="wt">Barbershop, Hamburg-St. Pauli</span><span class="gr">Barber</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="04-lockenkopf-koeln/"><span class="no">04</span><span class="nm">Lockenkopf</span><span class="wt">Kinder- &amp; Familienfriseur, Köln</span><span class="gr">Familie</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="05-salon-sonja-leipzig/"><span class="no">05</span><span class="nm">Salon Sonja</span><span class="wt">Friseur seit 1974, Leipzig</span><span class="gr">Salon</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="06-nord-kiel/"><span class="no">06</span><span class="nm">NORD</span><span class="wt">Friseur, Kiel</span><span class="gr">Salon</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="07-goldene-schere-frankfurt/"><span class="no">07</span><span class="nm">Goldene Schere</span><span class="wt">Herrenbarbier, Frankfurt</span><span class="gr">Barber</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="08-farbraum-stuttgart/"><span class="no">08</span><span class="nm">Farbraum</span><span class="wt">Color-Studio, Stuttgart</span><span class="gr">Salon</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="09-neon-fade-essen/"><span class="no">09</span><span class="nm">NEON FADE</span><span class="wt">Barbershop, Essen</span><span class="gr">Barber</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="10-wurzelwerk-freiburg/"><span class="no">10</span><span class="nm">Wurzelwerk</span><span class="wt">Naturfriseur, Freiburg</span><span class="gr">Salon</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="11-die-bartei-hannover/"><span class="no">11</span><span class="nm">Die Bartei</span><span class="wt">Bart &amp; Barber, Hannover</span><span class="gr">Barber</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="12-schnittmuster-nuernberg/"><span class="no">12</span><span class="nm">Schnittmuster</span><span class="wt">Fashion-Salon, Nürnberg</span><span class="gr">Salon</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="13-kamm-und-kumpel-bremen/"><span class="no">13</span><span class="nm">Kamm &amp; Kumpel</span><span class="wt">Barber mit Kaffee, Bremen</span><span class="gr">Barber</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="14-kiri-duesseldorf/"><span class="no">14</span><span class="nm">KIRI</span><span class="wt">Japanischer Head Spa, Düsseldorf</span><span class="gr">Spa</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a href="15-terminal-karlsruhe/"><span class="no">15</span><span class="nm">TERMINAL</span><span class="wt">Schnell-Barber, Karlsruhe</span><span class="gr">Barber</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+    </ol>
+  </section>
+</main>
+<footer>Alle Salons, Personen, Adressen und Telefonnummern sind frei erfunden. Gebuchte Demo-Termine bleiben nur in Ihrem Browser.</footer>
+<script>
+(() => {
+  const d = document.documentElement; d.classList.add('js');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reel = $('.reel'), stage = $('.stage'), film = $('.film'), track = $('.track'), cards = $$('.card');
+  const names = cards.map((c) => c.querySelector('.nm').textContent);
+  const mq = matchMedia('(min-width: 1024px) and (min-height: 560px) and (hover: hover) and (pointer: fine)');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const pad = (n) => String(n + 1).padStart(2, '0');
+  const setCount = (el, i) => { el.firstChild.nodeValue = pad(i); };
+  let pin = false, max = 0, top0 = 0, raf = 0, cur = -1;
+
+  // PC: vertikales Scrollen → horizontale Fahrt
+  const bar = $('.bar'), barLine = $('.bar .line i'), barCount = $('.bar .count'), barName = $('.bar .nmx');
+  function layout() {
+    pin = mq.matches;
+    reel.classList.toggle('pin', pin);
+    film.style.transform = '';
+    if (pin) {
+      max = film.scrollWidth - innerWidth;
+      reel.style.height = max + innerHeight + 'px';
+      top0 = reel.getBoundingClientRect().top + scrollY;
+    } else reel.style.height = '';
+    frame();
+  }
+  function frame() {
+    raf = 0;
+    if (!pin) return;
+    const p = Math.min(max, Math.max(0, scrollY - top0));
+    film.style.transform = 'translate3d(' + -p + 'px,0,0)';
+    barLine.style.transform = 'scaleX(' + (max ? p / max : 0) + ')';
+    const W = innerWidth; let best = 0, bd = 1e9;
+    cards.forEach((c, i) => {
+      const r = c.getBoundingClientRect();
+      if (r.right < -W * .2 || r.left > W * 1.2) return;
+      const k = Math.max(-1, Math.min(1, (r.left + r.width / 2 - W / 2) / W)); // −1 … 1
+      if (Math.abs(k) < bd) { bd = Math.abs(k); best = i; }
+      if (rm.matches) return;
+      c.querySelector('.ph img').style.transform = 'translate3d(' + (k * -6) + '%,0,0) scale(1.14)';
+      c.querySelector('.phone').style.transform = 'translate3d(' + (k * -36) + 'px,0,0)'; // < right:3vw, bleibt in der eigenen Karte
+    });
+    if (best !== cur) { cur = best; setCount(barCount, best); barName.textContent = names[best]; }
+  }
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  addEventListener('resize', () => { cards.forEach((c) => { c.querySelector('.ph img').style.transform = ''; c.querySelector('.phone').style.transform = ''; }); layout(); });
+  // Tastatur: fokussierte Karte ins Bild fahren
+  film.addEventListener('focusin', (e) => {
+    if (!pin) return;
+    const box = e.target.closest('.card, .end, .intro'); if (!box) return;
+    let x = 0; for (let el = box; el && el !== film; el = el.offsetParent) x += el.offsetLeft;
+    const y = top0 + Math.min(max, Math.max(0, x - (innerWidth - box.offsetWidth) / 2));
+    requestAnimationFrame(() => { stage.scrollLeft = 0; scrollTo(0, y); frame(); });
+  });
+
+  stage.addEventListener('scroll', () => { if (pin && stage.scrollLeft) stage.scrollLeft = 0; });
+
+  // Handy/Tablet: Karussell mit Zähler, Punkten, Pfeilen
+  const cCount = $('.ctrl .count'), dots = $$('.ctrl .dots i'), prev = $('.ctrl .prev'), next = $('.ctrl .next');
+  let ci = -1;
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1);
+  function sync() {
+    const i = Math.min(cards.length - 1, Math.round(track.scrollLeft / step()));
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) return paint(cards.length - 1);
+    paint(i);
+  }
+  function paint(i) {
+    if (i === ci) return; ci = i;
+    setCount(cCount, i); dots.forEach((t, k) => t.classList.toggle('on', k === i));
+    prev.disabled = i === 0; next.disabled = i === cards.length - 1;
+  }
+  const go = (i) => track.scrollTo({ left: cards[Math.max(0, Math.min(cards.length - 1, i))].offsetLeft - cards[0].offsetLeft, behavior: rm.matches ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(ci - 1));
+  next.addEventListener('click', () => go(ci + 1));
+  track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  paint(0);
+
+  // Ruhige Reveals
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  $$('.rv').forEach((el) => io.observe(el));
+
+  mq.addEventListener('change', layout);
+  layout();
+
+  // Nur das Foto der angeklickten (bzw. zuletzt besuchten) Seite bekommt den Übergangsnamen
+  const imgs = $$('img.hero');
+  const tag = (dir) => imgs.forEach((im) => { im.style.viewTransitionName = im.closest('a').getAttribute('href') === dir + '/' ? 'hero' : ''; });
+  addEventListener('pageswap', (e) => {
+    const m = e.activation?.entry?.url.match(/\/(\d\d-[^/]+)\/?$/);
+    if (e.viewTransition && m) tag(m[1]);
+  });
+  addEventListener('pagereveal', (e) => {
+    const m = window.navigation?.activation?.from?.url.match(/\/(\d\d-[^/]+)\/?$/);
+    if (e.viewTransition && m) tag(m[1]);
+  });
+})();
+</script>
+</body>
+</html>

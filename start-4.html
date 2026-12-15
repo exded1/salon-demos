@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salonseiten · 15 Websites für Friseure und Barbershops</title>
+<meta name="description" content="15 fertige Website-Konzepte für Friseure und Barbershops – jede mit eigener Online-Terminbuchung, gebaut für Handy, Tablet und PC.">
+<meta name="theme-color" content="#efefeb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161513'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23efefeb' font-family='serif' font-style='italic'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:300,400,400i,500|hanken-grotesk:400,500,600&display=swap">
+<style>
+  :root {
+    --paper: #efefeb; --ink: #161513; --mute: #56554f; --line: #c9c8c1; --red: #c22f1b;
+    --serif: "Fraunces", Georgia, serif; --sans: "Hanken Grotesk", "Helvetica Neue", sans-serif;
+    --out: cubic-bezier(.23, 1, .32, 1); --move: cubic-bezier(.77, 0, .175, 1);
+    --pad: clamp(20px, 3.4vw, 48px); --gap: clamp(16px, 2.2vw, 32px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .wrap { width: 100%; max-width: 1520px; margin-inline: auto; padding-inline: var(--pad); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Masthead */
+  .folio { display: flex; justify-content: space-between; gap: 16px; padding-block: 18px 14px; border-bottom: 1px solid var(--ink); font-size: 15px; }
+  .folio span:nth-child(2) { display: none; }
+  .mast { padding-top: clamp(10px, 1.6vw, 22px); }
+  h1 { margin: 0; font: 300 min(calc((100vw - 2 * var(--pad)) / 4.85), 300px)/.84 var(--serif); letter-spacing: -.045em; white-space: nowrap; }
+  h1 .w { display: inline-block; overflow: clip; padding-bottom: .07em; margin-bottom: -.07em; vertical-align: bottom; }
+  h1 .w > span { display: inline-block; }
+  h1 i { font-style: italic; font-weight: 400; }
+  .rule { height: 0; border-top: 1px solid var(--ink); margin-top: clamp(14px, 1.6vw, 24px); }
+  .intro { display: grid; gap: 18px 32px; padding-block: 22px clamp(30px, 4vw, 56px); }
+  .deck { margin: 0; font: 400 italic clamp(24px, 2.6vw, 38px)/1.12 var(--serif); letter-spacing: -.01em; max-width: 22ch; }
+  .lead { margin: 0; max-width: 40ch; color: var(--mute); }
+  .lead a { color: var(--ink); text-underline-offset: 3px; }
+
+  /* Filter */
+  .chips { display: none; flex-wrap: wrap; gap: 8px; align-self: end; margin: 0; padding: 0; list-style: none; }
+  .js .chips { display: flex; }
+  .chip { font: 500 16px/1 var(--sans); min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 99px; background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform .16s var(--out); }
+  .chip sup { font-size: 12px; color: var(--mute); transition: color .2s; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .chip[aria-pressed="true"] sup { color: #b9b8b1; }
+  .chip:active { transform: scale(.97); }
+
+  /* Mosaik: ohne JS ein ruhiges Raster, mit JS Reihen mit wechselnden Größen */
+  .mosaic { display: grid; gap: clamp(36px, 4vw, 64px) var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); padding-bottom: clamp(64px, 9vw, 140px); }
+  .js .mosaic { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 80px); }
+  .row { display: grid; gap: clamp(36px, 4vw, 56px) var(--gap); }
+  .card { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .ph { position: relative; margin: 0; overflow: hidden; aspect-ratio: 3 / 2; background: #d9d8d2; }
+  .ph .hero { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--out); }
+  .hand { position: absolute; right: 6%; bottom: -14%; width: clamp(84px, 24%, 190px); height: auto; border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 24px 48px -12px rgba(0,0,0,.45); transform: translateY(calc(100% + 14%)); transition: transform .6s var(--out); }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .card h2 { margin: 0; font: 400 clamp(26px, 2.3vw, 34px)/1.05 var(--serif); letter-spacing: -.02em; }
+  .card h2 a { text-decoration: none; }
+  .card h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .grp { font: italic 400 18px/1 var(--serif); color: var(--red); white-space: nowrap; }
+  .what { margin: 10px 0 0; color: var(--mute); font-size: 16px; }
+  .peek { display: none; position: absolute; z-index: 2; left: 12px; bottom: 12px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: rgba(22,21,19,.82); color: #f4f4f0; font: 500 15px/1 var(--sans); cursor: pointer; transition: transform .16s var(--out); }
+  .peek:active { transform: scale(.97); }
+  .card.on .hand { transform: none; }
+  .no-js .hand { transform: none; }
+  @media (hover: none) { .js .peek { display: inline-flex; align-items: center; } }
+  @media (hover: hover) {
+    .card:hover .ph .hero { transform: scale(1.03); }
+    .card:hover .hand, .card:focus-within .hand { transform: none; }
+    .card:hover h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    .chip:hover { background: var(--ink); color: var(--paper); }
+  }
+  .big .meta { padding-top: 18px; }
+  .big h2 { font-size: clamp(34px, 3.6vw, 56px); }
+
+  /* Reveal: Foto öffnet sich einmal von unten */
+  .js .card.rv .ph { clip-path: inset(0 0 100% 0); }
+  .js .card.rv .hero { transform: scale(1.08); }
+  .js .card.rv.in .ph { clip-path: inset(0); transition: clip-path 1s var(--move); }
+  .js .card.rv.in .hero { transform: none; transition: transform 1.3s var(--out); }
+
+  /* Funktionen */
+  .feat { background: var(--ink); color: #ecebe6; padding-block: clamp(64px, 9vw, 140px); }
+  .feat .wrap { display: grid; gap: 40px var(--gap); }
+  .feat h2 { margin: 0; font: 300 clamp(40px, 5.6vw, 84px)/.98 var(--serif); letter-spacing: -.035em; max-width: 12ch; }
+  .feat h2 i { font-weight: 400; }
+  .feat .side p { color: #b4b3ac; max-width: 36ch; margin: 22px 0 0; }
+  .shots { display: flex; gap: 14px; margin-top: 40px; }
+  .shots img { width: min(42%, 180px); height: auto; border-radius: 14px; border: 4px solid #2c2b28; }
+  .shots img:nth-child(2) { margin-top: 48px; }
+  .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #3a3935; }
+  .list li { display: grid; gap: 4px 24px; padding-block: 20px; border-bottom: 1px solid #3a3935; }
+  .list b { font: 400 clamp(22px, 2vw, 28px)/1.15 var(--serif); letter-spacing: -.01em; }
+  .list span { color: #b4b3ac; }
+
+  /* Schluss */
+  .close { padding-block: clamp(72px, 10vw, 160px) clamp(40px, 5vw, 64px); display: grid; gap: 28px; }
+  .close h2 { margin: 0; font: 300 clamp(44px, 8vw, 128px)/.92 var(--serif); letter-spacing: -.04em; max-width: 13ch; }
+  .close h2 i { font-weight: 400; color: var(--red); }
+  .back { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: var(--ink); color: var(--paper); text-decoration: none; border-radius: 99px; font-weight: 500; transition: transform .16s var(--out); }
+  .back span { transition: transform .3s var(--out); }
+  .back:active { transform: scale(.97); }
+  @media (hover: hover) { .back:hover span { transform: translateY(-3px); } }
+  footer { border-top: 1px solid var(--ink); padding-block: 22px 44px; color: var(--mute); font-size: 15px; }
+
+  /* Handy: große Karten hochkant, kleine paarweise nebeneinander */
+  @media (max-width: 699px) {
+    .pair, .trio, .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pair .big, .trio .card:nth-child(3), .solo .card { grid-column: 1 / -1; }
+    .pair .big .ph { aspect-ratio: 4 / 5; }
+    .pair.flip .big { order: -1; }
+    :is(.pair .card:not(.big), .trio .card:not(:nth-child(3)), .duo .card) .ph { aspect-ratio: 3 / 4; }
+    :is(.pair .card:not(.big), .trio .card:not(:nth-child(3)), .duo .card) .meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+    :is(.pair .card:not(.big), .trio .card:not(:nth-child(3)), .duo .card) h2 { font-size: 24px; }
+    :is(.pair .card:not(.big), .trio .card:not(:nth-child(3)), .duo .card) .hand { width: 46%; right: 8%; }
+    :is(.pair .card:not(.big), .trio .card:not(:nth-child(3)), .duo .card) .peek { left: 8px; bottom: 8px; padding: 0 12px; font-size: 14px; }
+    .solo .card .ph, .trio .card:nth-child(3) .ph { aspect-ratio: 3 / 2; }
+  }
+  /* Tablet */
+  @media (min-width: 700px) {
+    .folio span:nth-child(2) { display: inline; }
+    .intro { grid-template-columns: 1fr 1fr; }
+    .chips { grid-column: 1 / -1; }
+    .pair, .duo, .trio { grid-template-columns: 1fr 1fr; }
+    .pair .big, .trio .card:last-child:nth-child(3) { grid-column: 1 / -1; }
+    .pair .big .ph { aspect-ratio: 16 / 9; }
+    .pair.flip .big { order: -1; }
+    .trio .card:not(:last-child) .ph { aspect-ratio: 4 / 5; }
+    .trio .card:last-child .ph { aspect-ratio: 21 / 9; }
+    .duo .ph { aspect-ratio: 4 / 5; }
+    .solo { grid-template-columns: 3fr 2fr; align-items: end; }
+    .solo .card { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: 1fr auto auto; }
+    .solo .meta, .solo .what { grid-column: 2; }
+    .solo .meta { align-self: end; }
+    .solo .ph { aspect-ratio: 4 / 3; grid-row: span 3; }
+    .solo .meta { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .solo h2 { font-size: clamp(34px, 4vw, 56px); }
+    .feat .wrap { grid-template-columns: 1fr 1fr; }
+    .shots img { width: 46%; }
+    .list li { grid-template-columns: 1fr; }
+  }
+  /* PC */
+  @media (min-width: 1100px) {
+    .intro { grid-template-columns: 5fr 4fr 3fr; align-items: end; }
+    .chips { grid-column: auto; justify-content: flex-end; }
+    .pair { grid-template-columns: 7fr 5fr; }
+    .pair .big { grid-column: 1; grid-row: span 2; }
+    .pair.flip { grid-template-columns: 5fr 7fr; }
+    .pair.flip .big { grid-column: 2; grid-row: 1 / span 2; }
+    .pair .big .ph { aspect-ratio: auto; flex: 1; min-height: 420px; }
+    .pair .card:not(.big) .ph { aspect-ratio: 16 / 9; }
+    .trio { grid-template-columns: 5fr 4fr 3fr; }
+    .trio.alt { grid-template-columns: 3fr 4fr 5fr; }
+    .trio .card:last-child:nth-child(3) { grid-column: auto; }
+    .trio .card .ph, .trio .card:last-child .ph { aspect-ratio: auto; height: clamp(400px, 38vw, 580px); }
+    .duo { grid-template-columns: 7fr 5fr; }
+    .duo .ph { aspect-ratio: auto; height: clamp(360px, 34vw, 520px); }
+    .solo { grid-template-columns: 8fr 4fr; }
+    .solo .ph { aspect-ratio: 16 / 9; }
+    .feat .wrap { grid-template-columns: 5fr 7fr; }
+    .feat .side { position: sticky; top: 48px; align-self: start; }
+    .list li { grid-template-columns: 5fr 6fr; align-items: baseline; padding-block: 26px; }
+  }
+
+  /* Ladeauftritt */
+  .js h1 .w > span { animation: up 1s var(--out) both; }
+  .js h1 .w:nth-child(2) > span { animation-delay: .08s; }
+  .js .folio, .js .intro > * { animation: fade .8s var(--out) .25s both; }
+  .js .intro > :nth-child(2) { animation-delay: .35s; } .js .intro > :nth-child(3) { animation-delay: .45s; }
+  @keyframes up { from { transform: translateY(105%); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(12px); } }
+
+  @view-transition { navigation: auto; }
+  ::view-transition-group(hero) { animation-duration: .65s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .card.rv .ph { clip-path: none; } .js .card.rv .hero { transform: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+</style>
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body class="no-js">
+<header class="wrap mast">
+  <div class="folio"><span>Website-Konzepte mit Online-Buchung</span><span>Für Handy, Tablet und PC</span><span>15 Salons</span></div>
+  <h1><span class="w"><span>Salon</span></span><span class="w"><span><i>seiten</i></span></span><span class="sr"> – 15 Websites für Friseure und Barbershops</span></h1>
+  <div class="rule"></div>
+  <div class="intro">
+    <p class="deck">Fünfzehn fertige Websites für Friseure und Barbershops. Jede bucht ihre Termine selbst.</p>
+    <p class="lead">Klicken Sie sich durch, am besten auch auf dem Handy, und buchen Sie testweise einen Termin. <a href="#funktionen">Was jede Seite kann</a></p>
+    <ul class="chips" aria-label="Nach Art filtern">
+      <li><button class="chip" type="button" data-f="all" aria-pressed="true">Alle <sup>15</sup></button></li>
+      <li><button class="chip" type="button" data-f="Barber" aria-pressed="false">Barber <sup>7</sup></button></li>
+      <li><button class="chip" type="button" data-f="Salon" aria-pressed="false">Salon <sup>6</sup></button></li>
+      <li><button class="chip" type="button" data-f="Familie" aria-pressed="false">Familie <sup>1</sup></button></li>
+      <li><button class="chip" type="button" data-f="Spa" aria-pressed="false">Spa <sup>1</sup></button></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="auswahl" aria-label="Die 15 Websites">
+    <div class="mosaic" id="mosaic">
+      <article class="card" data-g="Barber">
+        <figure class="ph">
+          <img class="hero" src="01-kante-berlin/img/hero.webp" width="1536" height="1024" alt="" decoding="async">
+          <img class="hand" src="_start/01-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von KANTE" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="01-kante-berlin/">KANTE</a></h2><span class="grp">Barber</span></div>
+        <p class="what">Barbershop, Berlin-Kreuzberg</p>
+      </article>
+      <article class="card" data-g="Salon">
+        <figure class="ph">
+          <img class="hero" src="02-seidenglanz-muenchen/img/hero.webp" width="1536" height="1024" alt="" decoding="async">
+          <img class="hand" src="_start/02-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Seidenglanz" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="02-seidenglanz-muenchen/">Seidenglanz</a></h2><span class="grp">Salon</span></div>
+        <p class="what">Damensalon, München-Schwabing</p>
+      </article>
+      <article class="card" data-g="Barber">
+        <figure class="ph">
+          <img class="hero" src="03-ahoi-barbier-hamburg/img/hero.webp" width="1536" height="1024" alt="" decoding="async">
+          <img class="hand" src="_start/03-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Ahoi Barbier" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="03-ahoi-barbier-hamburg/">Ahoi Barbier</a></h2><span class="grp">Barber</span></div>
+        <p class="what">Barbershop, Hamburg-St. Pauli</p>
+      </article>
+      <article class="card" data-g="Familie">
+        <figure class="ph">
+          <img class="hero" src="04-lockenkopf-koeln/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/04-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Lockenkopf" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="04-lockenkopf-koeln/">Lockenkopf</a></h2><span class="grp">Familie</span></div>
+        <p class="what">Kinder- &amp; Familienfriseur, Köln</p>
+      </article>
+      <article class="card" data-g="Salon">
+        <figure class="ph">
+          <img class="hero" src="05-salon-sonja-leipzig/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/05-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Salon Sonja" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="05-salon-sonja-leipzig/">Salon Sonja</a></h2><span class="grp">Salon</span></div>
+        <p class="what">Friseur seit 1974, Leipzig</p>
+      </article>
+      <article class="card" data-g="Salon">
+        <figure class="ph">
+          <img class="hero" src="06-nord-kiel/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/06-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von NORD" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="06-nord-kiel/">NORD</a></h2><span class="grp">Salon</span></div>
+        <p class="what">Friseur, Kiel</p>
+      </article>
+      <article class="card" data-g="Barber">
+        <figure class="ph">
+          <img class="hero" src="07-goldene-schere-frankfurt/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/07-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Goldene Schere" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="07-goldene-schere-frankfurt/">Goldene Schere</a></h2><span class="grp">Barber</span></div>
+        <p class="what">Herrenbarbier, Frankfurt</p>
+      </article>
+      <article class="card" data-g="Salon">
+        <figure class="ph">
+          <img class="hero" src="08-farbraum-stuttgart/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/08-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Farbraum" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="08-farbraum-stuttgart/">Farbraum</a></h2><span class="grp">Salon</span></div>
+        <p class="what">Color-Studio, Stuttgart</p>
+      </article>
+      <article class="card" data-g="Barber">
+        <figure class="ph">
+          <img class="hero" src="09-neon-fade-essen/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/09-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von NEON FADE" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="09-neon-fade-essen/">NEON FADE</a></h2><span class="grp">Barber</span></div>
+        <p class="what">Barbershop, Essen</p>
+      </article>
+      <article class="card" data-g="Salon">
+        <figure class="ph">
+          <img class="hero" src="10-wurzelwerk-freiburg/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/10-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Wurzelwerk" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="10-wurzelwerk-freiburg/">Wurzelwerk</a></h2><span class="grp">Salon</span></div>
+        <p class="what">Naturfriseur, Freiburg</p>
+      </article>
+      <article class="card" data-g="Barber">
+        <figure class="ph">
+          <img class="hero" src="11-die-bartei-hannover/img/interior.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/11-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Die Bartei" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="11-die-bartei-hannover/">Die Bartei</a></h2><span class="grp">Barber</span></div>
+        <p class="what">Bart &amp; Barber, Hannover</p>
+      </article>
+      <article class="card" data-g="Salon">
+        <figure class="ph">
+          <img class="hero" src="12-schnittmuster-nuernberg/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/12-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Schnittmuster" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="12-schnittmuster-nuernberg/">Schnittmuster</a></h2><span class="grp">Salon</span></div>
+        <p class="what">Fashion-Salon, Nürnberg</p>
+      </article>
+      <article class="card" data-g="Barber">
+        <figure class="ph">
+          <img class="hero" src="13-kamm-und-kumpel-bremen/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/13-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von Kamm &amp; Kumpel" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="13-kamm-und-kumpel-bremen/">Kamm &amp; Kumpel</a></h2><span class="grp">Barber</span></div>
+        <p class="what">Barber mit Kaffee, Bremen</p>
+      </article>
+      <article class="card" data-g="Spa">
+        <figure class="ph">
+          <img class="hero" src="14-kiri-duesseldorf/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/14-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von KIRI" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="14-kiri-duesseldorf/">KIRI</a></h2><span class="grp">Spa</span></div>
+        <p class="what">Japanischer Head Spa, Düsseldorf</p>
+      </article>
+      <article class="card" data-g="Barber">
+        <figure class="ph">
+          <img class="hero" src="15-terminal-karlsruhe/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+          <img class="hand" src="_start/15-handy.jpg" width="780" height="1688" alt="Handy-Ansicht der Website von TERMINAL" loading="lazy" decoding="async">
+          <button class="peek" type="button" aria-pressed="false">Handy-Ansicht</button>
+        </figure>
+        <div class="meta"><h2><a href="15-terminal-karlsruhe/">TERMINAL</a></h2><span class="grp">Barber</span></div>
+        <p class="what">Schnell-Barber, Karlsruhe</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="feat" id="funktionen" aria-labelledby="f-h">
+    <div class="wrap">
+      <div class="side">
+        <h2 id="f-h">Was jede der <i>fünfzehn</i> Seiten kann</h2>
+        <p>Die Gestaltung ist bei jeder anders. Die Technik dahinter ist bei allen gleich.</p>
+        <div class="shots">
+          <img src="_start/09-handy.jpg" width="780" height="1688" alt="Handy-Ansicht von NEON FADE" loading="lazy" decoding="async">
+          <img src="_start/14-handy.jpg" width="780" height="1688" alt="Handy-Ansicht von KIRI" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <ul class="list">
+        <li><b>Online-Terminbuchung</b><span>mit Leistung, Mitarbeiter, Tag und Uhrzeit</span></li>
+        <li><b>„Bald frei“</b><span>der nächste freie Termin pro Mitarbeiter</span></li>
+        <li><b>„Mein Termin“</b><span>ansehen und absagen</span></li>
+        <li><b>„In den Kalender“</b><span>für iPhone, Android und PC</span></li>
+        <li><b>Gutschein</b><span>reservieren</span></li>
+        <li><b>Galerie, FAQ, Anfahrt</b><span>auf jeder Seite</span></li>
+        <li><b>Handy, Tablet und PC</b><span>für alle drei gebaut</span></li>
+        <li><b>DSGVO-freundlich</b><span>keine Tracker, Schriften von Bunny Fonts</span></li>
+        <li><b>Preise und Zeiten</b><span>zentral pflegbar</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap close" aria-labelledby="c-h">
+    <h2 id="c-h">Welche passt zu <i>Ihrem</i> Salon?</h2>
+    <a class="back" href="#auswahl">Zur Auswahl <span aria-hidden="true">↑</span></a>
+  </section>
+</main>
+<footer class="wrap">Alle Salons, Personen, Adressen und Telefonnummern sind frei erfunden. Gebuchte Demo-Termine bleiben nur in Ihrem Browser.</footer>
+
+<script>
+  document.body.classList.remove('no-js');
+  const grid = document.getElementById('mosaic');
+  const cards = [...grid.querySelectorAll('.card')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const park = document.createElement('div'); park.hidden = true;
+
+  // Reihen bauen: Paar (groß + zwei), Trio, Paar gespiegelt … Rest als Duo oder Solo
+  function build(list) {
+    const rows = []; let i = 0, k = 0;
+    while (list.length - i >= 3) {
+      const t = ['pair', 'trio', 'pair flip', 'trio alt'][k++ % 4];
+      const r = document.createElement('div'); r.className = 'row ' + t;
+      list.slice(i, i + 3).forEach((c, j) => { c.classList.toggle('big', t.startsWith('pair') && j === (t === 'pair' ? 0 : 1)); r.append(c); });
+      rows.push(r); i += 3;
+    }
+    if (i < list.length) {
+      const r = document.createElement('div'); r.className = 'row ' + (list.length - i === 2 ? 'duo' : 'solo');
+      list.slice(i).forEach((c) => { c.classList.remove('big'); r.append(c); }); rows.push(r);
+    }
+    cards.filter((c) => !list.includes(c)).forEach((c) => park.append(c));
+    grid.replaceChildren(...rows, park);
+  }
+  build(cards);
+
+  // Fotos öffnen sich beim ersten Erscheinen
+  cards.forEach((c, n) => { if (n > 2) c.classList.add('rv'); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  cards.forEach((c) => io.observe(c));
+
+  // Handy-Ansicht per Antippen (Geräte ohne Hover)
+  cards.forEach((c) => c.querySelector('.peek').addEventListener('click', (e) => {
+    const on = c.classList.toggle('on'); e.currentTarget.setAttribute('aria-pressed', on);
+  }));
+
+  // Filter mit FLIP
+  let busy;
+  document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', async () => {
+    document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f, list = cards.filter((c) => f === 'all' || c.dataset.g === f);
+    const run = busy = {};
+    cards.forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
+    const shown = cards.filter((c) => !park.contains(c));
+    const before = new Map(shown.map((c) => [c, c.getBoundingClientRect()]));
+    const leaving = shown.filter((c) => !list.includes(c));
+    if (!reduce.matches && leaving.length) {
+      await Promise.all(leaving.map((c) => c.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.97)' }], { duration: 180, easing: 'ease-out', fill: 'forwards' }).finished.catch(() => {})));
+      if (run !== busy) return;
+    }
+    leaving.forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
+    build(list);
+    list.forEach((c) => c.classList.add('in'));
+    if (reduce.matches) return;
+    list.forEach((c, n) => {
+      const a = before.get(c), z = c.getBoundingClientRect();
+      if (a) {
+        c.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - z.left}px, ${a.top - z.top}px) scale(${a.width / z.width})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.77, 0, .175, 1)' });
+      } else {
+        c.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 160 + n * 40, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' });
+      }
+    });
+  }));
+
+  // Seitenwechsel: nur das Foto der angeklickten bzw. zuletzt besuchten Seite heißt „hero“
+  const tag = (dir) => cards.forEach((c) => {
+    c.querySelector('.hero').style.viewTransitionName = c.querySelector('h2 a').getAttribute('href') === dir + '/' ? 'hero' : '';
+  });
+  addEventListener('pageswap', (e) => {
+    const m = e.activation?.entry?.url.match(/\/(\d\d-[^/]+)\/?$/);
+    if (e.viewTransition && m) tag(m[1]);
+  });
+  addEventListener('pagereveal', (e) => {
+    const m = navigation?.activation?.from?.url.match(/\/(\d\d-[^/]+)\/?$/);
+    if (e.viewTransition && m) { tag(m[1]); cards.find((c) => c.querySelector('h2 a').getAttribute('href') === m[1] + '/')?.classList.add('in'); }
+  });
+</script>
+</body>
+</html>
